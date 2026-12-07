@@ -1,11 +1,11 @@
 {
-  "generated_at_utc": "2026-12-06T23:26:43.104371+00:00",
+  "generated_at_utc": "2026-12-07T08:15:29.951716+00:00",
   "discovery_method": "Public web-index search plus public Telegram directory pages (TG Market, TGScope, Telemetrio) and unreviewed seed leads",
   "queries_attempted_per_provider": 84,
   "directory_diagnostics": {
     "pages_attempted": 31,
-    "pages_with_candidates": 0,
-    "candidate_links_found": 0,
+    "pages_with_candidates": 2,
+    "candidate_links_found": 206,
     "errors": [
       {
         "url": "https://tgscope.io/telegram-channels-by-country/bangladesh",
@@ -29,16 +29,6 @@
       },
       {
         "url": "https://tgscope.io/telegram-channels-by-country/palestine",
-        "error": "HTTPError",
-        "detail": "HTTP Error 403: Forbidden"
-      },
-      {
-        "url": "https://telemetr.io/en/catalog/india/politics",
-        "error": "HTTPError",
-        "detail": "HTTP Error 403: Forbidden"
-      },
-      {
-        "url": "https://telemetr.io/en/catalog/bangladesh/politics",
         "error": "HTTPError",
         "detail": "HTTP Error 403: Forbidden"
       }
@@ -88,13 +78,13 @@
   },
   "providers_returning_telegram_links": 0,
   "total_query_errors": 3,
-  "new_candidates_this_run": 0,
+  "new_candidates_this_run": 181,
   "directory_seed_candidates_loaded": 146,
-  "candidate_leads_loaded_this_run": 146,
-  "unique_candidates": 335,
+  "candidate_leads_loaded_this_run": 327,
+  "unique_candidates": 337,
   "already_configured_channels": 149,
-  "unreviewed_not_enabled_candidates": 186,
-  "previews_checked_this_run": 335,
+  "unreviewed_not_enabled_candidates": 188,
+  "previews_checked_this_run": 337,
   "limitations": [
     "Public search-engine indexes are incomplete, ranking-biased and may block automated requests.",
     "This does not access Telegram global search or private channels.",
