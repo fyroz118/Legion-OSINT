@@ -1,0 +1,72 @@
+name: South Asia public Telegram channel discovery
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/discover_south_asia_telegram.py"
+      - ".github/workflows/south-asia-telegram-discovery.yml"
+  schedule:
+    - cron: "41 2 * * *"
+  workflow_dispatch:
+    inputs:
+      preview_limit:
+        description: "Maximum candidate public previews to inspect"
+        required: true
+        default: "1000"
+        type: choice
+        options:
+          - "1000"
+          - "1500"
+          - "2000"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: legion-osint-south-asia-discovery
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate discovery scripts
+        run: |
+          python -m py_compile scripts/discover_telegram_channels.py scripts/discover_south_asia_telegram.py
+      - name: Discover South Asia public Telegram candidates
+        env:
+          MAX_SOUTH_ASIA_PREVIEW_CHECKS: ${{ inputs.preview_limit || '1000' }}
+          MAX_SOUTH_ASIA_QUERIES: "260"
+          PYTHONUNBUFFERED: "1"
+        run: python scripts/discover_south_asia_telegram.py
+      - name: Persist South Asia candidate registry
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add discovery/south_asia_telegram_candidates.json discovery/south_asia_telegram_candidates.csv discovery/south_asia_discovery_summary.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update South Asia public Telegram candidate registry"
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
+          fi
+      - name: Upload South Asia discovery diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: legion-osint-south-asia-telegram-discovery
+          path: |
+            discovery/south_asia_telegram_candidates.json
+            discovery/south_asia_telegram_candidates.csv
+            discovery/south_asia_discovery_summary.json
+          if-no-files-found: warn
+          retention-days: 30
