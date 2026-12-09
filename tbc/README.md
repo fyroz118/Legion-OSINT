@@ -102,3 +102,12 @@ The former `/summary` command displayed the collector's internal 11-part triage 
 This is a **report-layout and evidence-labeling fix**, not a new research engine. It only uses records already present in the daily archive. It does not independently search X, Facebook or YouTube; it does not perform full fact-checking, geolocation, event-level deduplication, independent corroboration, or risk forecasting. It explicitly marks unsupported sections as not assessed rather than inventing findings. Source timestamps remain as stored and are not guaranteed to be converted to Bangladesh Standard Time.
 
 For the existing TBC bot, replace only the existing `/summary` command with the complete contents of `summary_v13_command.txt`. Keep the command name `summary`. No `.env`, owner IDs, webhook, alert settings, collector or `/hatewatch` changes are required. GitHub publication does not deploy the command into TBC; a manual paste/save and TBC runtime test are still required.
+
+
+## South Asia-only public Telegram discovery
+
+- `scripts/discover_south_asia_telegram.py` searches public web indexes using Bangladesh, India, Pakistan, Afghanistan, Nepal, Bhutan, Sri Lanka and Maldives country/language/locality queries.
+- `.github/workflows/south-asia-telegram-discovery.yml` runs daily and can be manually dispatched. Its default inspection ceiling is 1,000 public channel previews; the query budget is 260 and regional queries are interleaved so smaller countries are not excluded by query ordering.
+- Results are written separately to `discovery/south_asia_telegram_candidates.json`, `.csv` and `south_asia_discovery_summary.json`. This does not alter the global candidate registry or `config/channels.json`.
+- The 1,000 setting is an inspection ceiling, not a promise that 1,000 new unique channels will be found. Search indexes are incomplete and may block requests. Candidate identity, country, activity, affiliation and reliability remain unverified.
+- For an existing TBC installation, create a new command named `southasia` and paste [south_asia_discovery_tbc_command.txt](south_asia_discovery_tbc_command.txt). Run `/southasia` to view registry counts and up to 15 candidate leads. It is read-only and does not activate sources.
