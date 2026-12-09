@@ -1,0 +1,35 @@
+{
+  "generated_at_utc": "2026-12-09T16:47:16.154054+00:00",
+  "scope": "Bangladesh, India, Pakistan, Afghanistan, Nepal, Bhutan, Sri Lanka and Maldives only",
+  "unique_candidates": 55,
+  "south_asia_seed_candidates_loaded": 55,
+  "queries_attempted": 260,
+  "preview_checks_this_run": 55,
+  "unreviewed_not_enabled_candidates": 55,
+  "provider_diagnostics": {
+    "duckduckgo": {
+      "attempted": 5,
+      "queries_with_links": 0,
+      "errors": 5
+    },
+    "bing": {
+      "attempted": 18,
+      "queries_with_links": 0,
+      "errors": 0,
+      "empty": 18
+    },
+    "google": {
+      "attempted": 18,
+      "queries_with_links": 0,
+      "errors": 0,
+      "empty": 18
+    }
+  },
+  "limitations": [
+    "Public web search is incomplete and ranking-biased.",
+    "1000 is a preview ceiling, not a guarantee of 1000 newly discovered channels.",
+    "Regional attribution requires profile-level verification.",
+    "No private channels are accessed.",
+    "No candidate is automatically enabled."
+  ]
+}

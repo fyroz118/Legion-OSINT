@@ -1,0 +1,1522 @@
+{
+  "generated_at_utc": "2026-12-09T16:47:16.154054+00:00",
+  "scope": "Bangladesh, India, Pakistan, Afghanistan, Nepal, Bhutan, Sri Lanka and Maldives only",
+  "unique_candidates": 55,
+  "south_asia_seed_candidates_loaded": 55,
+  "queries_attempted": 260,
+  "preview_checks_this_run": 55,
+  "unreviewed_not_enabled_candidates": 55,
+  "provider_diagnostics": {
+    "duckduckgo": {
+      "attempted": 5,
+      "queries_with_links": 0,
+      "errors": 5
+    },
+    "bing": {
+      "attempted": 18,
+      "queries_with_links": 0,
+      "errors": 0,
+      "empty": 18
+    },
+    "google": {
+      "attempted": 18,
+      "queries_with_links": 0,
+      "errors": 0,
+      "empty": 18
+    }
+  },
+  "limitations": [
+    "Public web search is incomplete and ranking-biased.",
+    "1000 is a preview ceiling, not a guarantee of 1000 newly discovered channels.",
+    "Regional attribution requires profile-level verification.",
+    "No private channels are accessed.",
+    "No candidate is automatically enabled."
+  ],
+  "candidates": [
+    {
+      "username": "aamaadmiparty",
+      "candidate_url": "https://t.me/aamaadmiparty",
+      "discovery_regions": [
+        "India"
+      ],
+      "discovery_languages": [
+        "hi"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "political_actor_candidate",
+      "source_class": "political_actor_candidate",
+      "source_affiliation": "Aam_Aadmi_Party_affiliation_claimed",
+      "source_identity_status": "directory_listed_unverified",
+      "discovery_notes": "Telemetrio catalog lists an Aam Aadmi Party channel. Confirm party-controlled cross-links and treat statements as actor-originated.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "Aam Aadmi Party",
+      "description": "★Aam Aadmi Party's official channel on Telegram for dedicated AAP volunteers\n\n★Made to provide content to be shared on WhatsApp and other social media\n\n\"CRUSADE AGAINST PAID/BIASED MEDIA\"\n\nJOIN & SHARE MAX:\n\n👉 t.me/AamAadmiParty"
+    },
+    {
+      "username": "antiquotaandolonbd",
+      "candidate_url": "https://t.me/antiquotaandolonbd",
+      "discovery_regions": [
+        "Bangladesh"
+      ],
+      "discovery_languages": [
+        "bn"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "political_movement_candidate",
+      "source_class": "political_movement_candidate",
+      "source_affiliation": "Bangladesh_student_movement_association_claimed",
+      "source_identity_status": "directory_or_public_profile_lead_unverified",
+      "discovery_notes": "Directory-listed student movement channel. Treat as an actor-originated source; verify identity and activity before any monitoring decision.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "বৈষম্যবিরোধী ছাত্র আন্দোলন",
+      "description": "©Official Channel ✅ \n\nWe speak for our people \nWe fight for our people 🇧🇩\n\nDiscussion Group @quotaandolonbd\nNews, Media, Announcement, Update, Bangladesh\nAlso Join Our Sponsor Channel - @Darazbdoffer1"
+    },
+    {
+      "username": "antiquotadu",
+      "candidate_url": "https://t.me/antiquotadu",
+      "discovery_regions": [
+        "Bangladesh"
+      ],
+      "discovery_languages": [
+        "bn"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "political_movement_candidate",
+      "source_class": "political_movement_candidate",
+      "source_affiliation": "Bangladesh_student_movement_association_claimed",
+      "source_identity_status": "directory_or_public_profile_lead_unverified",
+      "discovery_notes": "Directory-listed anti-quota/student movement channel. Relationship to other similarly named channels and current operator are unverified.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "বৈষম্যবিরোধী ছাত্র আন্দোলন",
+      "description": "©Official Channel ✅ \nIf you want Contact with us then text here @Textnowdubot\n\nhttps://x.com/antiquotadu\n\nDiscussion Group @antiquotanews\n\nNews, Media, Announcement, Update, Bangladesh"
+    },
+    {
+      "username": "antiquotanews",
+      "candidate_url": "https://t.me/antiquotanews",
+      "discovery_regions": [
+        "Bangladesh"
+      ],
+      "discovery_languages": [
+        "bn"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "student_movement_actor_candidate",
+      "source_class": "student_movement_actor_candidate",
+      "source_affiliation": "unassessed_directory_listed_source",
+      "source_identity_status": "public_directory_match",
+      "discovery_notes": "Directory-listed anti-quota/student-movement channel; relationship to other movement channels unverified.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "বৈষম্যবিরোধী ছাত্র আন্দোলন",
+      "description": "বৈষম্যবিরোধী ছাত্র আন্দোলনের অফিশিয়াল ডিসকাশন গ্রুপ। আপনার মতামত জানাতে এখনি জয়েন করুন আমাদের এই গ্রুপে.."
+    },
+    {
+      "username": "badrulbsl",
+      "candidate_url": "https://t.me/badrulbsl",
+      "discovery_regions": [
+        "Bangladesh"
+      ],
+      "discovery_languages": [
+        "bn"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "political_actor_candidate",
+      "source_class": "political_actor_candidate",
+      "source_affiliation": "political_affiliation_unassessed",
+      "source_identity_status": "directory_listed_unverified",
+      "discovery_notes": "TG Market/TGScope list this as a Bangladesh political/news channel. Treat as an actor-originated or partisan source unless independent editorial status is established.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "বাংলাদেশ বদরুললীগ",
+      "description": "\"চাঁদাবাজদের নিয়ে  ব্যাপক গবেষণা হয় এখানে\"\nডিসকাশন গ্রুপ👉 @BALBD1959\nব্যাকআপ চ্যানেল👉 @BadrulCentral\nব্যাকআপ গ্রুপ 👉 @BadrulProMax\nFollow us on: FB www.fb.com/BadrulBSL25"
+    },
+    {
+      "username": "bangladeshislamichhatrashibir",
+      "candidate_url": "https://t.me/bangladeshislamichhatrashibir",
+      "discovery_regions": [
+        "Bangladesh"
+      ],
+      "discovery_languages": [
+        "bn"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "political_actor_candidate",
+      "source_class": "political_actor_candidate",
+      "source_affiliation": "student_political_organization_association_claimed",
+      "source_identity_status": "directory_listed_unverified",
+      "discovery_notes": "TGScope lists a Bangladesh Islami Chhatrashibir channel. Treat as an organizational actor source; verify official ownership and public preview.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "Bangladesh Islami Chhatrashibir",
+      "description": "Official Telegram Channel of Bangladesh Islami Chhatrashibir.\n\nSocial Media Link :\nFacebook : www.fb.com/bangladeshislamichhatrashibir\nTwitter : www.twitter.com/info_shibir\nYoutube : www.youtube.com/IslamiChhatrashibir"
+    },
+    {
+      "username": "basherkella",
+      "candidate_url": "https://t.me/basherkella",
+      "discovery_regions": [
+        "Bangladesh"
+      ],
+      "discovery_languages": [
+        "bn"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "political_actor_candidate",
+      "source_class": "political_actor_candidate",
+      "source_affiliation": "partisan_affiliation_unassessed",
+      "source_identity_status": "directory_or_public_profile_lead_unverified",
+      "discovery_notes": "Directory-listed political/news channel. Potentially partisan actor-originated content; do not treat as independent media or corroboration.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "বাঁশেরকেল্লা - Basherkella",
+      "description": "Official Telegram Channel of Basherkella Page.\nPage Link: https://www.facebook.com/BasherKella00"
+    },
+    {
+      "username": "bharat_voice",
+      "candidate_url": "https://t.me/bharat_voice",
+      "discovery_regions": [
+        "India"
+      ],
+      "discovery_languages": [
+        "en"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "political_commentary_candidate",
+      "source_class": "political_commentary_candidate",
+      "source_affiliation": "reference_folder_source_identity_or_affiliation_unassessed",
+      "source_identity_status": "public_directory_or_telegram_preview_match_requires_review",
+      "discovery_notes": "Telegram Register exact title match; self-description includes Indian affairs, geopolitics and opinion.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "Voice of india🛕🚩",
+      "description": "Updates on Indian affairs, latest and breaking news, geopolitics, opinions, Twitter trends, memes, rants and ramblings"
+    },
+    {
+      "username": "BharatIntel360",
+      "candidate_url": "https://t.me/BharatIntel360",
+      "discovery_regions": [
+        "India"
+      ],
+      "discovery_languages": [
+        "en"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "regional_defence_osint_candidate",
+      "source_class": "regional_defence_osint_candidate",
+      "source_affiliation": "unassessed_directory_listed_source",
+      "source_identity_status": "public_directory_match",
+      "discovery_notes": "India-focused OSINT and defence news; directory profile describes OSINT-driven coverage. Treat as a viewpoint/aggregator lead and corroborate claims.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "BharatIntel360",
+      "description": ">BharatIntel360\n\n360° OSINT-driven coverage of India's pulse, from defence to development, culture to current affairs. \n\nSharp. Reliable. Unfiltered.\n\nBharat First Always 🇮🇳\n\nFor paid promo :- @Bi360_pr , @AxisMike_DMs"
+    },
+    {
+      "username": "bheem_army",
+      "candidate_url": "https://t.me/bheem_army",
+      "discovery_regions": [
+        "India"
+      ],
+      "discovery_languages": [
+        "hi"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "political_movement_candidate",
+      "source_class": "political_movement_candidate",
+      "source_affiliation": "Bhim_Army_association_claimed",
+      "source_identity_status": "directory_listed_unverified",
+      "discovery_notes": "Telemetrio India politics directory lists Bhim Army Official. Treat as a movement/advocacy actor source; verify official ownership and avoid using it as neutral corroboration.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "Bhim Army Official",
+      "description": ""
+    },
+    {
+      "username": "Bitorkitoalo",
+      "candidate_url": "https://t.me/Bitorkitoalo",
+      "discovery_regions": [
+        "Bangladesh"
+      ],
+      "discovery_languages": [
+        "bn"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "bangladesh_commentary_candidate",
+      "source_class": "bangladesh_commentary_candidate",
+      "source_affiliation": "unassessed_directory_listed_source",
+      "source_identity_status": "public_directory_match",
+      "discovery_notes": "Directory-listed Bangla commentary/news channel; source identity and editorial standards unverified.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "বিতর্কিত আলো",
+      "description": "https://www.facebook.com/Bitorkitoalo?mibextid=LQQJ4d"
+    },
+    {
+      "username": "bjidcn",
+      "candidate_url": "https://t.me/bjidcn",
+      "discovery_regions": [
+        "Bangladesh"
+      ],
+      "discovery_languages": [
+        "bn"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "political_party_actor_candidate",
+      "source_class": "political_party_actor_candidate",
+      "source_affiliation": "unassessed_directory_listed_source",
+      "source_identity_status": "public_directory_match",
+      "discovery_notes": "Directory-listed Jamaat Dhaka City North channel; party/organisational actor source, not independent corroboration.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "Jamaat Dhaka City North",
+      "description": "Official Telegram Channel of BJI Dhaka City North.\n\nWeb 👉 www.jamaatdhakacitynorth.org\n\nFollow us on :\n🔵 FB 👉 www.fb.com/bji.dcn\n🟣 TW 👉 www.twitter.com/bji_dcn\n🟡 IG 👉 www.instagram.com/bji_dcn\n🔴 YT👉 www.youtube.com/bjidcn"
+    },
+    {
+      "username": "BJP4Keralam",
+      "candidate_url": "https://t.me/BJP4Keralam",
+      "discovery_regions": [
+        "India"
+      ],
+      "discovery_languages": [
+        "ml"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "political_actor_candidate",
+      "source_class": "political_actor_candidate",
+      "source_affiliation": "BJP_Keralam_association_claimed",
+      "source_identity_status": "directory_or_public_profile_lead_unverified",
+      "discovery_notes": "Public Telegram preview identifies this as BJP Keralam's official channel. Regional party source; confirm current activity and operator identity.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "BJP Keralam",
+      "description": "Official Channel of BJP Keralam"
+    },
+    {
+      "username": "bjpforgujarat",
+      "candidate_url": "https://t.me/bjpforgujarat",
+      "discovery_regions": [
+        "India"
+      ],
+      "discovery_languages": [
+        "gu"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "political_actor_candidate",
+      "source_class": "political_actor_candidate",
+      "source_affiliation": "BJP_Gujarat_association_claimed",
+      "source_identity_status": "directory_or_public_profile_lead_unverified",
+      "discovery_notes": "Public Telegram preview identifies BJP Gujarat. Regional party source; confirm operator identity and recent activity before review approval.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "BJP Gujarat",
+      "description": "Telegram Channel of Bharatiya Janta Party (BJP) Gujarat"
+    },
+    {
+      "username": "bjpupitcell",
+      "candidate_url": "https://t.me/bjpupitcell",
+      "discovery_regions": [
+        "India"
+      ],
+      "discovery_languages": [
+        "hi"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "political_actor_candidate",
+      "source_class": "political_actor_candidate",
+      "source_affiliation": "BJP_Uttar_Pradesh_IT_Cell_association_claimed",
+      "source_identity_status": "directory_or_public_profile_lead_unverified",
+      "discovery_notes": "Public Telegram preview describes a BJP Uttar Pradesh IT Cell channel. Regional party communication/actor source; do not label as national BJP headquarters or independent media.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "Bharatiya Janta Party Uttar Pradesh",
+      "description": "Political Official BJP I.T. Cell Channel"
+    },
+    {
+      "username": "bnpmediacell",
+      "candidate_url": "https://t.me/bnpmediacell",
+      "discovery_regions": [
+        "Bangladesh"
+      ],
+      "discovery_languages": [
+        "bn"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "political_party_actor_candidate",
+      "source_class": "political_party_actor_candidate",
+      "source_affiliation": "unassessed_directory_listed_source",
+      "source_identity_status": "public_directory_match",
+      "discovery_notes": "Directory-listed BNP Media Cell channel; party-originated statements and claims require independent corroboration.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "BNP Media Cell",
+      "description": "Media Cell, Bangladesh Nationalist Party-BNP\n\nFacebook page — https://www.facebook.com/bnpbd78\nTwitter — twitter.com/BNPBdMediaCell\nYouTube — https://youtube.com/@mediacellbnp\nInstragram — instagram.com/bnpmediacell"
+    },
+    {
+      "username": "bringingjusticetoyou_bangladesh",
+      "candidate_url": "https://t.me/bringingjusticetoyou_bangladesh",
+      "discovery_regions": [
+        "Bangladesh"
+      ],
+      "discovery_languages": [
+        "bn"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "civil_society_candidate",
+      "source_class": "civil_society_candidate",
+      "source_affiliation": "advocacy_identity_unverified",
+      "source_identity_status": "directory_or_public_profile_lead_unverified",
+      "discovery_notes": "Directory-listed as a justice-focused Bangladesh news channel. Possible advocacy/civil-society source; organisation and editorial independence are unverified.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "Bringing Justice to You Bangladesh",
+      "description": "আমার ভাইয়ের রক্ত\nবৃথা যেতে দিব না।"
+    },
+    {
+      "username": "bwdns",
+      "candidate_url": "https://t.me/bwdns",
+      "discovery_regions": [
+        "Bangladesh"
+      ],
+      "discovery_languages": [
+        "bn"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "conflict_commentary_candidate",
+      "source_class": "conflict_commentary_candidate",
+      "source_affiliation": "publisher_and_political_alignment_unassessed",
+      "source_identity_status": "directory_or_public_profile_lead_unverified",
+      "discovery_notes": "Directory-listed defence-news channel. Likely specialist aggregation/commentary; trace claims to original sources and assess political alignment.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "Bangladesh & World Defence News (BWDN)",
+      "description": "আসসালামু আলাইকুম \nসবাইকে স্বাগতম ❤️\n\nসামরিক, সমর-রাজনৈতিক এবং আন্তর্জাতিক বিষয়ে প্রতি সেকেন্ড এর  আপডেট পেতে আমাদের চ্যানেলে জয়েন করুন।"
+    },
+    {
+      "username": "channelelias",
+      "candidate_url": "https://t.me/channelelias",
+      "discovery_regions": [
+        "Bangladesh"
+      ],
+      "discovery_languages": [
+        "bn"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "commentary_candidate",
+      "source_class": "commentary_candidate",
+      "source_affiliation": "individual_political_commentator_unverified",
+      "source_identity_status": "directory_listed_unverified",
+      "discovery_notes": "TGScope Bangladesh country catalogue lists this news/politics commentator channel. Personal commentary and political alignment must be distinguished from independent newsroom reporting.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "Elias Hossain",
+      "description": "In the kingdom of lies, we find truth\n\n \n\n\nJournalist"
+    },
+    {
+      "username": "Congress_officials",
+      "candidate_url": "https://t.me/Congress_officials",
+      "discovery_regions": [
+        "India"
+      ],
+      "discovery_languages": [
+        "en"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "political_actor_candidate",
+      "source_class": "political_actor_candidate",
+      "source_affiliation": "Indian_National_Congress_association_unverified",
+      "source_identity_status": "directory_or_public_profile_lead_unverified",
+      "discovery_notes": "Telegram Register identifies the channel as Indian National Congress, but its latest recorded post was 18 October 2024 and the account is not Telegram-verified. Treat identity as unconfirmed and activity as stale; review only, never represent as verified national HQ.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "Indian National Congress",
+      "description": "We stand with every Indian\nLet's Fight against injustice together."
+    },
+    {
+      "username": "cpimkerala",
+      "candidate_url": "https://t.me/cpimkerala",
+      "discovery_regions": [
+        "India"
+      ],
+      "discovery_languages": [
+        "ml"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "political_actor_candidate",
+      "source_class": "political_actor_candidate",
+      "source_affiliation": "CPI_M_Kerala_affiliation_claimed",
+      "source_identity_status": "directory_listed_unverified",
+      "discovery_notes": "Telemetrio catalog lists CPIM Kerala. Verify party ownership and exact public preview; treat as party-originated source.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "CPIM Kerala",
+      "description": "Official Channel of the Communist Party of India (Marxist) Keralam State Committee"
+    },
+    {
+      "username": "cpimllib",
+      "candidate_url": "https://t.me/cpimllib",
+      "discovery_regions": [
+        "India"
+      ],
+      "discovery_languages": [
+        "en"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "political_party_actor_candidate",
+      "source_class": "political_party_actor_candidate",
+      "source_affiliation": "Communist_Party_of_India_Marxist_Leninist_Liberation",
+      "source_identity_status": "Telegram_verified_and_links_to_party_websites",
+      "discovery_notes": "Telegram-verified official CPI(ML) Liberation channel; links to cpiml.org and liberation.org.in. Party-originated statements are actor evidence, not independent corroboration.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "CPIML Liberation",
+      "description": "Official Telegram channel of Communist Party of India (Marxist-Leninist) Liberation \nWebsite: cpiml.org | liberation.org.in \n\nINDIA PEOPLE'S STRUGGLES | INDIAN RESISTANCE | INTERNATIONAL SOLIDARITY| COMMUNISM | ANTI-IMPERIALISM"
+    },
+    {
+      "username": "DailyGorjon",
+      "candidate_url": "https://t.me/DailyGorjon",
+      "discovery_regions": [
+        "Bangladesh"
+      ],
+      "discovery_languages": [
+        "bn"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "bangladesh_news_candidate",
+      "source_class": "bangladesh_news_candidate",
+      "source_affiliation": "unassessed_directory_listed_source",
+      "source_identity_status": "public_directory_match",
+      "discovery_notes": "Directory-listed Daily Gonokantho channel; confirm current publication activity and publisher identity.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "দৈনিক গণকন্ঠ Daily Gonokantho",
+      "description": "🪷১৯৭২ সাল থেকে সবার কথা বলে🪷\nসত্য প্রকাশে আমাদের অফিসিয়াল টেলিগ্রাম চ্যানেলটিতে জয়েন হয়ে পাশে থাকুন🏵️"
+    },
+    {
+      "username": "dailynewsbangla1",
+      "candidate_url": "https://t.me/dailynewsbangla1",
+      "discovery_regions": [
+        "Bangladesh"
+      ],
+      "discovery_languages": [
+        "bn"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "bangladesh_news_candidate",
+      "source_class": "bangladesh_news_candidate",
+      "source_affiliation": "unassessed_directory_listed_source",
+      "source_identity_status": "public_directory_match",
+      "discovery_notes": "Directory-listed Bangla news channel; publisher identity and sourcing require review.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "Daily News Bangla",
+      "description": "Assalamu alaikum 💝\n\n❝Daily_News_Bangla❞ এ তথাকথিত মূলধারার (শাহবাগী চেতনার) গণমাধ্যম যে সংবাদ প্রচার করেনা, সেগুলো আমরা প্রচার করবো। 💛"
+    },
+    {
+      "username": "DigitalVHP",
+      "candidate_url": "https://t.me/DigitalVHP",
+      "discovery_regions": [
+        "India"
+      ],
+      "discovery_languages": [
+        "hi"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "political_organisation_actor_candidate",
+      "source_class": "political_organisation_actor_candidate",
+      "source_affiliation": "Vishva_Hindu_Parishad_official_channel",
+      "source_identity_status": "Telegram_verified_and_links_to_vhp_org",
+      "discovery_notes": "Official VHP channel; Telegram-verified and links to vhp.org and VHP social accounts. Organisational actor source, not independent corroboration.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "Vishva Hindu Parishad -VHP",
+      "description": "Official Channel of Vishva Hindu Parishad- VHP \n\n\nhttps://vhp.org/\nhttps://facebook.com/VHPDigital\nhttps://Instagram.com/DigitalVHP \nhttps://m.youtube.com/channel/UCLzgGwMnpzw8zOs3uoW6AUg\nhttps://t.me/DigitalVHP"
+    },
+    {
+      "username": "doamuslimsbangla",
+      "candidate_url": "https://t.me/doamuslimsbangla",
+      "discovery_regions": [
+        "Bangladesh"
+      ],
+      "discovery_languages": [
+        "bn"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "religious_advocacy_candidate",
+      "source_class": "religious_advocacy_candidate",
+      "source_affiliation": "reference_folder_source_identity_or_affiliation_unassessed",
+      "source_identity_status": "public_directory_or_telegram_preview_match_requires_review",
+      "discovery_notes": "Telegram Register lists exact title and handle; treat as advocacy/community actor source, not neutral corroboration.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "DOAM বাংলা",
+      "description": "মুসলিমদের উপর অত্যাচার\n\nভিসিটঃ \nhttp://www.doambangla.org/\n\nএটি DOAM ( @doamuslims ) পেজের অফিসিয়াল বাংলা টেলিগ্রাম চ্যানেল।\n\nমেইলঃ info@doambangla.org"
+    },
+    {
+      "username": "drabhishekverma_news",
+      "candidate_url": "https://t.me/drabhishekverma_news",
+      "discovery_regions": [
+        "India"
+      ],
+      "discovery_languages": [
+        "hi"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "political_actor_candidate",
+      "source_class": "political_actor_candidate",
+      "source_affiliation": "ShivSena_NDA_role_claimed",
+      "source_identity_status": "directory_listed_unverified",
+      "discovery_notes": "Telemetrio profile describes this channel operator as a Shiv Sena (NDA) national coordinator. This is an individual political actor source, not a party headquarters channel.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "Dr Abhishek Verma ~ ShivSena (NDA)",
+      "description": "Chief National Coordinator of ShivSena (NDA) for Alliance & Elections"
+    },
+    {
+      "username": "drshafiqofficial",
+      "candidate_url": "https://t.me/drshafiqofficial",
+      "discovery_regions": [
+        "Bangladesh"
+      ],
+      "discovery_languages": [
+        "bn"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "political_actor_candidate",
+      "source_class": "political_actor_candidate",
+      "source_affiliation": "Bangladesh_Jamaat_e_Islami_leadership_association_claimed",
+      "source_identity_status": "directory_listed_unverified",
+      "discovery_notes": "TGScope lists this as Dr Shafiqur Rahman's channel and describes him as Jamaat-e-Islami leader. Actor statement source, not independent corroboration; verify current public identity.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "Dr. Shafiqur Rahman",
+      "description": "👉Official Telegram Channel of Dr. Shafiqur Rahman MP.\n👉Ameer-e-Jamaat (Chief) of Bangladesh Jamaat-e-Islami.\n👉Leader of the Opposition of Bangladesh Parliament.\n\nStay Connected on Web👉 www.dr-shafiqurrahman.info\n🔵FB : fb.com/DrShafiqurRahman.Official"
+    },
+    {
+      "username": "ECS_Bangladesh",
+      "candidate_url": "https://t.me/ECS_Bangladesh",
+      "discovery_regions": [
+        "Bangladesh"
+      ],
+      "discovery_languages": [
+        "bn"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "official_election_institution_candidate",
+      "source_class": "official_government_candidate",
+      "source_affiliation": "unassessed_or_candidate_identity",
+      "source_identity_status": "public_preview_or_official_reference_found",
+      "discovery_notes": "Bangladesh Election Commission; public Telegram page self-identifies as official and links to ecs.gov.bd. Very small audience; verify current activity before considering collection.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "Election Commission Bangladesh",
+      "description": "Official Telegram Channel Of Bangladesh Election Commission.\t\tWeb Portal : http://www.ecs.gov.bd/"
+    },
+    {
+      "username": "EduMinofIndia",
+      "candidate_url": "https://t.me/EduMinofIndia",
+      "discovery_regions": [
+        "India"
+      ],
+      "discovery_languages": [
+        "en"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "official_ministry_candidate",
+      "source_class": "official_government_candidate",
+      "source_affiliation": "unassessed_or_candidate_identity",
+      "source_identity_status": "public_preview_or_official_reference_found",
+      "discovery_notes": "Public Telegram page self-identifies as the Government of India's Ministry of Education channel and links to education.gov.in; visible posts are old, so verify activity before promotion.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "Ministry of Education- Govt. of India",
+      "description": "Official Telegram Channel of @EduMinOfIndia , Government of India . (Formerly known as Ministry of HRD )\nFollow On👇\n📍Facebook: facebook.com/EduMinOfIndia\n📍Instagram: instagram.com/EduMinOfIndia\n📍Twitter: twitter.com/EduMinOfIndia\n🌐 education.gov.in"
+    },
+    {
+      "username": "genzbds",
+      "candidate_url": "https://t.me/genzbds",
+      "discovery_regions": [
+        "Bangladesh"
+      ],
+      "discovery_languages": [
+        "bn"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "political_movement_candidate",
+      "source_class": "political_movement_candidate",
+      "source_affiliation": "movement_or_supporter_network_unassessed",
+      "source_identity_status": "directory_or_public_profile_lead_unverified",
+      "discovery_notes": "Directory-listed as a Bangladesh news channel using the Gen Z label. Actual operator, editorial role, affiliation and sourcing are unverified; may be an actor or movement channel.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "Gen Z",
+      "description": "We Were Born to Make History"
+    },
+    {
+      "username": "Hindustanibeast",
+      "candidate_url": "https://t.me/Hindustanibeast",
+      "discovery_regions": [
+        "India"
+      ],
+      "discovery_languages": [
+        "hi"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "political_commentary_candidate",
+      "source_class": "political_commentary_candidate",
+      "source_affiliation": "reference_folder_source_identity_or_affiliation_unassessed",
+      "source_identity_status": "public_directory_or_telegram_preview_match_requires_review",
+      "discovery_notes": "Telegram index exact title/handle match; strongly nationalist slogan in profile. Preserve viewpoint classification; verify claims independently.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "Hindustani Beast",
+      "description": "जो देश तोड़ेगा हम उसे तोड़ेंगे 🔱\n\nContact Us:- @HindustaniBeastBot\n\nYT👉 https://youtube.com/c/HindustaniBeast\n\nIG👉https://www.instagram.com/Hindustanibeast\n\nFB👉https://www.facebook.com/HindustaniBeast/\n\nTWT👉https://twitter.com/Hindustanibeast?s=09"
+    },
+    {
+      "username": "inb19",
+      "candidate_url": "https://t.me/inb19",
+      "discovery_regions": [
+        "Bangladesh"
+      ],
+      "discovery_languages": [
+        "bn"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "news_commentary_candidate",
+      "source_class": "news_commentary_candidate",
+      "source_affiliation": "reference_folder_source_identity_or_affiliation_unassessed",
+      "source_identity_status": "public_directory_or_telegram_preview_match_requires_review",
+      "discovery_notes": "Public Telegram preview identifies International News Broadcasting Bangla; preserve its editorial/religious framing and corroborate.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "INB বাংলা",
+      "description": "International News Broadcasting Bangla\nইসলামের সাথে, আগামীর পথে \n\nসোশ্যাল মিডিয়ার লিংকসমূহ\n\nটেলিগ্রাম: https://t.me/inb19\n\nফেইসবুক: https://www.facebook.com/inbbangla\n\nইউটিউব: https://www.youtube.com/@inbbangla\n\nটুইটার: https://twitter.com/inbbangla"
+    },
+    {
+      "username": "intelsage",
+      "candidate_url": "https://t.me/intelsage",
+      "discovery_regions": [
+        "India"
+      ],
+      "discovery_languages": [
+        "en"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "independent_commentary_candidate",
+      "source_class": "independent_commentary_candidate",
+      "source_affiliation": "unassessed",
+      "source_identity_status": "directory_listed_unverified",
+      "discovery_notes": "Telemetrio India politics directory lists INTEL SAGE. Review authorship, sourcing, repost patterns and political alignment; do not assume independent OSINT standards.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "INTEL SAGE 🇮🇳 (Intel Monk)",
+      "description": "#ForIndiaAnything 🇮🇳 (Managed By Team Intel Monk)"
+    },
+    {
+      "username": "isnreport",
+      "candidate_url": "https://t.me/isnreport",
+      "discovery_regions": [
+        "India"
+      ],
+      "discovery_languages": [
+        "en"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "independent_osint_media_candidate",
+      "source_class": "independent_osint_media_candidate",
+      "source_affiliation": "reference_folder_source_identity_or_affiliation_unassessed",
+      "source_identity_status": "public_directory_or_telegram_preview_match_requires_review",
+      "discovery_notes": "Public preview identifies ISN as a digital news network covering global and Indian affairs, OSINT and political developments.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "India Sentinel Network",
+      "description": "instagram.com/isn.report\n\nISN | Sentinel Network\nDigital news network covering global and Indian affairs, public interest, OSINT news and political developments.\n\n📧 isnreport@gmail.com"
+    },
+    {
+      "username": "itwingdmk",
+      "candidate_url": "https://t.me/itwingdmk",
+      "discovery_regions": [
+        "India"
+      ],
+      "discovery_languages": [
+        "ta"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "political_actor_candidate",
+      "source_class": "political_actor_candidate",
+      "source_affiliation": "DMK_IT_Wing_affiliation_claimed",
+      "source_identity_status": "directory_listed_unverified",
+      "discovery_notes": "Telemetrio catalog identifies DMK IT Wing. Party communication/actor source; verify official ownership and assess campaign messaging separately from reporting.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "DMK IT Wing",
+      "description": "Official #DMKITWing. follow 👇\n\nWA: whatsapp.com/channel/0029Va4Z7ju7j6gDEeegs737\n\nInsta: instagram.com/dmkitwing"
+    },
+    {
+      "username": "jai_tdp",
+      "candidate_url": "https://t.me/jai_tdp",
+      "discovery_regions": [
+        "India"
+      ],
+      "discovery_languages": [
+        "te"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "political_actor_candidate",
+      "source_class": "political_actor_candidate",
+      "source_affiliation": "Telugu_Desam_Party_claimed_verified_by_Telemetrio",
+      "source_identity_status": "directory_listed_unverified",
+      "discovery_notes": "Telemetrio channel profile identifies this as the official TDP broadcast account and displayed a Telegram verification mark. Party-originated statements are actor evidence, not independent corroboration.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "Telugu Desam Party",
+      "description": "Official account for TDP Broadcasts"
+    },
+    {
+      "username": "KarnatakaBJP",
+      "candidate_url": "https://t.me/KarnatakaBJP",
+      "discovery_regions": [
+        "India"
+      ],
+      "discovery_languages": [
+        "kn"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "political_actor_candidate",
+      "source_class": "political_actor_candidate",
+      "source_affiliation": "BJP_Karnataka_association_claimed",
+      "source_identity_status": "directory_or_public_profile_lead_unverified",
+      "discovery_notes": "Public Telegram preview identifies this as BJP Karnataka's official channel, but previewed posts are old. Keep as an inactive/stale review lead until current activity is confirmed.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "BJP Karnataka",
+      "description": "Official Telegram Channel of BJP Karnataka"
+    },
+    {
+      "username": "Ministry_Of_Defence_Gvt_India",
+      "candidate_url": "https://t.me/Ministry_Of_Defence_Gvt_India",
+      "discovery_regions": [
+        "India"
+      ],
+      "discovery_languages": [
+        "en"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "official_defence_information_candidate",
+      "source_class": "official_government_candidate",
+      "source_affiliation": "unassessed_or_candidate_identity",
+      "source_identity_status": "public_preview_or_official_reference_found",
+      "discovery_notes": "Public Telegram page self-identifies as the Directorate of Public Relations, Ministry of Defence, Government of India; low audience and activity not established. Verify through ministry-owned links before promotion.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "Ministry of Defence Government of India 🇮🇳",
+      "description": "This is the official Telegram channel of\nDirectorate of Public Relations, Ministry of\nDefence, Government of India.  🇮🇳"
+    },
+    {
+      "username": "NationalJusticeParty",
+      "candidate_url": "https://t.me/NationalJusticeParty",
+      "discovery_regions": [
+        "India"
+      ],
+      "discovery_languages": [
+        "en"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "political_party_actor_candidate",
+      "source_class": "political_party_actor_candidate",
+      "source_affiliation": "self_described_official_party_update_channel",
+      "source_identity_status": "public_preview_matches_channel_description",
+      "discovery_notes": "Self-described official party update channel. Treat as actor-originated content; inspect posts and independently verify claims. Public preview contains at least one repost with a racial slur; do not amplify it.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "The National Justice Party 🎉",
+      "description": "This is the official update channel for The National Justice Party."
+    },
+    {
+      "username": "news_of_bangladesh",
+      "candidate_url": "https://t.me/news_of_bangladesh",
+      "discovery_regions": [
+        "Bangladesh"
+      ],
+      "discovery_languages": [
+        "bn"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "unverified_news_aggregator_candidate",
+      "source_class": "unknown_source_candidate",
+      "source_affiliation": "unassessed_or_candidate_identity",
+      "source_identity_status": "public_preview_or_official_reference_found",
+      "discovery_notes": "Public Bangla news aggregator explicitly warns that many posts are not verified. Low-volume lead source only; do not treat its posts as corroboration.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "বাংলাদেশের খবর 🇧🇩| News of Bangladesh 🇧🇩( বাংলাদেশ)",
+      "description": "( এই চ্যানেলের অনেক খবর যাচাই-বাছাই ছাড়া পোস্ট করা হয়ে থাকে। যার কারণে প্রচারিত খবরটি সঠিক নাও হতে পারে।চ্যানেল থেকে প্রাপ্ত খবর নিজ দায়িত্বে যাচাই করে প্রচার করবেন।)"
+    },
+    {
+      "username": "newsboxbangla02",
+      "candidate_url": "https://t.me/newsboxbangla02",
+      "discovery_regions": [
+        "Bangladesh"
+      ],
+      "discovery_languages": [
+        "bn"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "bangladesh_news_or_commentary_candidate",
+      "source_class": "bangladesh_news_or_commentary_candidate",
+      "source_affiliation": "possible_related_or_backup_feed_unconfirmed",
+      "source_identity_status": "user_supplied_url_and_forward_reference_lead",
+      "discovery_notes": "User supplied exact URL; public Telegram search result shows posts on the established News Box Bangla channel forwarding content attributed to @newsboxbangla02. This suggests a related or backup feed but does not independently prove common ownership; keep separate and verify relationship.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "News Box Bangla 2.0",
+      "description": "Free World 🌎 ✨️"
+    },
+    {
+      "username": "newspediabd",
+      "candidate_url": "https://t.me/newspediabd",
+      "discovery_regions": [
+        "Bangladesh"
+      ],
+      "discovery_languages": [
+        "bn"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "bangladesh_news_candidate",
+      "source_class": "bangladesh_news_candidate",
+      "source_affiliation": "unassessed_directory_listed_source",
+      "source_identity_status": "public_directory_match",
+      "discovery_notes": "Directory profile describes a Bangla domestic and international news feed; publisher identity and editorial standards need review.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "News Pedia-নিউজ পিডিয়া",
+      "description": "🗞️ নিউজ পিডিয়া | News Pedia\nদেশ-বিদেশের খবর, প্রযুক্তির আপডেট, রাজনীতি, খেলাধুলা ও বিনোদনের প্রতিটি গুরুত্বপূর্ণ মুহূর্ত — বাংলায়, সহজভাবে।\nআমরা শেয়ার করি তথ্যনির্ভর, যাচাই করা আপডেট ।\n\n📲 ২৪/৭ আপডেট পেতে যুক্ত হোন:\n ✅ https://t.me/newspediabd"
+    },
+    {
+      "username": "Nucleus71official",
+      "candidate_url": "https://t.me/Nucleus71official",
+      "discovery_regions": [
+        "Bangladesh"
+      ],
+      "discovery_languages": [
+        "bn"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "political_actor_candidate",
+      "source_class": "political_actor_candidate",
+      "source_affiliation": "organization_and_affiliation_unverified",
+      "source_identity_status": "directory_or_public_profile_lead_unverified",
+      "discovery_notes": "Directory-listed as an official channel but the organisation and account authenticity are unverified. Treat as an actor source until independently identified.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "Nucleus 71 - Official",
+      "description": "বঙ্গবন্ধু - মুক্তিযুদ্ধ - বাংলাদেশ 🇧🇩"
+    },
+    {
+      "username": "pib_factcheck",
+      "candidate_url": "https://t.me/pib_factcheck",
+      "discovery_regions": [
+        "India"
+      ],
+      "discovery_languages": [
+        "en"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "official_institutional_candidate",
+      "source_class": "official_institutional_candidate",
+      "source_affiliation": "Government_of_India_PIB_Fact_Check_claimed",
+      "source_identity_status": "directory_listed_unverified",
+      "discovery_notes": "Telemetrio profile identifies PIB Fact Check. Verify official PIB cross-link; institutional fact-checks should be assessed through their cited evidence.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "PIB Fact Check",
+      "description": "Countering misinformation on Govt. policies/schemes. \n\nSuspect a Govt. related news to be fake? Send it to us at +918799711259/socialmedia@pib.gov.in"
+    },
+    {
+      "username": "pusab2024",
+      "candidate_url": "https://t.me/pusab2024",
+      "discovery_regions": [
+        "Bangladesh"
+      ],
+      "discovery_languages": [
+        "bn"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "student_organisation_actor_candidate",
+      "source_class": "student_organisation_actor_candidate",
+      "source_affiliation": "unassessed_directory_listed_source",
+      "source_identity_status": "public_directory_match",
+      "discovery_notes": "Directory-listed student organisation channel; verify identity and distinguish organisational statements from independently confirmed events.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "PUSAB",
+      "description": "Private University Students Alliance of Bangladesh-PUSAB is the biggest Bangladeshi Students community whose vision is to make the students to be united"
+    },
+    {
+      "username": "revealing_the_truths",
+      "candidate_url": "https://t.me/revealing_the_truths",
+      "discovery_regions": [
+        "Bangladesh"
+      ],
+      "discovery_languages": [
+        "bn"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "bangladesh_commentary_candidate",
+      "source_class": "bangladesh_commentary_candidate",
+      "source_affiliation": "unassessed_directory_listed_source",
+      "source_identity_status": "public_directory_match",
+      "discovery_notes": "Directory-listed Bangla political/social commentary channel; claims and affiliation require review.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "সত্যের উন্মোচন-Revealing The Truthツ",
+      "description": "আসসালামু আলাইকুম।\nআমাদের এই ছোট্ট চ্যানেলটি কোটা বিরোধী আন্দোলনের সময় তৈরি করা হয়েছে। এখানে ছাত্রদের পক্ষে এবং স্বৈরাচারীদের বিপক্ষে নিউজ প্রচার করা হয়েছে। যা এখনও বিদ্যমান।"
+    },
+    {
+      "username": "savebangladeshistudents8",
+      "candidate_url": "https://t.me/savebangladeshistudents8",
+      "discovery_regions": [
+        "Bangladesh"
+      ],
+      "discovery_languages": [
+        "bn"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "student_advocacy_actor_candidate",
+      "source_class": "student_advocacy_actor_candidate",
+      "source_affiliation": "unassessed_directory_listed_source",
+      "source_identity_status": "public_directory_match",
+      "discovery_notes": "Directory-listed student-advocacy channel; treat mobilisation and claims as actor-originated evidence.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "Save Bangladeshi Students",
+      "description": ""
+    },
+    {
+      "username": "SomvabboSotto",
+      "candidate_url": "https://t.me/SomvabboSotto",
+      "discovery_regions": [
+        "Bangladesh"
+      ],
+      "discovery_languages": [
+        "bn"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "unclassified_bangladesh_language_source_candidate",
+      "source_class": "unclassified_bangladesh_language_source_candidate",
+      "source_affiliation": "unassessed",
+      "source_identity_status": "user_supplied_url_not_independently_verified",
+      "discovery_notes": "Exact public URL supplied by user. Public preview/indexing did not independently establish channel identity, operator or editorial role; retain as an unverified user-supplied Bangladesh-language source lead pending analyst review.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "সম্ভাব্য সত্য",
+      "description": "কিছু লেখা ও তথ্য সংগ্রহ করা, কিছু সাম্প্রতিক খবর শেয়ার করা এবং নিজের অল্প কিছু কথা বলার জন্য..."
+    },
+    {
+      "username": "studentandolon",
+      "candidate_url": "https://t.me/studentandolon",
+      "discovery_regions": [
+        "Bangladesh"
+      ],
+      "discovery_languages": [
+        "bn"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "political_movement_candidate",
+      "source_class": "political_movement_candidate",
+      "source_affiliation": "student_movement_affiliation_unassessed",
+      "source_identity_status": "directory_or_public_profile_lead_unverified",
+      "discovery_notes": "Directory-listed Bangla politics/student-movement channel. Operator, affiliation and source provenance are unverified.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "Bangla Politics",
+      "description": "Join our channel to get updates on all the news happening in Bangladesh after the July 24th movement and share it with your friends.\n\n#খবর #news #নিউজ #নির্বাচন২০২৬ #iranwarnews #Israelwarnews"
+    },
+    {
+      "username": "studentsagainstdiscrimination",
+      "candidate_url": "https://t.me/studentsagainstdiscrimination",
+      "discovery_regions": [
+        "Bangladesh"
+      ],
+      "discovery_languages": [
+        "bn"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "political_movement_candidate",
+      "source_class": "political_movement_candidate",
+      "source_affiliation": "Bangladesh_student_movement_association_claimed",
+      "source_identity_status": "directory_or_public_profile_lead_unverified",
+      "discovery_notes": "Directory-listed student movement channel. Treat as an actor-originated source for statements and mobilisation, not independent incident corroboration.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "বৈষম্যবিরোধী ছাত্র আন্দোলন (অফিসিয়াল)",
+      "description": ""
+    },
+    {
+      "username": "thecockroachchannel",
+      "candidate_url": "https://t.me/thecockroachchannel",
+      "discovery_regions": [
+        "India"
+      ],
+      "discovery_languages": [
+        "hi"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "political_party_and_movement_actor_candidate",
+      "source_class": "political_party_and_movement_actor_candidate",
+      "source_affiliation": "self_described_official_Cockroach_Janta_Party_channel",
+      "source_identity_status": "public_preview_matches_self_description",
+      "discovery_notes": "Self-described official party channel, with political commentary, protest coverage and mobilisation posts. Treat as an actor/supporter source; verify event claims independently.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "Cockroach Janta Party",
+      "description": "This is the official channel of cockroach janta party"
+    },
+    {
+      "username": "TimesOf_Bangladesh",
+      "candidate_url": "https://t.me/TimesOf_Bangladesh",
+      "discovery_regions": [
+        "Bangladesh"
+      ],
+      "discovery_languages": [
+        "bn"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "media_candidate",
+      "source_class": "media_candidate",
+      "source_affiliation": "publisher_identity_unverified",
+      "source_identity_status": "directory_or_public_profile_lead_unverified",
+      "discovery_notes": "Directory-listed news channel. Publisher identity, editorial standards, activity and original reporting are unverified.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "𝗧𝗶𝗺𝗲𝘀 𝗼𝗳 𝗕𝗮𝗻𝗴𝗹𝗮𝗱𝗲𝘀𝗵",
+      "description": "যুদ্ধ, সংঘাত, রাজনীতি, ইসলাম, নিউজ বিশ্লেষণ ||\nদেশ-বিদেশের সকল সংবাদের পূর্নাঙ্গ প্লাটফর্ম \"𝗧𝗶𝗺𝗲𝘀 𝗼𝗳 𝗕𝗮𝗻𝗴𝗹𝗮𝗱𝗲𝘀𝗵\" এ আপনাকে স্বাগতম।\nচ্যানেল লিংক ⤵️ https://t.me/+-ugHjfXOamw0NmNl"
+    },
+    {
+      "username": "TimesOfEra",
+      "candidate_url": "https://t.me/TimesOfEra",
+      "discovery_regions": [
+        "Bangladesh"
+      ],
+      "discovery_languages": [
+        "bn"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "news_candidate",
+      "source_class": "news_candidate",
+      "source_affiliation": "reference_folder_source_identity_or_affiliation_unassessed",
+      "source_identity_status": "public_directory_or_telegram_preview_match_requires_review",
+      "discovery_notes": "Telegram Register lists exact channel title and handle; verify current editorial identity and activity.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "Times Of Era",
+      "description": "দেশ, জাতি, মুসলিম উম্মাহ, ফিলিস্তিন ইস্যু সহ বিশ্বের সকল গুরুত্বপূর্ণ বিষয় সম্পর্কে খবরাখবর এবং বিশ্লেষণ ধর্মী পর্যালোচনা পেতে চোখ রাখুন আমাদের চ্যানেলে [Times Of Era]"
+    },
+    {
+      "username": "warriorsof24",
+      "candidate_url": "https://t.me/warriorsof24",
+      "discovery_regions": [
+        "Bangladesh"
+      ],
+      "discovery_languages": [
+        "bn"
+      ],
+      "discovery_queries": [],
+      "discovery_providers": [
+        "existing_south_asia_seed"
+      ],
+      "candidate_category": "political_movement_actor_candidate",
+      "source_class": "political_movement_actor_candidate",
+      "source_affiliation": "unassessed_directory_listed_source",
+      "source_identity_status": "public_directory_match",
+      "discovery_notes": "Bangladesh directory-listed 2024 movement channel; actor-originated posts are not independent confirmation.",
+      "first_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "last_seen_utc": "2026-12-09T16:47:16.154054+00:00",
+      "review_status": "UNREVIEWED_CANDIDATE",
+      "collection_status": "NOT_ENABLED",
+      "enabled_for_collection": false,
+      "accessible": true,
+      "title": "চব্বিশের যোদ্ধা • Warriors of 24",
+      "description": "আমরা ১৯৭১ এর স্বাধীনতা যুদ্ধ দেখিনি, তবে ২০২৪ এ এসে স্বৈরাচারীর বিরুদ্ধে যুদ্ধ দেখেছি। আর এই ২৪ এর যুদ্ধ থেকে আমরা সদা-সর্বদা প্রস্তুত জনসাধারণের মাঝে সঠিক তথ্য পৌঁছে দিতে।"
+    }
+  ]
+}
