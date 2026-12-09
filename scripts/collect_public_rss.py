@@ -160,18 +160,21 @@ def collect_source(source, now):
                 body += " — " + item["summary"]
             rows.append({
                 "channel_username": source["source_id"],
+                "source_id": source["source_id"],
                 "channel_id": "",
                 "message_id": item_id.split(":", 1)[1],
                 "published_at": published.astimezone(TZ).isoformat(),
                 "collected_at": now.isoformat(),
                 "text": body[:3000],
                 "source_url": item["url"],
+                "article_domain": (urlparse(item["url"]).hostname or "").lower(),
                 "language": source.get("language", "unknown"),
                 "priority_region": source.get("priority_region", "global"),
                 "source_class": source.get("source_class", "unknown"),
                 "source_type": "public_rss_article",
                 "source_affiliation": source.get("source_affiliation", "unassessed"),
                 "monitoring_weight": source.get("monitoring_weight", "standard"),
+                "source_role": source.get("source_role", "direct_publisher_feed"),
                 "publisher_name": source.get("publisher_name", source["source_id"]),
                 "platform": "RSS/Atom",
                 "article_title": item["title"],
@@ -205,7 +208,7 @@ def main():
     rows.sort(key=lambda row: row.get("published_at") or "", reverse=True)
     out = OUT / report_day
     out.mkdir(parents=True, exist_ok=True)
-    fields = ["channel_username", "channel_id", "message_id", "published_at", "collected_at", "text", "source_url", "language", "priority_region", "source_class", "source_type", "source_affiliation", "monitoring_weight", "publisher_name", "platform", "article_title", "article_summary", "feed_url", "guid", "evidence_status"]
+    fields = ["channel_username", "channel_id", "message_id", "published_at", "collected_at", "text", "source_url", "language", "priority_region", "source_class", "source_type", "source_affiliation", "monitoring_weight", "publisher_name", "platform", "article_title", "article_summary", "article_domain", "source_id", "source_role", "feed_url", "guid", "evidence_status"]
     with (out / "news_articles.csv").open("w", encoding="utf-8-sig", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()
