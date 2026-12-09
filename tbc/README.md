@@ -111,3 +111,12 @@ For the existing TBC bot, replace only the existing `/summary` command with the 
 - Results are written separately to `discovery/south_asia_telegram_candidates.json`, `.csv` and `south_asia_discovery_summary.json`. This does not alter the global candidate registry or `config/channels.json`.
 - The 1,000 setting is an inspection ceiling, not a promise that 1,000 new unique channels will be found. Search indexes are incomplete and may block requests. Candidate identity, country, activity, affiliation and reliability remain unverified.
 - For an existing TBC installation, create a new command named `southasia` and paste [south_asia_discovery_tbc_command.txt](south_asia_discovery_tbc_command.txt). Run `/southasia` to view registry counts and up to 15 candidate leads. It is read-only and does not activate sources.
+
+
+## South Asia independent news and alert update
+
+The South Asia news layer is separate from Telegram channel discovery. `config/news_sources.json` now includes direct publisher feeds for The Hindu, The Indian Express, Alt News, Down To Earth, Dawn, The Express Tribune, The Kathmandu Post, Onlinekhabar and EconomyNext, alongside the existing Bangladesh publishers. Country-level Google News feeds are retained as a separate discovery-aggregator class, including Bhutan and Maldives; aggregator results are not counted as independent publishers and the underlying article publisher must be checked.
+
+The RSS collector preserves the configured source ID, source role and the article's host domain in each record. This helps distinguish the feed provider from the actual publisher linked by an aggregator. All articles remain UNVERIFIED source leads.
+
+For an existing TBC installation, use [south_asia_news_alert_update.txt](south_asia_news_alert_update.txt) to replace only the existing `news` and `alert_poll` commands. `/news` displays direct South Asia publisher articles first and puts aggregator results in a separate section. `alert_poll` prioritises new South Asia direct-publisher reports, then aggregator leads, then other regions. It marks only sent items as seen so unsent new reports remain queued for the next poll. The existing `/alerts_on` and `/alerts_off` commands are unchanged; alerts remain opt-in and continue on the existing two-hour schedule. GitHub commits do not deploy commands into Telebot Creator; paste/save both command replacements manually. Do not import a recovery package or change `.env`, owner IDs, webhook or alert enablement settings.
