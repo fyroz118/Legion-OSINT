@@ -1,0 +1,46 @@
+if str(u) in [str(x) for x in OWNER_IDS] and message.chat.type == "private":
+    try:
+        url = "https://raw.githubusercontent.com/fyroz118/Legion-OSINT/main/discovery/south_asia_telegram_candidates.json"
+        response = HTTP.get(url)
+        if response.status_code != 200:
+            bot.sendMessage("South Asia discovery registry is not available yet. Run GitHub Actions: South Asia public Telegram channel discovery.")
+        else:
+            data = response.json()
+            candidates = data.get("candidates", [])
+            lines = [
+                "LEGION-OSINT - SOUTH ASIA TELEGRAM DISCOVERY",
+                "Scope: Bangladesh, India, Pakistan, Afghanistan, Nepal, Bhutan, Sri Lanka and Maldives",
+                "Generated UTC: " + str(data.get("generated_at_utc", "unknown")),
+                "Unique candidate records: " + str(data.get("unique_candidates", len(candidates))),
+                "Preview checks: " + str(data.get("preview_checks_this_run", 0)),
+                "Search queries: " + str(data.get("queries_attempted", 0)),
+                "Unreviewed / not enabled: " + str(data.get("unreviewed_not_enabled_candidates", 0)),
+                "",
+                "UNREVIEWED CHANNEL LEADS"
+            ]
+            shown = 0
+            for item in candidates:
+                if item.get("collection_status") != "ACTIVE_ALLOWLIST" and shown < 15:
+                    lines.append("@" + str(item.get("username", "unknown")))
+                    lines.append("Title: " + str(item.get("title", "not available"))[:100])
+                    lines.append("Country/query context: " + ", ".join(item.get("discovery_regions", [])))
+                    lines.append("Language: " + ", ".join(item.get("discovery_languages", [])))
+                    lines.append("Accessible preview: " + str(item.get("accessible", "not checked")))
+                    lines.append(str(item.get("candidate_url", "")))
+                    lines.append("")
+                    shown += 1
+            if shown == 0:
+                lines.append("No candidate records are currently available.")
+            lines.append("All entries are unverified discovery leads. Check channel identity, country, activity, affiliation and reliability before any collection decision. This command does not activate channels.")
+            chunk = ""
+            for line in lines:
+                addition = line + "\n"
+                if len(chunk) + len(addition) > 3500 and chunk:
+                    bot.sendMessage(chunk)
+                    chunk = addition
+                else:
+                    chunk = chunk + addition
+            if chunk.strip():
+                bot.sendMessage(chunk.rstrip())
+    except Exception as e:
+        bot.sendMessage("South Asia discovery error: " + str(e))
