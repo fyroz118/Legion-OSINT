@@ -1,0 +1,107 @@
+Command: news
+---
+if str(u) in [str(x) for x in OWNER_IDS] and message.chat.type == "private":
+    try:
+        response = HTTP.get(FEED_URL)
+        if response.status_code != 200:
+            bot.sendMessage("The public collection feed is temporarily unavailable. Try again later.")
+        else:
+            data = response.json()
+            posts = data.get("posts", [])
+            south_asia = ["bangladesh", "india", "pakistan", "afghanistan", "nepal", "bhutan", "sri_lanka", "maldives"]
+            direct = []
+            discovery = []
+            for post in posts:
+                if post.get("platform") == "RSS/Atom" or post.get("source_type") == "public_rss_article":
+                    region = str(post.get("priority_region", "")).lower()
+                    if region in south_asia:
+                        if str(post.get("source_class", "")).lower() == "search_aggregator" or str(post.get("source_role", "")).lower() == "discovery_aggregator":
+                            discovery.append(post)
+                        else:
+                            direct.append(post)
+            lines = ["LEGION-OSINT — SOUTH ASIA INDEPENDENT NEWS", "Direct publisher feeds first. Aggregator results are separated and are not independent publishers.", "All items are unverified source reports; open the original link before relying on a claim."]
+            if direct:
+                lines.append("\nDIRECT PUBLISHER REPORTS")
+                for post in direct[:10]:
+                    publisher = post.get("publisher_name") or post.get("article_domain") or "Unknown publisher"
+                    domain = post.get("article_domain") or ""
+                    lines.append("\n" + str(post.get("priority_region", "unknown")).upper() + " | " + str(publisher) + " | " + str(domain) + " | " + str(post.get("published_at") or "time unknown") + "\n" + " ".join(str(post.get("text", "")).split())[:260] + "\n" + str(post.get("source_url", "")))
+            else:
+                lines.append("\nNo direct South Asia publisher articles in the current 72-hour feed window.")
+            if discovery:
+                lines.append("\nAGGREGATOR DISCOVERY — VERIFY THE UNDERLYING PUBLISHER")
+                for post in discovery[:5]:
+                    lines.append("\n" + str(post.get("priority_region", "unknown")).upper() + " | " + str(post.get("published_at") or "time unknown") + "\n" + " ".join(str(post.get("text", "")).split())[:220] + "\n" + str(post.get("source_url", "")))
+            bot.sendMessage("\n".join(lines)[:3900], disable_web_page_preview=True)
+    except Exception:
+        bot.sendMessage("South Asia news feed unavailable. Check /status and /coverage.")
+else:
+    bot.sendMessage("Access denied. Legion-OSINT is restricted to its owner in private chat.")
+---
+
+Command: alert_poll
+---
+if str(u) in [str(x) for x in OWNER_IDS] and message.chat.type == "private":
+    try:
+        response = HTTP.get(FEED_URL)
+        if response.status_code != 200:
+            bot.sendMessage("The public collection feed is temporarily unavailable. The next scheduled check will retry.")
+            if User.getData("legion_alerts_enabled"):
+                Bot.runCommandAfter(7200, "alert_poll")
+        else:
+            data = response.json()
+            posts = data.get("posts", [])
+            if User.getData("legion_alerts_enabled"):
+                seen = User.getData("legion_alert_seen") or []
+                new_posts = []
+                for post in posts:
+                    post_id = str(post.get("id", ""))
+                    if post_id and post_id not in seen:
+                        new_posts.append(post)
+                south_asia = ["bangladesh", "india", "pakistan", "afghanistan", "nepal", "bhutan", "sri_lanka", "maldives"]
+                regional_direct = []
+                regional_aggregator = []
+                other_new = []
+                for post in new_posts:
+                    region = str(post.get("priority_region", "")).lower()
+                    is_aggregator = str(post.get("source_class", "")).lower() == "search_aggregator" or str(post.get("source_role", "")).lower() == "discovery_aggregator"
+                    if region in south_asia and is_aggregator:
+                        regional_aggregator.append(post)
+                    elif region in south_asia:
+                        regional_direct.append(post)
+                    else:
+                        other_new.append(post)
+                regional_direct.sort(key=lambda p: str(p.get("published_at") or ""), reverse=True)
+                regional_direct.sort(key=lambda p: (0 if str(p.get("monitoring_weight", "")).lower() == "high" else 1, 0 if str(p.get("platform", "")).lower() == "rss/atom" else 1))
+                regional_aggregator.sort(key=lambda p: str(p.get("published_at") or ""), reverse=True)
+                other_new.sort(key=lambda p: str(p.get("published_at") or ""), reverse=True)
+                selected = regional_direct[:5]
+                if len(selected) < 5:
+                    selected.extend(regional_aggregator[:5 - len(selected)])
+                if len(selected) < 5:
+                    selected.extend(other_new[:5 - len(selected)])
+                lines = ["LEGION-OSINT — NEW SOUTH ASIA NEWS & SOURCE ALERTS", "Newly collected reports only. These are not verified incidents or automatic breaking-news judgments."]
+                alerted_ids = []
+                for post in selected:
+                    post_id = str(post.get("id", ""))
+                    if post_id:
+                        alerted_ids.append(post_id)
+                    publisher = post.get("publisher_name") or post.get("channel_username") or "Unknown source"
+                    lines.append("\n" + str(post.get("priority_region", "unknown")).upper() + " | " + str(publisher) + " | " + str(post.get("platform", "unknown")) + " | " + str(post.get("published_at") or "time unknown") + "\nClass: " + str(post.get("source_class", "unknown")) + " | Weight: " + str(post.get("monitoring_weight", "standard")) + "\n" + " ".join(str(post.get("text", "")).split())[:240] + "\n" + str(post.get("source_url", "")))
+                if selected:
+                    bot.sendMessage("\n".join(lines)[:3900], disable_web_page_preview=True)
+                updated_seen = list(seen)
+                for post_id in alerted_ids:
+                    if post_id not in updated_seen:
+                        updated_seen.append(post_id)
+                for post in new_posts:
+                    post_id = str(post.get("id", ""))
+                    if post_id and post_id not in updated_seen:
+                        updated_seen.append(post_id)
+                User.saveData("legion_alert_seen", updated_seen[-1800:])
+                Bot.runCommandAfter(7200, "alert_poll")
+    except Exception:
+        if User.getData("legion_alerts_enabled"):
+            Bot.runCommandAfter(7200, "alert_poll")
+else:
+    bot.sendMessage("Access denied. Legion-OSINT is restricted to its owner in private chat.")
