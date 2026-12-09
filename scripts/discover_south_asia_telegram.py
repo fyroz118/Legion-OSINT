@@ -94,3 +94,98 @@ def build_queries():
                     seen.add(row[2]); out.append(row)
     return out[:MAX_QUERIES]
 
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    path = OUT / "south_asia_telegram_candidates.json"
+    prior = {}
+    if path.exists():
+        try:
+            prior = {x["username"].lower(): x for x in json.loads(path.read_text(encoding="utf-8")).get("candidates", [])}
+        except Exception:
+            prior = {}
+    seed_path = OUT / "seed_candidates.json"
+    seed_count = 0
+    if seed_path.exists():
+        try:
+            seeds = json.loads(seed_path.read_text(encoding="utf-8")).get("candidates", [])
+        except Exception:
+            seeds = []
+        for seed in seeds:
+            region = seed.get("region")
+            username = str(seed.get("username", "")).strip().lstrip("@")
+            if region not in REGIONS or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{3,31}", username):
+                continue
+            row = prior.setdefault(username.lower(), {"username": username, "candidate_url": "https://t.me/" + username, "discovery_regions": [], "discovery_languages": [], "discovery_queries": [], "discovery_providers": []})
+            row["discovery_regions"] = sorted(set(row.get("discovery_regions", [])) | {region})
+            row["discovery_languages"] = sorted(set(row.get("discovery_languages", [])) | {seed.get("language", "unknown")})
+            row["discovery_providers"] = sorted(set(row.get("discovery_providers", [])) | {"existing_south_asia_seed"})
+            for field in ("candidate_category", "source_class", "source_affiliation", "source_identity_status", "discovery_notes"):
+                if seed.get(field):
+                    row[field] = seed[field]
+            seed_count += 1
+    stats = {p: {"attempted": 0, "queries_with_links": 0, "errors": 0} for p in PROVIDERS}
+    queries = build_queries()
+    for region, language, query in queries:
+        for provider in PROVIDERS:
+            st = stats[provider]
+            if st["errors"] >= 5 or st.get("empty", 0) >= 18:
+                continue
+            st["attempted"] += 1
+            try:
+                usernames, _, status = search_page(provider, query)
+                if usernames:
+                    st["queries_with_links"] += 1
+                elif status == "no_telegram_links":
+                    st["empty"] = st.get("empty", 0) + 1
+                for username in usernames:
+                    key = username.lower()
+                    row = prior.setdefault(key, {"username": username, "candidate_url": "https://t.me/" + username, "discovery_regions": [], "discovery_languages": [], "discovery_queries": [], "discovery_providers": []})
+                    for field, value in (("discovery_regions", region), ("discovery_languages", language), ("discovery_queries", query), ("discovery_providers", provider)):
+                        row[field] = sorted(set(row.get(field, [])) | {value})
+            except Exception:
+                st["errors"] += 1
+            time.sleep(0.35)
+    rows = list(prior.values())
+    stamp = datetime.now(timezone.utc).isoformat()
+    for row in rows:
+        row["first_seen_utc"] = row.get("first_seen_utc") or stamp
+        row["last_seen_utc"] = stamp
+        row["source_class"] = row.get("source_class") or "unknown"
+        row["source_affiliation"] = row.get("source_affiliation") or "unassessed"
+        row["review_status"] = "UNREVIEWED_CANDIDATE"
+        row["collection_status"] = "NOT_ENABLED"
+        row["enabled_for_collection"] = False
+    rows.sort(key=lambda x: (-len(x.get("discovery_queries", [])), x["username"].lower()))
+    for row in rows[:MAX_PREVIEWS]:
+        try:
+            row.update(inspect_preview(row["username"]))
+        except Exception as exc:
+            row["preview_error"] = type(exc).__name__
+        time.sleep(0.2)
+    payload = {
+        "generated_at_utc": stamp,
+        "scope": "Bangladesh, India, Pakistan, Afghanistan, Nepal, Bhutan, Sri Lanka and Maldives only",
+        "unique_candidates": len(rows),
+        "south_asia_seed_candidates_loaded": seed_count,
+        "queries_attempted": len(queries),
+        "preview_checks_this_run": min(len(rows), MAX_PREVIEWS),
+        "unreviewed_not_enabled_candidates": len(rows),
+        "provider_diagnostics": stats,
+        "limitations": ["Public web search is incomplete and ranking-biased.", "1000 is a preview ceiling, not a guarantee of 1000 newly discovered channels.", "Regional attribution requires profile-level verification.", "No private channels are accessed.", "No candidate is automatically enabled."],
+        "candidates": rows
+    }
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    fields = ["username","candidate_url","title","description","accessible","source_class","source_affiliation","source_identity_status","review_status","collection_status","enabled_for_collection","discovery_regions","discovery_languages","discovery_queries","discovery_providers","discovery_notes"]
+    with (OUT / "south_asia_telegram_candidates.csv").open("w", newline="", encoding="utf-8-sig") as f:
+        w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore"); w.writeheader()
+        for row in rows:
+            w.writerow({**row, "discovery_regions":";".join(row.get("discovery_regions",[])), "discovery_languages":";".join(row.get("discovery_languages",[])), "discovery_queries":" | ".join(row.get("discovery_queries",[])), "discovery_providers":";".join(row.get("discovery_providers",[]))})
+    summary = {k:v for k,v in payload.items() if k != "candidates"}
+    (OUT / "south_asia_discovery_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps({k:payload[k] for k in ("unique_candidates","south_asia_seed_candidates_loaded","queries_attempted","preview_checks_this_run","unreviewed_not_enabled_candidates")}, ensure_ascii=False))
+    if not rows:
+        raise RuntimeError("No South Asia candidates were found or seeded.")
+
+if __name__ == "__main__":
+    main()
