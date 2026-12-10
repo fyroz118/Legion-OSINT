@@ -52,7 +52,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add discovery/south_asia_telegram_candidates.json discovery/south_asia_telegram_candidates.csv discovery/south_asia_discovery_summary.json
+          git add discovery/south_asia_telegram_candidates.json discovery/south_asia_telegram_candidates.csv discovery/south_asia_discovery_summary.json config/channels.json
           if ! git diff --cached --quiet; then
             git commit -m "Update South Asia public Telegram candidate registry"
             git fetch origin main
