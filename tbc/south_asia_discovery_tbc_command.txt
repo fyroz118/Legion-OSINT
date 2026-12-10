@@ -1,37 +1,106 @@
 if str(u) in [str(x) for x in OWNER_IDS] and message.chat.type == "private":
     try:
-        url = "https://raw.githubusercontent.com/fyroz118/Legion-OSINT/main/discovery/south_asia_telegram_candidates.json"
-        response = HTTP.get(url)
-        if response.status_code != 200:
-            bot.sendMessage("South Asia discovery registry is not available yet. Run GitHub Actions: South Asia public Telegram channel discovery.")
+        candidate_url = "https://raw.githubusercontent.com/fyroz118/Legion-OSINT/main/discovery/south_asia_telegram_candidates.json"
+        active_url = "https://raw.githubusercontent.com/fyroz118/Legion-OSINT/main/config/channels.json"
+        candidate_response = HTTP.get(candidate_url)
+        active_response = HTTP.get(active_url)
+        if candidate_response.status_code != 200:
+            bot.sendMessage("South Asia discovery registry is unavailable. Run the South Asia public Telegram discovery workflow.")
+        elif active_response.status_code != 200:
+            bot.sendMessage("Active channel registry is unavailable. Try again later.")
         else:
-            data = response.json()
-            candidates = data.get("candidates", [])
-            lines = [
-                "LEGION-OSINT - SOUTH ASIA TELEGRAM DISCOVERY",
-                "Scope: Bangladesh, India, Pakistan, Afghanistan, Nepal, Bhutan, Sri Lanka and Maldives",
-                "Generated UTC: " + str(data.get("generated_at_utc", "unknown")),
-                "Unique candidate records: " + str(data.get("unique_candidates", len(candidates))),
-                "Preview checks: " + str(data.get("preview_checks_this_run", 0)),
-                "Search queries: " + str(data.get("queries_attempted", 0)),
-                "Unreviewed / not enabled: " + str(data.get("unreviewed_not_enabled_candidates", 0)),
-                "",
-                "UNREVIEWED CHANNEL LEADS"
-            ]
-            shown = 0
+            candidate_data = candidate_response.json()
+            active_data = active_response.json()
+            candidates = candidate_data.get("candidates", [])
+            active_channels = active_data.get("channels", [])
+            south_asia = ["bangladesh", "india", "pakistan", "afghanistan", "nepal", "bhutan", "sri_lanka", "maldives"]
+            political_terms = ["politic", "party", "movement", "student", "activist", "election", "parliament", "government", "minister", "campaign", "advocacy", "commentary", "political_actor"]
+            records = []
+            seen = []
             for item in candidates:
-                if item.get("collection_status") != "ACTIVE_ALLOWLIST" and shown < 15:
-                    lines.append("@" + str(item.get("username", "unknown")))
-                    lines.append("Title: " + str(item.get("title", "not available"))[:100])
-                    lines.append("Country/query context: " + ", ".join(item.get("discovery_regions", [])))
-                    lines.append("Language: " + ", ".join(item.get("discovery_languages", [])))
-                    lines.append("Accessible preview: " + str(item.get("accessible", "not checked")))
-                    lines.append(str(item.get("candidate_url", "")))
-                    lines.append("")
-                    shown += 1
-            if shown == 0:
-                lines.append("No candidate records are currently available.")
-            lines.append("All entries are unverified discovery leads. Check channel identity, country, activity, affiliation and reliability before any collection decision. This command does not activate channels.")
+                regions = [str(x).lower() for x in item.get("discovery_regions", [])]
+                category = str(item.get("candidate_category", "")).lower()
+                source_type = str(item.get("source_class", "")).lower()
+                title = str(item.get("title", "")).lower()
+                description = str(item.get("description", "")).lower()
+                searchable = category + " " + source_type + " " + title + " " + description
+                is_political = False
+                for term in political_terms:
+                    if term in searchable:
+                        is_political = True
+                if not is_political:
+                    continue
+                if not any(region in south_asia or region == "south asia" for region in regions):
+                    continue
+                username = str(item.get("username", "")).lower()
+                if not username or username in seen:
+                    continue
+                seen.append(username)
+                records.append({
+                    "username": item.get("username", "unknown"),
+                    "title": item.get("title", "not available"),
+                    "regions": item.get("discovery_regions", []),
+                    "language": item.get("discovery_languages", []),
+                    "category": item.get("candidate_category", "political_candidate"),
+                    "affiliation": item.get("source_affiliation", "unassessed"),
+                    "status": "UNREVIEWED / NOT ENABLED",
+                    "url": item.get("candidate_url", "https://t.me/" + str(item.get("username", ""))),
+                    "notes": item.get("discovery_notes", "Identity and affiliation require review.")
+                })
+            for item in active_channels:
+                region = str(item.get("priority", "")).lower()
+                source_type = str(item.get("source_type", "")).lower()
+                affiliation = str(item.get("source_affiliation", "")).lower()
+                notes = str(item.get("notes", "")).lower()
+                searchable = source_type + " " + affiliation + " " + notes
+                is_political = False
+                for term in political_terms:
+                    if term in searchable:
+                        is_political = True
+                if not is_political:
+                    continue
+                if region not in south_asia and region != "south_asia":
+                    continue
+                username = str(item.get("username", "")).lower()
+                if not username or username in seen:
+                    continue
+                seen.append(username)
+                records.append({
+                    "username": item.get("username", "unknown"),
+                    "title": item.get("username", "not available"),
+                    "regions": [item.get("priority", "South Asia")],
+                    "language": [item.get("language", "unknown")],
+                    "category": item.get("source_type", "political_channel"),
+                    "affiliation": item.get("source_affiliation", "unassessed"),
+                    "status": "ACTIVE REGISTRY — " + str(item.get("source_class", "unknown")),
+                    "url": "https://t.me/" + str(item.get("username", "")),
+                    "notes": item.get("notes", "Treat as actor-originated unless independently established.")
+                })
+            records.sort(key=lambda x: (str(x.get("regions", [""])[0]).lower(), str(x.get("username", "")).lower()))
+            lines = [
+                "LEGION-OSINT — SOUTH ASIA POLITICAL CHANNEL REGISTER",
+                "Scope: Bangladesh, India, Pakistan, Afghanistan, Nepal, Bhutan, Sri Lanka and Maldives",
+                "Generated UTC: " + str(candidate_data.get("generated_at_utc", "unknown")),
+                "Political channel records: " + str(len(records)),
+                "Discovery candidates: " + str(len(candidates)),
+                "Active registry records: " + str(len(active_channels)),
+                "",
+                "This displays political parties, political actors, movements, student organisations, election/government actors and political commentary channels found in the current registries. It is not a complete census of Telegram."
+            ]
+            if records:
+                for item in records:
+                    lines.append("\n@" + str(item.get("username", "unknown")))
+                    lines.append("Title: " + str(item.get("title", "not available"))[:120])
+                    lines.append("Country/region: " + ", ".join(item.get("regions", [])))
+                    lines.append("Language: " + ", ".join(item.get("language", [])))
+                    lines.append("Type: " + str(item.get("category", "unclassified")))
+                    lines.append("Affiliation: " + str(item.get("affiliation", "unassessed")))
+                    lines.append("Registry status: " + str(item.get("status", "unreviewed")))
+                    lines.append("Notes: " + str(item.get("notes", ""))[:220])
+                    lines.append(str(item.get("url", "")))
+            else:
+                lines.append("No matching political channel records are currently listed.")
+            lines.append("\nVerification rules: political actor channels are actor-originated sources, not independent journalism. Candidate records remain unreviewed and are not enabled for collection. Confirm public access, country, ownership, current activity and affiliation before promotion. No private channels are accessed.")
             chunk = ""
             for line in lines:
                 addition = line + "\n"
@@ -42,5 +111,7 @@ if str(u) in [str(x) for x in OWNER_IDS] and message.chat.type == "private":
                     chunk = chunk + addition
             if chunk.strip():
                 bot.sendMessage(chunk.rstrip())
-    except Exception as e:
-        bot.sendMessage("South Asia discovery error: " + str(e))
+    except Exception:
+        bot.sendMessage("South Asia political channel register could not be loaded. Check the public candidate and active registries.")
+else:
+    bot.sendMessage("Access denied. Legion-OSINT is restricted to its owner in private chat.")
