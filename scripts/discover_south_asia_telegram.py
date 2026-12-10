@@ -63,8 +63,8 @@ PLACES = {
 "Maldives": ["Male","Addu City","Fuvahmulah","Kulhudhuffushi"]
 }
 LANGUAGE_NAMES = {"bn":"Bangla","en":"English","hi":"Hindi","ta":"Tamil","te":"Telugu","mr":"Marathi","gu":"Gujarati","kn":"Kannada","ml":"Malayalam","pa":"Punjabi","or":"Odia","as":"Assamese","ur":"Urdu","ps":"Pashto","sd":"Sindhi","fa":"Dari Persian","ne":"Nepali","dz":"Dzongkha","si":"Sinhala","dv":"Dhivehi"}
-MAX_PREVIEWS = max(1, min(5000, int(os.environ.get("MAX_SOUTH_ASIA_PREVIEW_CHECKS", "1000"))))
-MAX_QUERIES = max(20, min(1000, int(os.environ.get("MAX_SOUTH_ASIA_QUERIES", "260"))))
+MAX_PREVIEWS = max(1, min(5000, int(os.environ.get("MAX_SOUTH_ASIA_PREVIEW_CHECKS", "2500"))))
+MAX_QUERIES = max(20, min(1000, int(os.environ.get("MAX_SOUTH_ASIA_QUERIES", "800"))))
 PROVIDERS = ("duckduckgo", "bing", "google")
 
 def build_queries():
@@ -129,7 +129,7 @@ def main():
     for region, language, query in queries:
         for provider in PROVIDERS:
             st = stats[provider]
-            if st["errors"] >= 5 or st.get("empty", 0) >= 18:
+            if st["errors"] >= 12 or st.get("empty", 0) >= 100:
                 continue
             st["attempted"] += 1
             try:
@@ -145,7 +145,7 @@ def main():
                         row[field] = sorted(set(row.get(field, [])) | {value})
             except Exception:
                 st["errors"] += 1
-            time.sleep(0.35)
+            time.sleep(0.20)
     rows = list(prior.values())
     stamp = datetime.now(timezone.utc).isoformat()
     for row in rows:
@@ -162,7 +162,17 @@ def main():
             row.update(inspect_preview(row["username"]))
         except Exception as exc:
             row["preview_error"] = type(exc).__name__
-        time.sleep(0.2)
+        time.sleep(0.10)
+    # Provisional directory approval only; never authenticates a channel or enables collection.
+    for row in rows:
+        if row.get("accessible") is True and str(row.get("title", "")).strip() and row.get("discovery_regions"):
+            row["review_status"] = "AUTO_APPROVED_PROVISIONAL"
+            row["approval_basis"] = "Public preview accessible; title present; South Asia-scoped discovery trail."
+        else:
+            row["review_status"] = "UNREVIEWED_CANDIDATE"
+            row["approval_basis"] = "Did not meet minimum public-preview checks."
+        row["collection_status"] = "NOT_ENABLED"
+        row["enabled_for_collection"] = False
     payload = {
         "generated_at_utc": stamp,
         "scope": "Bangladesh, India, Pakistan, Afghanistan, Nepal, Bhutan, Sri Lanka and Maldives only",
@@ -170,9 +180,10 @@ def main():
         "south_asia_seed_candidates_loaded": seed_count,
         "queries_attempted": len(queries),
         "preview_checks_this_run": min(len(rows), MAX_PREVIEWS),
-        "unreviewed_not_enabled_candidates": len(rows),
+        "unreviewed_not_enabled_candidates": sum(1 for x in rows if x.get("review_status") == "UNREVIEWED_CANDIDATE"),
+        "auto_approved_provisional_not_enabled": sum(1 for x in rows if x.get("review_status") == "AUTO_APPROVED_PROVISIONAL"),
         "provider_diagnostics": stats,
-        "limitations": ["Public web search is incomplete and ranking-biased.", "1000 is a preview ceiling, not a guarantee of 1000 newly discovered channels.", "Regional attribution requires profile-level verification.", "No private channels are accessed.", "No candidate is automatically enabled."],
+        "limitations": ["Public web search is incomplete and ranking-biased.", "1000 is a preview ceiling, not a guarantee of 1000 newly discovered channels.", "Regional attribution requires profile-level verification.", "No private channels are accessed.", "Automatic approval is provisional directory acceptance only; no candidate is automatically enabled for collection."],
         "candidates": rows
     }
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -183,7 +194,7 @@ def main():
             w.writerow({**row, "discovery_regions":";".join(row.get("discovery_regions",[])), "discovery_languages":";".join(row.get("discovery_languages",[])), "discovery_queries":" | ".join(row.get("discovery_queries",[])), "discovery_providers":";".join(row.get("discovery_providers",[]))})
     summary = {k:v for k,v in payload.items() if k != "candidates"}
     (OUT / "south_asia_discovery_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(json.dumps({k:payload[k] for k in ("unique_candidates","south_asia_seed_candidates_loaded","queries_attempted","preview_checks_this_run","unreviewed_not_enabled_candidates")}, ensure_ascii=False))
+    print(json.dumps({k:payload[k] for k in ("unique_candidates","south_asia_seed_candidates_loaded","queries_attempted","preview_checks_this_run","unreviewed_not_enabled_candidates","auto_approved_provisional_not_enabled")}, ensure_ascii=False))
     if not rows:
         raise RuntimeError("No South Asia candidates were found or seeded.")
 
