@@ -4,16 +4,16 @@ if str(u) in [str(x) for x in OWNER_IDS] and message.chat.type == "private":
     try:
         response = HTTP.get(FEED_URL)
         if response.status_code != 200:
-            bot.sendMessage("The public collection feed is temporarily unavailable. Try again later.")
+            bot.sendMessage("The public collection feed is unavailable. Try again later.")
         else:
             data = response.json()
             posts = data.get("posts", [])
-            south_asia = ["bangladesh", "india", "pakistan", "afghanistan", "nepal", "bhutan", "sri_lanka", "maldives"]
+            south_asia = ["bangladesh", "india", "pakistan", "afghanistan", "nepal", "bhutan", "sri_lanka", "maldives", "south_asia"]
             unofficial = []
             unknown = []
+            political = []
             media = []
             aggregators = []
-            excluded_actor_count = 0
             for post in posts:
                 region = str(post.get("priority_region", "")).lower()
                 if region not in south_asia:
@@ -21,50 +21,82 @@ if str(u) in [str(x) for x in OWNER_IDS] and message.chat.type == "private":
                 platform = str(post.get("platform", "")).lower()
                 source_class = str(post.get("source_class", "unknown")).lower()
                 source_role = str(post.get("source_role", "")).lower()
-                if platform == "telegram":
-                    if source_class in ["unofficial", "civil_society", "fact_checking"]:
-                        unofficial.append(post)
-                    elif source_class == "unknown":
-                        unknown.append(post)
-                    elif source_class in ["independent_media", "official_media", "intergovernmental"]:
-                        media.append(post)
-                    elif source_class == "search_aggregator" or source_role == "discovery_aggregator":
-                        aggregators.append(post)
-                    else:
-                        excluded_actor_count += 1
-                elif platform == "rss/atom" or post.get("source_type") == "public_rss_article":
-                    if source_class == "search_aggregator" or source_role == "discovery_aggregator":
-                        aggregators.append(post)
-                    else:
-                        media.append(post)
+                source_type = str(post.get("source_type", "")).lower()
+                affiliation = str(post.get("source_affiliation", "")).lower()
+                political_terms = ["politic", "party", "movement", "student", "activist", "election", "parliament", "government", "minister", "campaign", "advocacy", "commentary", "political_actor"]
+                is_political = False
+                for term in political_terms:
+                    if term in source_type or term in affiliation:
+                        is_political = True
+                if source_class == "search_aggregator" or source_role == "discovery_aggregator":
+                    aggregators.append(post)
+                elif is_political:
+                    political.append(post)
+                elif source_class in ["unofficial", "civil_society", "fact_checking"]:
+                    unofficial.append(post)
+                elif source_class == "unknown":
+                    unknown.append(post)
+                elif source_class in ["independent_media", "official_media", "intergovernmental", "official_government"]:
+                    media.append(post)
             unofficial.sort(key=lambda p: str(p.get("published_at") or ""), reverse=True)
             unknown.sort(key=lambda p: str(p.get("published_at") or ""), reverse=True)
+            political.sort(key=lambda p: str(p.get("published_at") or ""), reverse=True)
             media.sort(key=lambda p: str(p.get("published_at") or ""), reverse=True)
             aggregators.sort(key=lambda p: str(p.get("published_at") or ""), reverse=True)
-            bot.sendMessage("LEGION-OSINT — SOUTH ASIA SOURCE MONITOR\nPriority: unofficial public Telegram sources first. Unknown sources are unreviewed leads, not verified independent journalists. Newsrooms and aggregators are separate corroboration/discovery layers. Every post is unverified.", disable_web_page_preview=True)
+            bot.sendMessage("LEGION-OSINT — SOUTH ASIA SOURCE MONITOR\nUnofficial Telegram leads first; unknown accounts remain unverified; political actors are shown separately and are not treated as independent journalism. Includes regional-tagged South Asia sources as well as country-tagged sources.")
             groups = [
-                ["UNOFFICIAL / CIVIL-SOCIETY / FACT-CHECK TELEGRAM LEADS", unofficial, 7],
-                ["UNKNOWN / UNREVIEWED TELEGRAM LEADS — VERIFY SOURCE IDENTITY", unknown, 5],
-                ["NEWSROOM REPORTING — CORROBORATION LAYER", media, 5],
-                ["AGGREGATOR DISCOVERY — TRACE THE ORIGINAL SOURCE", aggregators, 3]
+                ["UNOFFICIAL / CIVIL-SOCIETY / FACT-CHECK UPDATES", unofficial, 7],
+                ["UNKNOWN / UNREVIEWED TELEGRAM UPDATES", unknown, 7],
+                ["POLITICAL PARTIES / MOVEMENTS / ACTORS", political, 8],
+                ["NEWSROOMS / OFFICIAL SOURCES — CORROBORATION LAYER", media, 5],
+                ["SEARCH AGGREGATORS — TRACE ORIGINAL PUBLISHER", aggregators, 4]
             ]
             for group in groups:
-                heading = group[0]
-                items = group[1]
-                limit = group[2]
-                if items:
-                    lines = [heading]
-                    for post in items[:limit]:
+                if group[1]:
+                    lines = [group[0]]
+                    for post in group[1][:group[2]]:
                         publisher = post.get("publisher_name") or post.get("channel_username") or post.get("article_domain") or "Unknown source"
-                        region = str(post.get("priority_region", "unknown")).upper()
-                        platform_name = post.get("platform") or "unknown"
-                        body = " ".join(str(post.get("text", "")).split())[:210]
-                        url = post.get("source_url") or ""
-                        lines.append("\n" + region + " | " + str(publisher) + " | " + str(platform_name) + " | " + str(post.get("published_at") or "time unknown") + "\nClass: " + str(post.get("source_class", "unknown")) + "\n" + body + "\n" + str(url))
+                        body = " ".join(str(post.get("text", "")).split())[:190]
+                        lines.append("\n" + str(post.get("priority_region", "unknown")).upper() + " | " + str(publisher) + " | " + str(post.get("platform", "unknown")) + " | " + str(post.get("published_at") or "time unknown") + "\nClass: " + str(post.get("source_class", "unknown")) + " | Type: " + str(post.get("source_type", "unknown")) + "\n" + body + "\n" + str(post.get("source_url") or ""))
                     bot.sendMessage("\n".join(lines)[:3500], disable_web_page_preview=True)
-            bot.sendMessage("Coverage note: " + str(len(unofficial)) + " unofficial/civil-society Telegram records, " + str(len(unknown)) + " unknown Telegram records, " + str(len(media)) + " newsroom records, and " + str(len(aggregators)) + " aggregator leads in this feed snapshot. " + str(excluded_actor_count) + " political/other actor records were kept out of the independent-news sections. These are record counts, not unique incidents or unique sources.", disable_web_page_preview=True)
+            bot.sendMessage("Snapshot totals — unofficial: " + str(len(unofficial)) + "; unknown: " + str(len(unknown)) + "; political actors: " + str(len(political)) + "; newsroom/official: " + str(len(media)) + "; aggregators: " + str(len(aggregators)) + ". Counts are source posts, not unique incidents.")
     except Exception:
         bot.sendMessage("South Asia news feed unavailable. Check /status and /coverage.")
+else:
+    bot.sendMessage("Access denied. Legion-OSINT is restricted to its owner in private chat.")
+---
+
+Command: alerts_on
+---
+if str(u) in [str(x) for x in OWNER_IDS] and message.chat.type == "private":
+    try:
+        response = HTTP.get(FEED_URL)
+        if response.status_code != 200:
+            bot.sendMessage("Cannot start alerts because the public feed is unavailable. Try again later.")
+        else:
+            data = response.json()
+            if not User.getData("legion_alerts_enabled"):
+                posts = data.get("posts", [])
+                seen = []
+                for post in posts:
+                    post_id = str(post.get("id", ""))
+                    if post_id and post_id not in seen:
+                        seen.append(post_id)
+                User.saveData("legion_alert_seen", seen[-1800:])
+            User.saveData("legion_alerts_enabled", True)
+            Bot.runCommandAfter(5, "alert_poll")
+            bot.sendMessage("LEGION-OSINT alerts enabled. The current feed snapshot is marked as seen; new matching South Asia posts will be sent on the next polling cycle. Keep TBC in Working state.")
+    except Exception:
+        bot.sendMessage("Could not enable alerts. Check TBC Error Logs and confirm alert_poll is installed.")
+else:
+    bot.sendMessage("Access denied. Legion-OSINT is restricted to its owner in private chat.")
+---
+
+Command: alerts_off
+---
+if str(u) in [str(x) for x in OWNER_IDS] and message.chat.type == "private":
+    User.saveData("legion_alerts_enabled", False)
+    bot.sendMessage("LEGION-OSINT alerts disabled.")
 else:
     bot.sendMessage("Access denied. Legion-OSINT is restricted to its owner in private chat.")
 ---
@@ -72,77 +104,74 @@ else:
 Command: alert_poll
 ---
 if str(u) in [str(x) for x in OWNER_IDS] and message.chat.type == "private":
-    try:
-        response = HTTP.get(FEED_URL)
-        if response.status_code != 200:
-            if User.getData("legion_alerts_enabled"):
-                bot.sendMessage("The public collection feed is temporarily unavailable. The next scheduled check will retry.")
-                Bot.runCommandAfter(7200, "alert_poll")
-        else:
-            data = response.json()
-            posts = data.get("posts", [])
-            if User.getData("legion_alerts_enabled"):
+    if User.getData("legion_alerts_enabled"):
+        try:
+            response = HTTP.get(FEED_URL)
+            if response.status_code == 200:
+                data = response.json()
+                posts = data.get("posts", [])
                 seen = User.getData("legion_alert_seen") or []
-                new_posts = []
-                for post in posts:
-                    post_id = str(post.get("id", ""))
-                    if post_id and post_id not in seen:
-                        new_posts.append(post)
-                south_asia = ["bangladesh", "india", "pakistan", "afghanistan", "nepal", "bhutan", "sri_lanka", "maldives"]
+                south_asia = ["bangladesh", "india", "pakistan", "afghanistan", "nepal", "bhutan", "sri_lanka", "maldives", "south_asia"]
                 unofficial = []
                 unknown = []
+                political = []
                 media = []
                 aggregators = []
-                other_new = []
-                for post in new_posts:
+                for post in posts:
+                    post_id = str(post.get("id", ""))
+                    if not post_id or post_id in seen:
+                        continue
                     region = str(post.get("priority_region", "")).lower()
+                    if region not in south_asia:
+                        continue
                     source_class = str(post.get("source_class", "unknown")).lower()
                     source_role = str(post.get("source_role", "")).lower()
-                    platform = str(post.get("platform", "")).lower()
-                    is_aggregator = source_class == "search_aggregator" or source_role == "discovery_aggregator"
-                    if region in south_asia:
-                        if is_aggregator:
-                            aggregators.append(post)
-                        elif source_class in ["unofficial", "civil_society", "fact_checking"]:
-                            unofficial.append(post)
-                        elif source_class == "unknown":
-                            unknown.append(post)
-                        elif source_class in ["independent_media", "official_media", "intergovernmental"]:
-                            media.append(post)
-                    elif source_class in ["unofficial", "civil_society", "fact_checking", "unknown", "independent_media", "official_media", "official_government", "intergovernmental"]:
-                        other_new.append(post)
+                    source_type = str(post.get("source_type", "")).lower()
+                    affiliation = str(post.get("source_affiliation", "")).lower()
+                    political_terms = ["politic", "party", "movement", "student", "activist", "election", "parliament", "government", "minister", "campaign", "advocacy", "commentary", "political_actor"]
+                    is_political = False
+                    for term in political_terms:
+                        if term in source_type or term in affiliation:
+                            is_political = True
+                    if source_class == "search_aggregator" or source_role == "discovery_aggregator":
+                        aggregators.append(post)
+                    elif is_political:
+                        political.append(post)
+                    elif source_class in ["unofficial", "civil_society", "fact_checking"]:
+                        unofficial.append(post)
+                    elif source_class == "unknown":
+                        unknown.append(post)
+                    elif source_class in ["independent_media", "official_media", "intergovernmental", "official_government"]:
+                        media.append(post)
                 unofficial.sort(key=lambda p: str(p.get("published_at") or ""), reverse=True)
                 unknown.sort(key=lambda p: str(p.get("published_at") or ""), reverse=True)
+                political.sort(key=lambda p: str(p.get("published_at") or ""), reverse=True)
                 media.sort(key=lambda p: str(p.get("published_at") or ""), reverse=True)
                 aggregators.sort(key=lambda p: str(p.get("published_at") or ""), reverse=True)
-                other_new.sort(key=lambda p: str(p.get("published_at") or ""), reverse=True)
-                selected = unofficial[:5]
-                if len(selected) < 5:
-                    selected.extend(unknown[:5 - len(selected)])
-                if len(selected) < 5:
-                    selected.extend(media[:5 - len(selected)])
-                if len(selected) < 5:
-                    selected.extend(aggregators[:5 - len(selected)])
-                if len(selected) < 5:
-                    selected.extend(other_new[:5 - len(selected)])
+                selected = []
+                for group in [unofficial, unknown, political, media, aggregators]:
+                    for post in group:
+                        if len(selected) < 5 and post not in selected:
+                            selected.append(post)
                 if selected:
-                    lines = ["LEGION-OSINT — NEW SOURCE & NEWS ALERTS", "South Asia unofficial public Telegram leads are prioritised. Unknown accounts are unreviewed leads; newsroom reports are a separate corroboration layer. Political-party/movement actor accounts are not classified as independent news. All reports remain unverified."]
+                    lines = ["LEGION-OSINT — NEW SOUTH ASIA SOURCE ALERTS", "Priority order: unofficial leads, unknown sources, political actors, newsrooms, aggregators. Political actor statements are not independent corroboration. All posts remain UNVERIFIED."]
                     alerted_ids = []
                     for post in selected:
                         post_id = str(post.get("id", ""))
-                        if post_id:
-                            alerted_ids.append(post_id)
+                        alerted_ids.append(post_id)
                         publisher = post.get("publisher_name") or post.get("channel_username") or post.get("article_domain") or "Unknown source"
-                        lines.append("\n" + str(post.get("priority_region", "unknown")).upper() + " | " + str(publisher) + " | " + str(post.get("platform", "unknown")) + " | " + str(post.get("published_at") or "time unknown") + "\nClass: " + str(post.get("source_class", "unknown")) + " | Weight: " + str(post.get("monitoring_weight", "standard")) + "\n" + " ".join(str(post.get("text", "")).split())[:220] + "\n" + str(post.get("source_url", "")))
+                        body = " ".join(str(post.get("text", "")).split())[:210]
+                        lines.append("\n" + str(post.get("priority_region", "unknown")).upper() + " | " + str(publisher) + " | " + str(post.get("platform", "unknown")) + " | " + str(post.get("published_at") or "time unknown") + "\nClass: " + str(post.get("source_class", "unknown")) + " | Type: " + str(post.get("source_type", "unknown")) + "\n" + body + "\n" + str(post.get("source_url") or ""))
                     bot.sendMessage("\n".join(lines)[:3500], disable_web_page_preview=True)
                     updated_seen = list(seen)
                     for post_id in alerted_ids:
-                        if post_id not in updated_seen:
+                        if post_id and post_id not in updated_seen:
                             updated_seen.append(post_id)
                     User.saveData("legion_alert_seen", updated_seen[-1800:])
-                Bot.runCommandAfter(7200, "alert_poll")
-    except Exception:
-        if User.getData("legion_alerts_enabled"):
-            Bot.runCommandAfter(7200, "alert_poll")
+            else:
+                pass
+        except Exception:
+            pass
+        Bot.runCommandAfter(7200, "alert_poll")
 else:
-    bot.sendMessage("Access denied. Legion-OSINT is restricted to its owner in private chat.")
+    pass
