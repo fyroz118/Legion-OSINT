@@ -183,7 +183,7 @@ def main():
         "unreviewed_not_enabled_candidates": sum(1 for x in rows if x.get("review_status") == "UNREVIEWED_CANDIDATE"),
         "auto_approved_provisional_not_enabled": sum(1 for x in rows if x.get("review_status") == "AUTO_APPROVED_PROVISIONAL"),
         "provider_diagnostics": stats,
-        "limitations": ["Public web search is incomplete and ranking-biased.", "1000 is a preview ceiling, not a guarantee of 1000 newly discovered channels.", "Regional attribution requires profile-level verification.", "No private channels are accessed.", "Automatic approval is provisional directory acceptance only; no candidate is automatically enabled for collection."],
+        "limitations": ["Public web search is incomplete and ranking-biased.", "5000 is a preview ceiling, not a guarantee of 5000 newly discovered channels.", "Regional attribution requires profile-level verification.", "No private channels are accessed.", "Automatic approval is provisional directory acceptance only; no candidate is automatically enabled for collection."],
         "candidates": rows
     }
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
