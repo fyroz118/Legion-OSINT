@@ -1,12 +1,14 @@
 {
-  "generated_at_utc": "2026-12-10T04:25:23.505909+00:00",
+  "generated_at_utc": "2026-12-10T14:37:01.896018+00:00",
   "scope": "Bangladesh, India, Pakistan, Afghanistan, Nepal, Bhutan, Sri Lanka and Maldives only",
   "unique_candidates": 55,
   "south_asia_seed_candidates_loaded": 55,
-  "queries_attempted": 260,
+  "queries_attempted": 800,
   "preview_checks_this_run": 55,
   "unreviewed_not_enabled_candidates": 0,
-  "auto_approved_provisional_not_enabled": 55,
+  "auto_approved_provisional": 55,
+  "auto_added_to_collection_registry": 0,
+  "enabled_provisional_candidates": 0,
   "provider_diagnostics": {
     "duckduckgo": {
       "attempted": 12,
@@ -20,17 +22,17 @@
       "empty": 100
     },
     "google": {
-      "attempted": 100,
+      "attempted": 86,
       "queries_with_links": 0,
-      "errors": 0,
-      "empty": 100
+      "errors": 12,
+      "empty": 74
     }
   },
   "limitations": [
     "Public web search is incomplete and ranking-biased.",
-    "1000 is a preview ceiling, not a guarantee of 1000 newly discovered channels.",
+    "5000 is a preview ceiling, not a guarantee of 5000 newly discovered channels.",
     "Regional attribution requires profile-level verification.",
     "No private channels are accessed.",
-    "Automatic approval is provisional directory acceptance only; no candidate is automatically enabled for collection."
+    "Automatic approval adds accessible public-preview candidates to the active collection registry as PROVISIONAL unknown sources. This does not authenticate identity or reliability; posts remain UNVERIFIED."
   ]
 }
