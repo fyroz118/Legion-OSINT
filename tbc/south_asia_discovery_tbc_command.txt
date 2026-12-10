@@ -43,7 +43,7 @@ if str(u) in [str(x) for x in OWNER_IDS] and message.chat.type == "private":
                     "language": item.get("discovery_languages", []),
                     "category": item.get("candidate_category", "political_candidate"),
                     "affiliation": item.get("source_affiliation", "unassessed"),
-                    "status": str(item.get("review_status", "UNREVIEWED_CANDIDATE")) + " / NOT ENABLED",
+                    "status": str(item.get("review_status", "UNREVIEWED_CANDIDATE")) + " / " + str(item.get("collection_status", "NOT_ENABLED")),
                     "url": item.get("candidate_url", "https://t.me/" + str(item.get("username", ""))),
                     "notes": item.get("discovery_notes", "Identity and affiliation require review.")
                 })
@@ -85,7 +85,7 @@ if str(u) in [str(x) for x in OWNER_IDS] and message.chat.type == "private":
                 "Discovery candidates: " + str(len(candidates)),
                 "Active registry records: " + str(len(active_channels)),
                 "",
-                "This displays political parties, political actors, movements, student organisations, election/government actors and political commentary channels found in the current registries. Provisional auto-approval is for directory listing only, not identity verification or collection activation. It is not a complete census of Telegram."
+                "This displays political parties, political actors, movements, student organisations, election/government actors and political commentary channels found in the current registries. Accessible public-preview candidates can now be added to the active collection registry provisionally. Their source class remains unknown until reviewed; posts remain unverified. It is not a complete census of Telegram."
             ]
             if records:
                 for item in records:
@@ -100,7 +100,7 @@ if str(u) in [str(x) for x in OWNER_IDS] and message.chat.type == "private":
                     lines.append(str(item.get("url", "")))
             else:
                 lines.append("No matching political channel records are currently listed.")
-            lines.append("\nVerification rules: political actor channels are actor-originated sources, not independent journalism. A provisional approval means only that a public preview loaded, a title was present and a South Asia-scoped discovery trail exists. It does not verify country, ownership, editorial quality, political affiliation or accuracy. All new channels remain disabled for collection until human review. No private channels are accessed.")
+            lines.append("\nVerification rules: political actor channels are actor-originated sources, not independent journalism. A provisional approval means only that a public preview loaded, a title was present and a South Asia-scoped discovery trail exists. These channels may now be enabled for public-preview collection as unknown sources. It does not verify country, ownership, editorial quality, political affiliation or accuracy. All posts remain unverified. No private channels are accessed.")
             chunk = ""
             for line in lines:
                 addition = line + "\n"
