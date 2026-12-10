@@ -95,6 +95,68 @@ def build_queries():
     return out[:MAX_QUERIES]
 
 
+
+def provisionally_activate_channels(rows, stamp):
+    """Add accessible South Asia candidates to collection as provisional unknown sources."""
+    config_path = Path("config/channels.json")
+    config = json.loads(config_path.read_text(encoding="utf-8"))
+    channels = config.setdefault("channels", [])
+    existing = {str(item.get("username", "")).lower(): item for item in channels}
+    added = 0
+    for row in rows:
+        if row.get("review_status") != "AUTO_APPROVED_PROVISIONAL":
+            continue
+        username = str(row.get("username", "")).strip().lstrip("@")
+        if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{3,31}", username):
+            continue
+        key = username.lower()
+        if key in existing:
+            current = existing[key]
+            row["enabled_for_collection"] = bool(current.get("enabled", True))
+            row["collection_status"] = "ALREADY_IN_ACTIVE_REGISTRY" if row["enabled_for_collection"] else "EXISTING_CHANNEL_DISABLED"
+            continue
+        regions = [str(value).strip() for value in row.get("discovery_regions", []) if str(value).strip()]
+        normalized = {value.lower() for value in regions}
+        region_map = {"sri lanka": "sri_lanka"}
+        if len(normalized) == 1:
+            raw_region = next(iter(normalized))
+            priority = region_map.get(raw_region, raw_region.replace(" ", "_"))
+            if priority not in {"bangladesh", "india", "pakistan", "afghanistan", "nepal", "bhutan", "sri_lanka", "maldives"}:
+                priority = "south_asia"
+        else:
+            priority = "south_asia"
+        languages = row.get("discovery_languages", [])
+        language = str(languages[0]) if languages else "unknown"
+        category = str(row.get("candidate_category", "unclassified_candidate")).lower()
+        political_terms = ("politic", "party", "movement", "student", "activist", "election", "parliament", "government", "minister", "campaign", "advocacy")
+        is_political = any(term in category for term in political_terms)
+        source_type = "political_actor_candidate" if is_political else "autodiscovered_public_channel"
+        title = str(row.get("title", "")).strip()[:180]
+        channel = {
+            "username": username,
+            "priority": priority,
+            "language": language,
+            "source_type": source_type,
+            "source_affiliation": "unassessed",
+            "default_evidence_status": "UNVERIFIED",
+            "enabled": True,
+            "notes": "Automatically added after an accessible public Telegram preview and South Asia-scoped discovery. Title: " + title + ". Identity, country, ownership, political affiliation and reliability are not authenticated; treat all posts as unverified leads.",
+            "source_class": "unknown",
+            "monitoring_weight": "standard",
+            "auto_discovered": True,
+            "auto_approval_status": "PROVISIONAL",
+            "candidate_category": category,
+            "discovered_at_utc": stamp
+        }
+        channels.append(channel)
+        existing[key] = channel
+        row["enabled_for_collection"] = True
+        row["collection_status"] = "ENABLED_PROVISIONAL"
+        row["auto_approval_status"] = "PROVISIONAL"
+        added += 1
+    config_path.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return added
+
 def main():
     OUT.mkdir(exist_ok=True)
     path = OUT / "south_asia_telegram_candidates.json"
@@ -171,8 +233,9 @@ def main():
         else:
             row["review_status"] = "UNREVIEWED_CANDIDATE"
             row["approval_basis"] = "Did not meet minimum public-preview checks."
-        row["collection_status"] = "NOT_ENABLED"
+        row["collection_status"] = "PENDING_REGISTRY_UPDATE"
         row["enabled_for_collection"] = False
+    auto_added = provisionally_activate_channels(rows, stamp)
     payload = {
         "generated_at_utc": stamp,
         "scope": "Bangladesh, India, Pakistan, Afghanistan, Nepal, Bhutan, Sri Lanka and Maldives only",
@@ -181,20 +244,22 @@ def main():
         "queries_attempted": len(queries),
         "preview_checks_this_run": min(len(rows), MAX_PREVIEWS),
         "unreviewed_not_enabled_candidates": sum(1 for x in rows if x.get("review_status") == "UNREVIEWED_CANDIDATE"),
-        "auto_approved_provisional_not_enabled": sum(1 for x in rows if x.get("review_status") == "AUTO_APPROVED_PROVISIONAL"),
+        "auto_approved_provisional": sum(1 for x in rows if x.get("review_status") == "AUTO_APPROVED_PROVISIONAL"),
+        "auto_added_to_collection_registry": auto_added,
+        "enabled_provisional_candidates": sum(1 for x in rows if x.get("enabled_for_collection") is True and x.get("collection_status") == "ENABLED_PROVISIONAL"),
         "provider_diagnostics": stats,
-        "limitations": ["Public web search is incomplete and ranking-biased.", "5000 is a preview ceiling, not a guarantee of 5000 newly discovered channels.", "Regional attribution requires profile-level verification.", "No private channels are accessed.", "Automatic approval is provisional directory acceptance only; no candidate is automatically enabled for collection."],
+        "limitations": ["Public web search is incomplete and ranking-biased.", "5000 is a preview ceiling, not a guarantee of 5000 newly discovered channels.", "Regional attribution requires profile-level verification.", "No private channels are accessed.", "Automatic approval adds accessible public-preview candidates to the active collection registry as PROVISIONAL unknown sources. This does not authenticate identity or reliability; posts remain UNVERIFIED."],
         "candidates": rows
     }
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    fields = ["username","candidate_url","title","description","accessible","source_class","source_affiliation","source_identity_status","review_status","collection_status","enabled_for_collection","discovery_regions","discovery_languages","discovery_queries","discovery_providers","discovery_notes"]
+    fields = ["username","candidate_url","title","description","accessible","source_class","source_affiliation","source_identity_status","review_status","approval_basis","auto_approval_status","collection_status","enabled_for_collection","discovery_regions","discovery_languages","discovery_queries","discovery_providers","discovery_notes"]
     with (OUT / "south_asia_telegram_candidates.csv").open("w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore"); w.writeheader()
         for row in rows:
             w.writerow({**row, "discovery_regions":";".join(row.get("discovery_regions",[])), "discovery_languages":";".join(row.get("discovery_languages",[])), "discovery_queries":" | ".join(row.get("discovery_queries",[])), "discovery_providers":";".join(row.get("discovery_providers",[]))})
     summary = {k:v for k,v in payload.items() if k != "candidates"}
     (OUT / "south_asia_discovery_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(json.dumps({k:payload[k] for k in ("unique_candidates","south_asia_seed_candidates_loaded","queries_attempted","preview_checks_this_run","unreviewed_not_enabled_candidates","auto_approved_provisional_not_enabled")}, ensure_ascii=False))
+    print(json.dumps({k:payload[k] for k in ("unique_candidates","south_asia_seed_candidates_loaded","queries_attempted","preview_checks_this_run","unreviewed_not_enabled_candidates","auto_approved_provisional","auto_added_to_collection_registry","enabled_provisional_candidates")}, ensure_ascii=False))
     if not rows:
         raise RuntimeError("No South Asia candidates were found or seeded.")
 
