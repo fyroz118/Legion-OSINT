@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-11T15:50:33.667082+00:00",
+  "generated_at_utc": "2026-12-12T09:57:13.475631+00:00",
   "scope": "Bangladesh, India, Pakistan, Afghanistan, Nepal, Bhutan, Sri Lanka and Maldives only",
   "unique_candidates": 55,
   "south_asia_seed_candidates_loaded": 55,
@@ -22,10 +22,10 @@
       "empty": 100
     },
     "google": {
-      "attempted": 86,
+      "attempted": 64,
       "queries_with_links": 0,
       "errors": 12,
-      "empty": 74
+      "empty": 52
     }
   },
   "limitations": [
