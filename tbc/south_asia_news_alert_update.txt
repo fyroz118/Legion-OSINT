@@ -8,17 +8,12 @@ if str(u) in [str(x) for x in OWNER_IDS] and message.chat.type == "private":
         else:
             data = response.json()
             posts = data.get("posts", [])
-            south_asia = ["bangladesh", "india", "pakistan", "afghanistan", "nepal", "bhutan", "sri_lanka", "maldives", "south_asia"]
             unofficial = []
             unknown = []
             political = []
             media = []
             aggregators = []
             for post in posts:
-                region = str(post.get("priority_region", "")).lower()
-                if region not in south_asia:
-                    continue
-                platform = str(post.get("platform", "")).lower()
                 source_class = str(post.get("source_class", "unknown")).lower()
                 source_role = str(post.get("source_role", "")).lower()
                 source_type = str(post.get("source_type", "")).lower()
@@ -34,22 +29,24 @@ if str(u) in [str(x) for x in OWNER_IDS] and message.chat.type == "private":
                     political.append(post)
                 elif source_class in ["unofficial", "civil_society", "fact_checking"]:
                     unofficial.append(post)
-                elif source_class == "unknown":
+                elif source_class in ["unknown", "other", ""]:
                     unknown.append(post)
                 elif source_class in ["independent_media", "official_media", "intergovernmental", "official_government"]:
                     media.append(post)
+                else:
+                    unknown.append(post)
             unofficial.sort(key=lambda p: str(p.get("published_at") or ""), reverse=True)
             unknown.sort(key=lambda p: str(p.get("published_at") or ""), reverse=True)
             political.sort(key=lambda p: str(p.get("published_at") or ""), reverse=True)
             media.sort(key=lambda p: str(p.get("published_at") or ""), reverse=True)
             aggregators.sort(key=lambda p: str(p.get("published_at") or ""), reverse=True)
-            bot.sendMessage("LEGION-OSINT — SOUTH ASIA SOURCE MONITOR\nUnofficial Telegram leads first; unknown accounts remain unverified; political actors are shown separately and are not treated as independent journalism. Includes regional-tagged South Asia sources as well as country-tagged sources.")
+            bot.sendMessage("LEGION-OSINT — WORLDWIDE PUBLIC-SOURCE MONITOR\nGlobal feed: Bangladesh/South Asia, India, Pakistan, Afghanistan, wider Asia, Middle East and international conflict/security sources. Unofficial leads, unknown accounts and political actors are separated from newsroom reporting. Every post is a lead, not a verified incident.")
             groups = [
-                ["UNOFFICIAL / CIVIL-SOCIETY / FACT-CHECK UPDATES", unofficial, 7],
-                ["UNKNOWN / UNREVIEWED TELEGRAM UPDATES", unknown, 7],
-                ["POLITICAL PARTIES / MOVEMENTS / ACTORS", political, 8],
-                ["NEWSROOMS / OFFICIAL SOURCES — CORROBORATION LAYER", media, 5],
-                ["SEARCH AGGREGATORS — TRACE ORIGINAL PUBLISHER", aggregators, 4]
+                ["UNOFFICIAL / CIVIL-SOCIETY / FACT-CHECK LEADS", unofficial, 8],
+                ["UNKNOWN / UNREVIEWED / OTHER SOURCES", unknown, 8],
+                ["POLITICAL PARTIES / MOVEMENTS / ADVOCACY ACTORS", political, 8],
+                ["NEWSROOMS / OFFICIAL / INSTITUTIONAL SOURCES", media, 6],
+                ["SEARCH AGGREGATORS — TRACE ORIGINAL PUBLISHER", aggregators, 5]
             ]
             for group in groups:
                 if group[1]:
@@ -59,9 +56,9 @@ if str(u) in [str(x) for x in OWNER_IDS] and message.chat.type == "private":
                         body = " ".join(str(post.get("text", "")).split())[:190]
                         lines.append("\n" + str(post.get("priority_region", "unknown")).upper() + " | " + str(publisher) + " | " + str(post.get("platform", "unknown")) + " | " + str(post.get("published_at") or "time unknown") + "\nClass: " + str(post.get("source_class", "unknown")) + " | Type: " + str(post.get("source_type", "unknown")) + "\n" + body + "\n" + str(post.get("source_url") or ""))
                     bot.sendMessage("\n".join(lines)[:3500], disable_web_page_preview=True)
-            bot.sendMessage("Snapshot totals — unofficial: " + str(len(unofficial)) + "; unknown: " + str(len(unknown)) + "; political actors: " + str(len(political)) + "; newsroom/official: " + str(len(media)) + "; aggregators: " + str(len(aggregators)) + ". Counts are source posts, not unique incidents.")
+            bot.sendMessage("Worldwide snapshot totals — unofficial: " + str(len(unofficial)) + "; unknown/other: " + str(len(unknown)) + "; political actors: " + str(len(political)) + "; newsroom/institutional: " + str(len(media)) + "; aggregators: " + str(len(aggregators)) + ". Counts are source posts, not unique incidents.")
     except Exception:
-        bot.sendMessage("South Asia news feed unavailable. Check /status and /coverage.")
+        bot.sendMessage("Worldwide news feed unavailable. Check /status and /coverage.")
 else:
     bot.sendMessage("Access denied. Legion-OSINT is restricted to its owner in private chat.")
 ---
@@ -85,7 +82,7 @@ if str(u) in [str(x) for x in OWNER_IDS] and message.chat.type == "private":
                 User.saveData("legion_alert_seen", seen[-1800:])
             User.saveData("legion_alerts_enabled", True)
             Bot.runCommandAfter(5, "alert_poll")
-            bot.sendMessage("LEGION-OSINT alerts enabled. The current feed snapshot is marked as seen; new matching South Asia posts will be sent on the next polling cycle. Keep TBC in Working state.")
+            bot.sendMessage("LEGION-OSINT worldwide alerts enabled. The current feed snapshot is marked as seen; only newly collected posts will be sent. Keep TBC in Working state.")
     except Exception:
         bot.sendMessage("Could not enable alerts. Check TBC Error Logs and confirm alert_poll is installed.")
 else:
@@ -111,7 +108,6 @@ if str(u) in [str(x) for x in OWNER_IDS] and message.chat.type == "private":
                 data = response.json()
                 posts = data.get("posts", [])
                 seen = User.getData("legion_alert_seen") or []
-                south_asia = ["bangladesh", "india", "pakistan", "afghanistan", "nepal", "bhutan", "sri_lanka", "maldives", "south_asia"]
                 unofficial = []
                 unknown = []
                 political = []
@@ -120,9 +116,6 @@ if str(u) in [str(x) for x in OWNER_IDS] and message.chat.type == "private":
                 for post in posts:
                     post_id = str(post.get("id", ""))
                     if not post_id or post_id in seen:
-                        continue
-                    region = str(post.get("priority_region", "")).lower()
-                    if region not in south_asia:
                         continue
                     source_class = str(post.get("source_class", "unknown")).lower()
                     source_role = str(post.get("source_role", "")).lower()
@@ -139,10 +132,12 @@ if str(u) in [str(x) for x in OWNER_IDS] and message.chat.type == "private":
                         political.append(post)
                     elif source_class in ["unofficial", "civil_society", "fact_checking"]:
                         unofficial.append(post)
-                    elif source_class == "unknown":
+                    elif source_class in ["unknown", "other", ""]:
                         unknown.append(post)
                     elif source_class in ["independent_media", "official_media", "intergovernmental", "official_government"]:
                         media.append(post)
+                    else:
+                        unknown.append(post)
                 unofficial.sort(key=lambda p: str(p.get("published_at") or ""), reverse=True)
                 unknown.sort(key=lambda p: str(p.get("published_at") or ""), reverse=True)
                 political.sort(key=lambda p: str(p.get("published_at") or ""), reverse=True)
@@ -154,7 +149,7 @@ if str(u) in [str(x) for x in OWNER_IDS] and message.chat.type == "private":
                         if len(selected) < 5 and post not in selected:
                             selected.append(post)
                 if selected:
-                    lines = ["LEGION-OSINT — NEW SOUTH ASIA SOURCE ALERTS", "Priority order: unofficial leads, unknown sources, political actors, newsrooms, aggregators. Political actor statements are not independent corroboration. All posts remain UNVERIFIED."]
+                    lines = ["LEGION-OSINT — NEW WORLDWIDE SOURCE ALERTS", "Priority: unofficial leads, unknown sources, political actors, newsrooms and aggregators. Actor statements and forwarded posts are not independent corroboration. All posts remain UNVERIFIED."]
                     alerted_ids = []
                     for post in selected:
                         post_id = str(post.get("id", ""))
