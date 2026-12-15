@@ -98,14 +98,38 @@ else:
     bot.sendMessage("Access denied. Legion-OSINT is restricted to its owner in private chat.")
 ---
 
+Command: alerts_status
+---
+if str(u) in [str(x) for x in OWNER_IDS] and message.chat.type == "private":
+    enabled = User.getData("legion_alerts_enabled")
+    last_feed = User.getData("legion_alert_last_feed") or "No successful poll recorded"
+    last_result = User.getData("legion_alert_last_result") or "No poll result recorded"
+    last_count = User.getData("legion_alert_last_count")
+    try:
+        response = HTTP.get(FEED_URL)
+        if response.status_code == 200:
+            data = response.json()
+            generated = str(data.get("generated_at", "unknown"))
+            bot.sendMessage("LEGION-OSINT ALERT STATUS\nAlerts enabled: " + str(bool(enabled)) + "\nLast successful poll feed timestamp: " + str(last_feed) + "\nLatest published feed timestamp: " + generated + "\nLast poll result: " + str(last_result) + "\nLast alert batch size: " + str(last_count) + "\nFeed HTTP: 200.\nIf enabled is True but no new posts arrive, check TBC Working state and whether alert_poll is installed.")
+        else:
+            bot.sendMessage("LEGION-OSINT ALERT STATUS\nAlerts enabled: " + str(bool(enabled)) + "\nFeed HTTP error: " + str(response.status_code) + "\nLast successful poll: " + str(last_feed) + "\nLast poll result: " + str(last_result))
+    except Exception:
+        bot.sendMessage("LEGION-OSINT ALERT STATUS\nAlerts enabled: " + str(bool(enabled)) + "\nFeed request failed. Check FEED_URL, TBC HTTP access and Error Logs. Last successful poll: " + str(last_feed))
+else:
+    bot.sendMessage("Access denied. Legion-OSINT is restricted to its owner in private chat.")
+---
+
 Command: alert_poll
 ---
 if str(u) in [str(x) for x in OWNER_IDS] and message.chat.type == "private":
     if User.getData("legion_alerts_enabled"):
+        # Schedule the next poll before network work, so a temporary failure does not end the loop.
+        Bot.runCommandAfter(7200, "alert_poll")
         try:
             response = HTTP.get(FEED_URL)
             if response.status_code == 200:
                 data = response.json()
+                User.saveData("legion_alert_last_feed", str(data.get("generated_at", "unknown")))
                 posts = data.get("posts", [])
                 seen = User.getData("legion_alert_seen") or []
                 unofficial = []
@@ -163,10 +187,16 @@ if str(u) in [str(x) for x in OWNER_IDS] and message.chat.type == "private":
                         if post_id and post_id not in updated_seen:
                             updated_seen.append(post_id)
                     User.saveData("legion_alert_seen", updated_seen[-1800:])
+                    User.saveData("legion_alert_last_count", len(selected))
+                    User.saveData("legion_alert_last_result", "Delivered " + str(len(selected)) + " new source posts")
+                else:
+                    User.saveData("legion_alert_last_count", 0)
+                    User.saveData("legion_alert_last_result", "No unseen source posts in latest feed")
             else:
-                pass
+                User.saveData("legion_alert_last_result", "Feed HTTP error " + str(response.status_code))
+                bot.sendMessage("LEGION-OSINT ALERT ERROR: feed HTTP " + str(response.status_code) + ". Automatic retry remains scheduled in 2 hours.")
         except Exception:
-            pass
-        Bot.runCommandAfter(7200, "alert_poll")
+            User.saveData("legion_alert_last_result", "Poll exception; inspect TBC Error Logs")
+            bot.sendMessage("LEGION-OSINT ALERT ERROR: poll failed. Automatic retry was scheduled. Check TBC Error Logs and run /alerts_status.")
 else:
     pass
