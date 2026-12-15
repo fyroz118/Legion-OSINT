@@ -82,7 +82,7 @@ if str(u) in [str(x) for x in OWNER_IDS] and message.chat.type == "private":
                 User.saveData("legion_alert_seen", seen[-1800:])
             User.saveData("legion_alerts_enabled", True)
             Bot.runCommandAfter(5, "alert_poll")
-            bot.sendMessage("LEGION-OSINT worldwide alerts enabled. The current feed snapshot is marked as seen; only newly collected posts will be sent. Keep TBC in Working state.")
+            bot.sendMessage("LEGION-OSINT 10-section intelligence alerts with Hatewatch v3 enabled. An updated V12 daily archive will trigger a new briefing. Keep TBC in Working state.")
     except Exception:
         bot.sendMessage("Could not enable alerts. Check TBC Error Logs and confirm alert_poll is installed.")
 else:
@@ -110,7 +110,7 @@ if str(u) in [str(x) for x in OWNER_IDS] and message.chat.type == "private":
         if response.status_code == 200:
             data = response.json()
             generated = str(data.get("generated_at", "unknown"))
-            bot.sendMessage("LEGION-OSINT ALERT STATUS\nAlerts enabled: " + str(bool(enabled)) + "\nLast successful poll feed timestamp: " + str(last_feed) + "\nLatest published feed timestamp: " + generated + "\nLast poll result: " + str(last_result) + "\nLast alert batch size: " + str(last_count) + "\nFeed HTTP: 200.\nIf enabled is True but no new posts arrive, check TBC Working state and whether alert_poll is installed.")
+            bot.sendMessage("LEGION-OSINT ALERT STATUS\nAlerts enabled: " + str(bool(enabled)) + "\nLast successful poll feed timestamp: " + str(last_feed) + "\nLatest published feed timestamp: " + generated + "\nLast poll result: " + str(last_result) + "\nLast report message chunks: " + str(last_count) + "\nFeed HTTP: 200.\nIf enabled is True but no new posts arrive, check TBC Working state and whether alert_poll is installed.")
         else:
             bot.sendMessage("LEGION-OSINT ALERT STATUS\nAlerts enabled: " + str(bool(enabled)) + "\nFeed HTTP error: " + str(response.status_code) + "\nLast successful poll: " + str(last_feed) + "\nLast poll result: " + str(last_result))
     except Exception:
