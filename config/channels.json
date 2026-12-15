@@ -3536,6 +3536,22 @@
       "user_requested": true,
       "public_preview_checked": false,
       "discovery_source_url": "https://www.teleadda.com/country/bangladesh/politics"
+    },
+    {
+      "username": "BadrulCentral",
+      "priority": "bangladesh",
+      "language": "bn",
+      "source_type": "political_actor_backup_channel",
+      "source_affiliation": "associated_backup_channel_of_BadrulBSL; operator_identity_unverified",
+      "default_evidence_status": "UNVERIFIED",
+      "enabled": true,
+      "notes": "Public Telegram preview identifies this as a backup channel for বাংলাদেশ বদরুললীগ (@BadrulBSL). Treat as the same source ecosystem, not independent corroboration; preserve repost/backup relationships during incident analysis.",
+      "source_class": "other",
+      "monitoring_weight": "low",
+      "candidate_region": "Bangladesh",
+      "user_requested": true,
+      "public_preview_checked": true,
+      "discovery_source_url": "https://t.me/s/BadrulCentral"
     }
   ]
 }
