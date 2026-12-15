@@ -1,9 +1,9 @@
 {
-  "generated_at_utc": "2026-12-15T05:11:06.231509+00:00",
+  "generated_at_utc": "2026-12-15T12:53:18.381601+00:00",
   "discovery_method": "Public web-index search plus public Telegram directory pages (TG Market, TGScope, Telemetrio) and unreviewed seed leads",
-  "queries_attempted_per_provider": 84,
+  "queries_attempted_per_provider": 116,
   "directory_diagnostics": {
-    "pages_attempted": 31,
+    "pages_attempted": 43,
     "pages_with_candidates": 0,
     "candidate_links_found": 0,
     "errors": [
@@ -44,7 +44,7 @@
       }
     ]
   },
-  "directory_sources_configured": 31,
+  "directory_sources_configured": 43,
   "provider_diagnostics": {
     "duckduckgo": {
       "queries_attempted": 3,
@@ -67,7 +67,7 @@
           "detail": "duckduckgo_blocked_or_challenged"
         }
       ],
-      "skipped_after_circuit_breaker": 81
+      "skipped_after_circuit_breaker": 113
     },
     "bing": {
       "queries_attempted": 8,
@@ -75,7 +75,7 @@
       "links_found": 0,
       "errors": [],
       "empty_query_count": 8,
-      "skipped_after_circuit_breaker": 76
+      "skipped_after_circuit_breaker": 108
     },
     "google": {
       "queries_attempted": 8,
@@ -83,7 +83,7 @@
       "links_found": 0,
       "errors": [],
       "empty_query_count": 8,
-      "skipped_after_circuit_breaker": 76
+      "skipped_after_circuit_breaker": 108
     }
   },
   "providers_returning_telegram_links": 0,
@@ -92,8 +92,8 @@
   "directory_seed_candidates_loaded": 146,
   "candidate_leads_loaded_this_run": 146,
   "unique_candidates": 340,
-  "already_configured_channels": 149,
-  "unreviewed_not_enabled_candidates": 191,
+  "already_configured_channels": 152,
+  "unreviewed_not_enabled_candidates": 188,
   "previews_checked_this_run": 340,
   "limitations": [
     "Public search-engine indexes are incomplete, ranking-biased and may block automated requests.",
