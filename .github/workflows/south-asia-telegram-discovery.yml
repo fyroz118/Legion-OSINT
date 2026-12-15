@@ -30,7 +30,7 @@ concurrency:
 jobs:
   discover:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:
@@ -44,7 +44,7 @@ jobs:
       - name: Discover South Asia public Telegram candidates
         env:
           MAX_SOUTH_ASIA_PREVIEW_CHECKS: ${{ inputs.preview_limit || '1000' }}
-          MAX_SOUTH_ASIA_QUERIES: "800"
+          MAX_SOUTH_ASIA_QUERIES: "1000"
           PYTHONUNBUFFERED: "1"
         run: python scripts/discover_south_asia_telegram.py
       - name: Persist South Asia candidate registry
