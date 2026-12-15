@@ -31,24 +31,42 @@ REGIONS = {
     "Maldives": {"dv": ["ދިވެހި"], "en": ["Maldives"]},
 }
 TOPICS = [
-    "local news journalist reporter district correspondent",
-    "regional newspaper newsroom breaking news",
-    "police official press updates district",
-    "disaster management emergency weather flood cyclone",
-    "hospital health department public health alerts",
-    "human rights civil society legal aid",
-    "labour rights workers union garment workers",
-    "election commission election observer civic monitor",
+    # Local reporting and public-service surveillance
+    "independent local news journalist reporter district correspondent",
+    "regional newspaper newsroom breaking news community radio",
+    "eyewitness field reporting local incident monitor civil society",
+    "police official press updates district public safety",
+    "disaster management emergency weather flood cyclone earthquake",
+    "hospital health department disease outbreak public health alerts",
+    "human rights civil society legal aid accountability monitor",
+    "labour rights workers union garment workers industrial action",
+    "election commission election observer civic integrity vote monitor",
     "municipal corporation city administration public notices",
     "transport traffic road closure public updates",
-    "education university student affairs public notices",
-    "agriculture farmers market weather advisory",
-    "community radio local media",
+    "education university student affairs student movement announcements",
+    "agriculture farmers market food security weather advisory",
+    "court judiciary legal affairs constitutional rights public notices",
+    "fire service ambulance rescue emergency response",
+    # Thematic coverage reflected in the user's geopolitical and conflict sources
+    "geopolitics international relations strategic affairs foreign policy analysis",
+    "defence military security border tensions strategic studies",
+    "armed conflict frontline reporting ceasefire diplomacy humanitarian situation",
+    "open source intelligence OSINT geolocation mapping satellite imagery verification",
+    "conflict data incident tracking early warning crisis monitoring",
+    "Middle East Palestine Gaza Israel Iran Lebanon Yemen Syria regional affairs",
+    "Muslim communities diaspora religious affairs community news",
+    "communal violence sectarian tension minority rights hate crime monitoring",
+    "anti Muslim discrimination Islamophobia hate speech propaganda monitoring",
+    "political parties political movements opposition supporters media cell",
+    "student movements protest organizers civic activism public statements",
+    "fact checking rumor verification misinformation disinformation debunking",
+    "information operations propaganda influence campaigns media monitoring",
+    "cybersecurity cyber incidents digital threats threat intelligence",
+    "terrorism extremism security incidents public reporting research",
+    "refugees displacement migration humanitarian aid relief monitoring",
+    "corruption investigative journalism public accountability watchdog",
     "independent journalist eyewitness public interest reporting",
-    "fact checking misinformation verification",
     "official government ministry public information",
-    "court judiciary legal affairs public notices",
-    "fire service ambulance rescue emergency",
 ]
 # District/city-level coverage queries. These are search terms, not claims that
 # a result belongs to that locality; every candidate needs profile-level review.
@@ -64,7 +82,7 @@ PLACES = {
 }
 LANGUAGE_NAMES = {"bn":"Bangla","en":"English","hi":"Hindi","ta":"Tamil","te":"Telugu","mr":"Marathi","gu":"Gujarati","kn":"Kannada","ml":"Malayalam","pa":"Punjabi","or":"Odia","as":"Assamese","ur":"Urdu","ps":"Pashto","sd":"Sindhi","fa":"Dari Persian","ne":"Nepali","dz":"Dzongkha","si":"Sinhala","dv":"Dhivehi"}
 MAX_PREVIEWS = max(1, min(5000, int(os.environ.get("MAX_SOUTH_ASIA_PREVIEW_CHECKS", "2500"))))
-MAX_QUERIES = max(20, min(1000, int(os.environ.get("MAX_SOUTH_ASIA_QUERIES", "800"))))
+MAX_QUERIES = max(20, min(1200, int(os.environ.get("MAX_SOUTH_ASIA_QUERIES", "1000"))))
 PROVIDERS = ("duckduckgo", "bing", "google")
 
 def build_queries():
