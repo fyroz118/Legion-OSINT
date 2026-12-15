@@ -123,80 +123,187 @@ Command: alert_poll
 ---
 if str(u) in [str(x) for x in OWNER_IDS] and message.chat.type == "private":
     if User.getData("legion_alerts_enabled"):
-        # Schedule the next poll before network work, so a temporary failure does not end the loop.
+        # Schedule first so temporary archive/feed failures do not stop future polls.
         Bot.runCommandAfter(7200, "alert_poll")
         try:
             response = HTTP.get(FEED_URL)
             if response.status_code == 200:
                 data = response.json()
-                User.saveData("legion_alert_last_feed", str(data.get("generated_at", "unknown")))
-                posts = data.get("posts", [])
-                seen = User.getData("legion_alert_seen") or []
-                unofficial = []
-                unknown = []
-                political = []
-                media = []
-                aggregators = []
-                for post in posts:
-                    post_id = str(post.get("id", ""))
-                    if not post_id or post_id in seen:
-                        continue
-                    source_class = str(post.get("source_class", "unknown")).lower()
-                    source_role = str(post.get("source_role", "")).lower()
-                    source_type = str(post.get("source_type", "")).lower()
-                    affiliation = str(post.get("source_affiliation", "")).lower()
-                    political_terms = ["politic", "party", "movement", "student", "activist", "election", "parliament", "government", "minister", "campaign", "advocacy", "commentary", "political_actor"]
-                    is_political = False
-                    for term in political_terms:
-                        if term in source_type or term in affiliation:
-                            is_political = True
-                    if source_class == "search_aggregator" or source_role == "discovery_aggregator":
-                        aggregators.append(post)
-                    elif is_political:
-                        political.append(post)
-                    elif source_class in ["unofficial", "civil_society", "fact_checking"]:
-                        unofficial.append(post)
-                    elif source_class in ["unknown", "other", ""]:
-                        unknown.append(post)
-                    elif source_class in ["independent_media", "official_media", "intergovernmental", "official_government"]:
-                        media.append(post)
-                    else:
-                        unknown.append(post)
-                unofficial.sort(key=lambda p: str(p.get("published_at") or ""), reverse=True)
-                unknown.sort(key=lambda p: str(p.get("published_at") or ""), reverse=True)
-                political.sort(key=lambda p: str(p.get("published_at") or ""), reverse=True)
-                media.sort(key=lambda p: str(p.get("published_at") or ""), reverse=True)
-                aggregators.sort(key=lambda p: str(p.get("published_at") or ""), reverse=True)
-                selected = []
-                for group in [unofficial, unknown, political, media, aggregators]:
-                    for post in group:
-                        if len(selected) < 5 and post not in selected:
-                            selected.append(post)
-                if selected:
-                    lines = ["LEGION-OSINT — NEW WORLDWIDE SOURCE ALERTS", "Priority: unofficial leads, unknown sources, political actors, newsrooms and aggregators. Actor statements and forwarded posts are not independent corroboration. All posts remain UNVERIFIED."]
-                    alerted_ids = []
-                    for post in selected:
-                        post_id = str(post.get("id", ""))
-                        alerted_ids.append(post_id)
-                        publisher = post.get("publisher_name") or post.get("channel_username") or post.get("article_domain") or "Unknown source"
-                        body = " ".join(str(post.get("text", "")).split())[:210]
-                        lines.append("\n" + str(post.get("priority_region", "unknown")).upper() + " | " + str(publisher) + " | " + str(post.get("platform", "unknown")) + " | " + str(post.get("published_at") or "time unknown") + "\nClass: " + str(post.get("source_class", "unknown")) + " | Type: " + str(post.get("source_type", "unknown")) + "\n" + body + "\n" + str(post.get("source_url") or ""))
-                    bot.sendMessage("\n".join(lines)[:3500], disable_web_page_preview=True)
-                    updated_seen = list(seen)
-                    for post_id in alerted_ids:
-                        if post_id and post_id not in updated_seen:
-                            updated_seen.append(post_id)
-                    User.saveData("legion_alert_seen", updated_seen[-1800:])
-                    User.saveData("legion_alert_last_count", len(selected))
-                    User.saveData("legion_alert_last_result", "Delivered " + str(len(selected)) + " new source posts")
+                feed_generated = str(data.get("generated_at", "unknown"))
+                report_date = str(data.get("summary", {}).get("report_date", "")).strip()
+                User.saveData("legion_alert_last_feed", feed_generated)
+                if not report_date:
+                    User.saveData("legion_alert_last_result", "Feed OK; report date missing")
+                    bot.sendMessage("LEGION-OSINT ALERT: feed is available, but its report date is missing. Check the publisher workflow.")
                 else:
-                    User.saveData("legion_alert_last_count", 0)
-                    User.saveData("legion_alert_last_result", "No unseen source posts in latest feed")
+                    archive_url = "https://raw.githubusercontent.com/fyroz118/Legion-OSINT/main/docs/feed/archive/" + report_date + "/intelligence_report.json"
+                    archive_response = HTTP.get(archive_url)
+                    if archive_response.status_code != 200:
+                        User.saveData("legion_alert_last_result", "Feed OK; daily intelligence archive unavailable")
+                        bot.sendMessage("LEGION-OSINT ALERT: the feed is available, but the expanded daily intelligence archive is not published yet. The next retry is scheduled.")
+                    else:
+                        report = archive_response.json()
+                        if str(report.get("report_version", "")) != "12":
+                            User.saveData("legion_alert_last_result", "Archive schema is not V12")
+                            bot.sendMessage("LEGION-OSINT ALERT: daily archive is not V12. No partial or headline-only briefing was sent.")
+                        else:
+                            report_generated = str(report.get("generated_at", "unknown"))
+                            previous_report = str(User.getData("legion_alert_last_report_generated") or "")
+                            if report_generated == previous_report:
+                                User.saveData("legion_alert_last_count", 0)
+                                User.saveData("legion_alert_last_result", "No newer 10-section report; latest report already delivered")
+                            else:
+                                sections = report.get("report_sections", [])
+                                executive = report.get("executive_assessment", {})
+                                section2 = {}
+                                section3 = {}
+                                section4 = {}
+                                section6 = {}
+                                section7 = {}
+                                section8 = {}
+                                section10 = {}
+                                for section in sections:
+                                    heading = str(section.get("heading", ""))
+                                    if heading.startswith("2."):
+                                        section2 = section
+                                    elif heading.startswith("3."):
+                                        section3 = section
+                                    elif heading.startswith("4."):
+                                        section4 = section
+                                    elif heading.startswith("6."):
+                                        section6 = section
+                                    elif heading.startswith("7."):
+                                        section7 = section
+                                    elif heading.startswith("8."):
+                                        section8 = section
+                                    elif heading.startswith("10."):
+                                        section10 = section
+
+                                lines = [
+                                    "LEGION-OSINT — 10-SECTION INTELLIGENCE ALERT",
+                                    "Reporting date: " + str(report.get("report_date", report_date)) + " | Generated: " + report_generated,
+                                    "Classification: OPEN-SOURCE INTELLIGENCE | ALL SOURCE LEADS UNVERIFIED",
+                                    "This is an updated daily-archive briefing, not a verified event assessment.",
+                                    "",
+                                    "SECTION 1 — EXECUTIVE SUMMARY",
+                                    "Collected source posts: " + str(executive.get("source_posts_in_daily_archive", 0)) + " | relevant: " + str(executive.get("relevant_source_posts", 0)) + " | incident-candidate posts: " + str(executive.get("incident_candidate_source_posts", 0)),
+                                    "Bangladesh posts: " + str(executive.get("bangladesh_total_source_posts", 0)) + " | relevant: " + str(executive.get("bangladesh_relevant_source_posts", 0)),
+                                    "Platforms: Telegram " + str(executive.get("telegram_posts", 0)) + " | RSS/Atom " + str(executive.get("rss_articles", 0)),
+                                    "Counts describe source posts, not unique incidents.",
+                                    "",
+                                    "SECTION 2 — BANGLADESH INTELLIGENCE REPORT",
+                                    str(section2.get("text", "No Bangladesh narrative is available.")),
+                                    "Bangladesh source posts: " + str(section2.get("bangladesh_total_posts", 0)) + " | relevant: " + str(section2.get("bangladesh_relevant_posts", 0)),
+                                    "Category indicators: " + str(section2.get("category_counts", {})),
+                                    "District-name mentions are text mentions, not verified geolocation."
+                                ]
+                                bd_records = section2.get("source_records", [])
+                                if bd_records:
+                                    lines.append("BANGLADESH LEADS:")
+                                    for item in bd_records[:3]:
+                                        lines.append("- " + str(item.get("publisher_name") or item.get("channel_username") or "unknown source") + " | " + str(item.get("published_at") or "time unknown") + " | UNVERIFIED")
+                                        lines.append("  " + " ".join(str(item.get("text", "")).split())[:220])
+                                        lines.append("  " + str(item.get("source_url", "")))
+                                lines.extend(["", "SECTION 3 — INTERNATIONAL CONFLICT AND SECURITY"])
+                                region_list = section3.get("regions", [])
+                                region_shown = 0
+                                for region in region_list:
+                                    relevant_count = int(region.get("relevant_source_post_count", 0) or 0)
+                                    if relevant_count > 0 and region_shown < 5:
+                                        lines.append(str(region.get("region", "Unspecified")) + " | collected: " + str(region.get("source_post_count", 0)) + " | relevant: " + str(relevant_count))
+                                        for item in region.get("source_records", [])[:1]:
+                                            lines.append("- " + str(item.get("publisher_name") or item.get("channel_username") or "unknown source") + " | " + str(item.get("published_at") or "time unknown") + " | UNVERIFIED")
+                                            lines.append("  " + " ".join(str(item.get("text", "")).split())[:220])
+                                            lines.append("  " + str(item.get("source_url", "")))
+                                        region_shown += 1
+                                if region_shown == 0:
+                                    lines.append("No regional source leads were selected in this archive.")
+                                lines.extend(["", "SECTION 4 — COMMUNAL AND SOCIAL VIOLENCE"])
+                                lines.append(str(section4.get("text", "No separate communal-risk narrative is available.")))
+                                hatewatch = report.get("hatewatch", {})
+                                if str(hatewatch.get("hatewatch_version", "")) == "3":
+                                    lines.append("HATEWATCH v3 — Muslim-targeted hate, discrimination, propaganda and communal-tension screening")
+                                    lines.append("Screened: " + str(hatewatch.get("source_posts_screened", 0)) + " | flagged source posts: " + str(hatewatch.get("unique_flagged_source_posts", 0)) + " | category matches: " + str(hatewatch.get("total_category_matches", 0)))
+                                    lines.append("Historical/retrospective: " + str(hatewatch.get("historical_reference_source_posts", 0)) + " | context-review: " + str(hatewatch.get("context_review_source_posts", 0)) + " | unique incident count: not automatically estimated")
+                                    for category in hatewatch.get("categories", []):
+                                        lines.append("HATEWATCH " + str(category.get("category", "")) + ": " + str(category.get("source_post_count", 0)) + " source posts")
+                                        for item in category.get("records", [])[:1]:
+                                            lines.append("- " + str(item.get("publisher_name") or item.get("channel_username") or "unknown source") + " | " + str(item.get("published_at") or "time unknown") + " | UNVERIFIED")
+                                            lines.append("  " + " ".join(str(item.get("text", "")).split())[:220])
+                                            lines.append("  " + str(item.get("source_url", "")))
+                                    lines.append(str(hatewatch.get("notice", "Phrase matches are review leads, not proof of hate crime or motive.")))
+                                else:
+                                    lines.append("Hatewatch v3 data is absent. This does not mean no anti-Muslim incident occurred.")
+                                for item in section4.get("source_records", [])[:2]:
+                                    lines.append("- " + str(item.get("publisher_name") or "unknown source") + " | " + " ".join(str(item.get("text", "")).split())[:220] + " | " + str(item.get("source_url", "")))
+                                lines.extend(["", "SECTION 5 — POLITICAL DEVELOPMENTS"])
+                                lines.append("Political statements and movement posts are source leads, not independently verified events.")
+                                political_records = []
+                                for item in report.get("source_records", []):
+                                    categories = item.get("relevance_categories", [])
+                                    if "political_security" in categories or "civil_unrest_labour" in categories:
+                                        political_records.append(item)
+                                if political_records:
+                                    for item in political_records[:3]:
+                                        lines.append("- " + str(item.get("publisher_name") or "unknown source") + " | " + str(item.get("published_at") or "time unknown") + " | UNVERIFIED")
+                                        lines.append("  " + " ".join(str(item.get("text", "")).split())[:220])
+                                        lines.append("  " + str(item.get("source_url", "")))
+                                else:
+                                    lines.append("No political-security or civil-unrest leads selected by the current rules.")
+                                lines.extend(["", "SECTION 6 — MISINFORMATION AND INFORMATION ENVIRONMENT"])
+                                lines.append("Repeated text is not proof of falsehood, coordination or independent corroboration.")
+                                clusters = section8.get("clusters", [])
+                                if clusters:
+                                    for cluster in clusters[:3]:
+                                        lines.append("- Repeated posts: " + str(cluster.get("repost_count", 0)) + " | distinct source groups: " + str(cluster.get("distinct_source_count", 0)) + " | " + str(cluster.get("repetition_type", "independence unassessed")))
+                                        lines.append("  " + str(cluster.get("text_excerpt", ""))[:180])
+                                else:
+                                    lines.append("No repeated-text clusters recorded; claim-level fact-checking is not performed by this report.")
+                                lines.extend(["", "SECTION 7 — INCIDENT REGISTER"])
+                                lines.append("Candidate source posts only; not unique or verified incidents. Publication time is not necessarily event time.")
+                                candidate_records = section7.get("candidate_records", [])
+                                if candidate_records:
+                                    for item in candidate_records[:3]:
+                                        lines.append("- " + str(item.get("provisional_incident_id") or "SOURCE-LEAD") + " | " + str(item.get("published_at") or "time unknown") + " | " + str(item.get("priority_region") or "region unknown") + " | UNVERIFIED")
+                                        lines.append("  " + " ".join(str(item.get("text", "")).split())[:220])
+                                        lines.append("  " + str(item.get("source_url", "")))
+                                else:
+                                    lines.append("No source posts met the current incident-candidate rules; this does not establish that no incidents occurred.")
+                                lines.extend(["", "SECTION 8 — EARLY-WARNING ASSESSMENT"])
+                                lines.append("Monitoring indicators only; no automated risk rating or violence forecast is issued.")
+                                for indicator in section10.get("watch_indicators", [])[:6]:
+                                    lines.append("- " + str(indicator))
+                                lines.extend(["", "SECTION 9 — SOURCE AND COVERAGE ASSESSMENT"])
+                                lines.append("Source posts: " + str(executive.get("source_posts_in_daily_archive", 0)) + " | relevant: " + str(executive.get("relevant_source_posts", 0)) + " | excluded by triage: " + str(executive.get("excluded_as_low_relevance", 0)))
+                                lines.append("Telegram: " + str(executive.get("telegram_posts", 0)) + " | RSS/Atom: " + str(executive.get("rss_articles", 0)))
+                                lines.append("Regions represented: " + str(executive.get("regions_represented", 0)) + " | with relevant leads: " + str(executive.get("regions_with_relevant_leads", 0)))
+                                lines.append("Configured public Telegram previews and RSS/Atom only. Coverage is bounded; missing posts do not mean no events occurred.")
+                                lines.extend(["", "SECTION 10 — OVERALL INTELLIGENCE JUDGMENT"])
+                                lines.append("This is a bounded source-collection assessment, not a verified account of the real-world security situation.")
+                                lines.append("Analyst priorities: verify original evidence, source identity, incident date and location; separate occurrence from claims about perpetrators and motive; seek genuinely independent corroboration.")
+                                lines.extend(["", "END OF 10-SECTION INTELLIGENCE ALERT"])
+
+                                full_text = "\n".join(lines)
+                                chunk = ""
+                                sent_chunks = 0
+                                for line in full_text.split("\n"):
+                                    addition = line + "\n"
+                                    if chunk and len(chunk) + len(addition) > 3000:
+                                        bot.sendMessage(chunk.rstrip(), disable_web_page_preview=True)
+                                        chunk = ""
+                                        sent_chunks += 1
+                                    chunk = chunk + addition
+                                if chunk.strip():
+                                    bot.sendMessage(chunk.rstrip(), disable_web_page_preview=True)
+                                    sent_chunks += 1
+                                User.saveData("legion_alert_last_report_generated", report_generated)
+                                User.saveData("legion_alert_last_count", sent_chunks)
+                                User.saveData("legion_alert_last_result", "Delivered updated 10-section report with Hatewatch v3 in " + str(sent_chunks) + " message chunks")
             else:
                 User.saveData("legion_alert_last_result", "Feed HTTP error " + str(response.status_code))
-                bot.sendMessage("LEGION-OSINT ALERT ERROR: feed HTTP " + str(response.status_code) + ". Automatic retry remains scheduled in 2 hours.")
+                bot.sendMessage("LEGION-OSINT ALERT ERROR: feed HTTP " + str(response.status_code) + ". Automatic retry remains scheduled.")
         except Exception:
             User.saveData("legion_alert_last_result", "Poll exception; inspect TBC Error Logs")
-            bot.sendMessage("LEGION-OSINT ALERT ERROR: poll failed. Automatic retry was scheduled. Check TBC Error Logs and run /alerts_status.")
+            bot.sendMessage("LEGION-OSINT ALERT ERROR: report poll failed. Automatic retry was scheduled. Check TBC Error Logs and /alerts_status.")
 else:
     pass
