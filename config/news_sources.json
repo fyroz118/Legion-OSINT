@@ -422,6 +422,19 @@
       "enabled": true,
       "source_role": "discovery_aggregator",
       "monitoring_purpose": "Discovery only; underlying publisher domain must be identified and assessed per article."
+    },
+    {
+      "source_id": "pinaki_bhattacharya_youtube",
+      "publisher_name": "Pinaki Bhattacharya — YouTube",
+      "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCUbtdbJRpaXiUI_IlBOvPpA",
+      "priority_region": "bangladesh",
+      "language": "bn",
+      "source_class": "other",
+      "source_affiliation": "verified_YouTube_channel; individual_political_commentary_and_analysis",
+      "monitoring_weight": "standard",
+      "enabled": true,
+      "source_role": "individual_commentator_channel",
+      "monitoring_purpose": "Public video titles and links from a political commentator; treat as attributed opinion/commentary, not independent incident reporting."
     }
   ]
 }
