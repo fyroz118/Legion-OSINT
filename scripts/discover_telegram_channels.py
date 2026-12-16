@@ -489,23 +489,29 @@ def main():
         row["last_seen_utc"] = now
         for field in ("discovery_regions", "discovery_languages", "discovery_queries", "discovery_providers", "directory_source_urls"):
             row[field] = sorted(set(previous.get(field, [])) | set(row.get(field, [])))
-        for field in ("title", "description", "accessible", "source_class", "source_affiliation", "candidate_category", "source_identity_status", "discovery_notes", "seed_source_url", "directory_source_urls"):
+        for field in ("title", "description", "accessible", "last_preview_check_utc", "preview_error", "source_class", "source_affiliation", "candidate_category", "source_identity_status", "discovery_notes", "seed_source_url", "directory_source_urls"):
             if field in previous:
                 row[field] = previous[field]
         prior[key] = row
 
     candidates = sorted(prior.values(), key=lambda item: (
         -len(item.get("discovery_queries", [])), item["username"].lower()))
-    for row in candidates[:MAX_PREVIEW_CHECKS]:
-        row.update(inspect_preview(row["username"]))
-        row["source_class"] = row.get("source_class") or "unknown"
-        row["source_affiliation"] = row.get("source_affiliation") or "unassessed"
-        is_active = row["username"].lower() in active_keys
-        row["review_status"] = "ALREADY_CONFIGURED" if is_active else "UNREVIEWED_CANDIDATE"
-        row["collection_status"] = "ACTIVE_ALLOWLIST" if is_active else "NOT_ENABLED"
-        row["enabled_for_collection"] = is_active
-        time.sleep(0.2)
-    for row in candidates[MAX_PREVIEW_CHECKS:]:
+    preview_checks_this_run = 0
+    preview_now = datetime.now(timezone.utc)
+    preview_max_age_seconds = 7 * 24 * 60 * 60
+    for row in candidates:
+        last_check = row.get("last_preview_check_utc")
+        due = not last_check
+        if last_check:
+            try:
+                checked_at = datetime.fromisoformat(str(last_check).replace("Z", "+00:00"))
+                due = (preview_now - checked_at).total_seconds() >= preview_max_age_seconds
+            except (TypeError, ValueError):
+                due = True
+        if due and preview_checks_this_run < MAX_PREVIEW_CHECKS:
+            row.update(inspect_preview(row["username"]))
+            row["last_preview_check_utc"] = preview_now.isoformat()
+            preview_checks_this_run += 1
         row.setdefault("accessible", None)
         row.setdefault("title", "")
         row.setdefault("description", "")
@@ -545,7 +551,7 @@ def main():
         "unique_candidates": len(candidates),
         "already_configured_channels": already_configured_count,
         "unreviewed_not_enabled_candidates": unreviewed_candidate_count,
-        "previews_checked_this_run": min(MAX_PREVIEW_CHECKS, len(candidates)),
+        "previews_checked_this_run": preview_checks_this_run,
         "limitations": limitations + ["Public directory pages expose only their public sample/top listings; full exports may be unavailable or paid.", "Directory country/category labels are approximate and must be checked against each channel profile.", "Directory route failures are retained in directory_diagnostics."],
         "candidates": candidates,
     }
@@ -573,7 +579,7 @@ def main():
         "cumulative_candidates": len(candidates),
         "already_configured_channels": already_configured_count,
         "unreviewed_not_enabled_candidates": unreviewed_candidate_count,
-        "preview_checks": min(MAX_PREVIEW_CHECKS, len(candidates)),
+        "preview_checks": preview_checks_this_run,
         "providers_returning_links": providers_with_success,
         "directory_pages_returning_candidates": directory_stats["pages_with_candidates"],
         "directory_candidate_links_found": directory_stats["candidate_links_found"],
