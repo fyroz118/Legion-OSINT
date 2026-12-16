@@ -87,9 +87,8 @@ def inspect(candidate):
     else:
         category="unknown_or_specialist_channel"
         source_class="unknown"
-    # Full-autonomy policy: every accessible public channel preview is activated.
-    # Classification records uncertainty; it does not block collection.
-    auto=True
+    # Accessibility is not editorial verification. All discoveries require review.
+    auto=False
     region="Global"; language="und"
     hay=(candidate.get("discovery_query","")+" "+username+" "+text).lower()
     for hint, values in REGION_HINTS.items():
@@ -104,8 +103,8 @@ def inspect(candidate):
         "discovery_query":candidate.get("discovery_query",""),
         "search_result_url":candidate.get("search_result",""),
         "verified_marker_observed":verified, "external_link_observed":crosslink,
-        "review_status":"AUTO_ACTIVATED" if auto else "UNREVIEWED_CANDIDATE",
-        "enabled_for_collection":auto,
+        "review_status":"UNREVIEWED_CANDIDATE",
+        "enabled_for_collection":False,
         "discovered_at":datetime.now(timezone.utc).isoformat()
     }, auto
 
@@ -116,43 +115,39 @@ def main():
     seed=json.loads(seed_path.read_text(encoding="utf-8"))
     active_map={x["username"].lower():x for x in active.get("channels",[]) if x.get("username")}
     seed_map={x["username"].lower():x for x in seed.get("candidates",[]) if x.get("username")}
-    discoveries=[]; activated=[]; errors=[]
+    discoveries=[]; errors=[]
     for item in search():
         key=item["username"].lower()
         if key in active_map or key in seed_map: continue
         try:
-            record, auto=inspect(item)
-            if auto:
-                channel={
-                    "username":record["username"], "priority":record["region"].lower().replace(" ","_"),
-                    "language":record["language"], "source_type":record["candidate_category"],
-                    "source_affiliation":record["source_affiliation"],
-                    "default_evidence_status":"UNVERIFIED", "enabled":True,
-                    "notes":record["discovery_notes"]+" Automatically activated because the public Telegram preview was accessible. Source identity/editorial independence may be uncertain; classify accordingly and treat posts as UNVERIFIED.",
-                    "source_class":record["source_class"], "monitoring_weight":"standard",
-                    "discovery_source_url":record["seed_source_url"], "discovered_at":record["discovered_at"]
-                }
-                active["channels"].append(channel); active_map[key]=channel
-                record["enabled_for_collection"]=True
-                activated.append(record["username"])
-            else:
-                seed["candidates"].append(record); seed_map[key]=record
+            record, _=inspect(item)
+            record["review_status"]="UNREVIEWED_CANDIDATE"
+            record["enabled_for_collection"]=False
+            seed["candidates"].append(record)
+            seed_map[key]=record
             discoveries.append(record)
         except Exception as exc:
             errors.append({"username":item["username"],"error":str(exc)[:240]})
     seed["candidates"]=seed.get("candidates",[])
     now=datetime.now(timezone.utc).isoformat()
     report={
-        "generated_at":now,"method":"Google News public RSS search results + unauthenticated Telegram public preview checks",
-        "queries_run":len(QUERIES),"new_channels_found":len(discoveries),
-        "auto_activated":activated,"review_required":[],"activation_policy":"FULL_AUTOMATIC_PUBLIC_CHANNEL_ACTIVATION",
-        "errors":errors,"limitations":["Not Telegram global search; search-index coverage is incomplete.",
-        "Only public channel previews are inspected; no private groups or Telegram login.",
-        "All accessible public Telegram channels are activated automatically, including political, community and unknown sources; classifications are descriptive, not endorsements.",
-        "All collected posts remain UNVERIFIED until incident-level corroboration."],
+        "generated_at":now,
+        "method":"Google News public RSS search results + unauthenticated Telegram public preview checks",
+        "queries_run":len(QUERIES),
+        "new_channels_found":len(discoveries),
+        "auto_activated":[],
+        "review_required":[x["username"] for x in discoveries],
+        "activation_policy":"NO_AUTOMATIC_ACTIVATION_MANUAL_REVIEW_REQUIRED",
+        "errors":errors,
+        "limitations":[
+            "Not Telegram global search; search-index coverage is incomplete.",
+            "Only public channel previews are inspected; no private groups or Telegram login.",
+            "Preview accessibility does not establish ownership, editorial identity, independence or reliability.",
+            "Candidates remain disabled until a human reviewer approves them.",
+            "All collected posts remain UNVERIFIED until incident-level corroboration."
+        ],
         "discoveries":discoveries
     }
-    active_path.write_text(json.dumps(active,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     seed_path.write_text(json.dumps(seed,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     (ROOT/"discovery/latest.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({k:report[k] for k in ("generated_at","new_channels_found","auto_activated","review_required","errors","activation_policy")},ensure_ascii=False),flush=True)
