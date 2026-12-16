@@ -1,11 +1,11 @@
 {
-  "generated_at_utc": "2026-12-16T16:23:30.047616+00:00",
+  "generated_at_utc": "2026-12-16T21:44:26.334624+00:00",
   "discovery_method": "Public web-index search plus public Telegram directory pages (TG Market, TGScope, Telemetrio) and unreviewed seed leads",
   "queries_attempted_per_provider": 116,
   "directory_diagnostics": {
     "pages_attempted": 43,
-    "pages_with_candidates": 0,
-    "candidate_links_found": 0,
+    "pages_with_candidates": 2,
+    "candidate_links_found": 206,
     "errors": [
       {
         "url": "https://tgscope.io/telegram-channels-by-country/bangladesh",
@@ -29,16 +29,6 @@
       },
       {
         "url": "https://tgscope.io/telegram-channels-by-country/palestine",
-        "error": "HTTPError",
-        "detail": "HTTP Error 403: Forbidden"
-      },
-      {
-        "url": "https://telemetr.io/en/catalog/india/politics",
-        "error": "HTTPError",
-        "detail": "HTTP Error 403: Forbidden"
-      },
-      {
-        "url": "https://telemetr.io/en/catalog/bangladesh/politics",
         "error": "HTTPError",
         "detail": "HTTP Error 403: Forbidden"
       }
@@ -88,18 +78,18 @@
   },
   "providers_returning_telegram_links": 0,
   "total_query_errors": 3,
-  "new_candidates_this_run": 0,
+  "new_candidates_this_run": 181,
   "directory_seed_candidates_loaded": 146,
-  "candidate_leads_loaded_this_run": 146,
+  "candidate_leads_loaded_this_run": 327,
   "unique_candidates": 340,
   "already_configured_channels": 152,
   "unreviewed_not_enabled_candidates": 188,
-  "previews_checked_this_run": 340,
+  "previews_checked_this_run": 0,
   "limitations": [
     "Public search-engine indexes are incomplete, ranking-biased and may block automated requests.",
     "This does not access Telegram global search or private channels.",
     "Discovery does not establish source identity, independence, reliability or current activity.",
-    "Only the first 1000 candidates receive public preview checks per run.",
+    "Only the first 300 candidates receive public preview checks per run.",
     "No candidate is automatically enabled in the active monitoring registry.",
     "Public directory pages expose only their public sample/top listings; full exports may be unavailable or paid.",
     "Directory country/category labels are approximate and must be checked against each channel profile.",
