@@ -39,7 +39,7 @@ jobs:
         run: python -c "import runpy; runpy.run_path('scripts/discover_telegram_channels.py', run_name='discovery_test')['self_test']()"
       - name: Discover public Telegram channel candidates
         env:
-          MAX_PREVIEW_CHECKS: "1000"
+          MAX_PREVIEW_CHECKS: "300"
         run: python scripts/discover_telegram_channels.py
       - name: Persist cumulative candidate registry
         if: success()
