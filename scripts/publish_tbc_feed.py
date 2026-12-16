@@ -92,7 +92,7 @@ RELEVANCE_RULES = {
         "armed conflict", "armed attack", "attack on civilians", "attack on police",
         "attack on village", "attack on convoy", "attack on infrastructure",
         "airstrike", "air strike", "drone strike", "shelling", "artillery strike",
-        "missile strike", "missiles hit", "missile hit", "strike hit", "bombed the", "bombed a", "bombed in", "bombed near", "struck the", "struck a", "struck in", "drone hit", "was hit by a missile", "was hit by a drone", "explosion", "military operation",
+        "missile strike", "missiles hit", "missile hit", "strike hit", "bombed the", "bombed a", "bombed in", "bombed near", "struck the", "struck a", "struck in", "drone hit", "was hit by a missile", "was hit by a drone", "military operation",
         "border clash", "cross-border attack", "clashes between troops",
         "troops killed", "soldiers killed", "civilians killed", "civilian casualties",
         "missile launch preparation", "strike preparation", "ready for a possible launch",
@@ -133,6 +133,13 @@ RELEVANCE_RULES = {
         "critical infrastructure attacked", "communications outage",
         "internet shutdown", "bank branch attacked", "factory attacked",
         "transport disrupted"
+    ],
+    "public_safety_emergency": [
+        "road accident", "traffic collision", "vehicle collision", "vehicle crash",
+        "gas cylinder explosion", "cylinder explosion", "microbus explosion",
+        "industrial accident", "building collapse", "fire broke out",
+        "gold smuggling", "arrested with gold", "gold seized", "drug seizure",
+        "robbery", "road crash"
     ],
     "public_health_emergency": [
         "disease outbreak", "epidemic", "cholera outbreak", "dengue outbreak",
@@ -198,10 +205,11 @@ NON_EVENT_CONTEXT_TERMS = [
 
 # Bangladesh recall layer: bilingual phrase triggers. These indicate review leads only.
 RELEVANCE_RULES["civil_unrest_labour"] += ["বিক্ষোভ", "প্রতিবাদ", "অবরোধ", "ধর্মঘট", "হরতাল", "শ্রমিক আন্দোলন", "ধাওয়া-পাল্টাধাওয়া", "ধাওয়া-পাল্টা ধাওয়া", "সংঘর্ষ", "পুলিশের সঙ্গে সংঘর্ষ"]
-RELEVANCE_RULES["political_security"] += ["রাজনৈতিক সংঘর্ষ", "রাজনৈতিক হামলা", "গ্রেপ্তার", "গ্রেফতার", "আটক", "পুলিশি অভিযান", "গুলি চালানো", "গুলিবিদ্ধ", "নিহত", "আহত"]
+RELEVANCE_RULES["political_security"] += ["রাজনৈতিক সংঘর্ষ", "রাজনৈতিক হামলা", "রাজনৈতিক হত্যাকাণ্ড", "রাজনৈতিক হত্যাচেষ্টা", "বিরোধী কর্মীদের আটক", "বিরোধী নেতাকর্মী গ্রেপ্তার", "পুলিশি অভিযান", "প্রতিবাদ দমনে অভিযান"]
+RELEVANCE_RULES["public_safety_emergency"] += ["সড়ক দুর্ঘটনা", "সড়ক দুর্ঘটনা", "ট্রাকের ধাক্কা", "বাসের ধাক্কা", "মোটরসাইকেল দুর্ঘটনা", "মাইক্রোবাসে সিলিন্ডার বিস্ফোরণ", "গ্যাস সিলিন্ডার বিস্ফোরণ", "সিলিন্ডার বিস্ফোরণ", "অগ্নিকাণ্ড", "ভবনে আগুন", "ভবন ধস", "ট্রেন দুর্ঘটনা", "নৌ দুর্ঘটনা", "স্বর্ণ চোরাচালান", "সোনা চোরাচালান", "স্বর্ণসহ আটক", "সোনাসহ আটক", "মাদকসহ আটক", "ডাকাতি", "ছিনতাই"]
 RELEVANCE_RULES["communal_identity"] += ["সাম্প্রদায়িক হামলা", "সাম্প্রদায়িক হামলা", "মন্দিরে হামলা", "মসজিদে হামলা", "গির্জায় হামলা", "গির্জায় হামলা", "সংখ্যালঘুদের ওপর হামলা", "ধর্মীয় উপাসনালয়ে হামলা"]
 RELEVANCE_RULES["infrastructure_disruption"] += ["বিদ্যুৎ বিচ্ছিন্ন", "বিদ্যুৎ সরবরাহ বন্ধ", "সড়ক অবরোধ", "রেল চলাচল বন্ধ"]
-PHYSICAL_INCIDENT_TERMS += ["missiles hit", "missile hit", "strike hit", "bombed the", "bombed a", "bombed in", "bombed near", "struck the", "struck a", "struck in", "drone hit", "was hit by a missile", "was hit by a drone", "হামলা চালিয়েছে", "হামলা চালায়", "হামলা করেছে", "আক্রমণ করেছে", "গুলি চালিয়েছে", "গুলি চালায়", "গুলিতে নিহত", "গুলিবিদ্ধ", "বিস্ফোরণ ঘটেছে", "বোমা বিস্ফোরণ", "অগ্নিসংযোগ করেছে", "ভাঙচুর করেছে", "সংঘর্ষে নিহত", "সংঘর্ষে আহত"]
+PHYSICAL_INCIDENT_TERMS += ["missiles hit", "missile hit", "strike hit", "bombed the", "bombed a", "bombed in", "bombed near", "struck the", "struck a", "struck in", "drone hit", "was hit by a missile", "was hit by a drone", "হামলা চালিয়েছে", "হামলা চালায়", "হামলা করেছে", "আক্রমণ করেছে", "গুলি চালিয়েছে", "গুলি চালায়", "গুলিতে নিহত", "গুলিবিদ্ধ", "বিস্ফোরণ ঘটেছে", "বোমা বিস্ফোরণ", "অগ্নিসংযোগ করেছে", "ভাঙচুর করেছে", "সংঘর্ষে নিহত", "সংঘর্ষে আহত", "সড়ক দুর্ঘটনা", "সড়ক দুর্ঘটনা", "ট্রাকের ধাক্কা", "বাসের ধাক্কা", "মোটরসাইকেল দুর্ঘটনা", "গ্যাস সিলিন্ডার বিস্ফোরণ", "সিলিন্ডার বিস্ফোরণ", "অগ্নিকাণ্ড", "ভবন ধস", "ট্রেন দুর্ঘটনা", "নৌ দুর্ঘটনা"]
 UNREST_ACTION_TERMS += ["বিক্ষোভ করেছে", "বিক্ষোভ করেন", "বিক্ষোভ শুরু", "সড়ক অবরোধ", "রাস্তা অবরোধ", "অবরোধ করেছে", "অবরোধ করেন", "ধাওয়া-পাল্টাধাওয়া", "ধাওয়া-পাল্টা ধাওয়া", "সংঘর্ষে জড়ায়", "সংঘর্ষে জড়ায়", "পুলিশের সঙ্গে সংঘর্ষ", "শ্রমিকদের বিক্ষোভ"]
 SECURITY_ACTION_TERMS += ["গ্রেপ্তার করেছে", "গ্রেফতার করেছে", "আটক করেছে", "অভিযানে গ্রেপ্তার", "পুলিশ গ্রেপ্তার", "নিরাপত্তা বাহিনী গ্রেপ্তার"]
 THREAT_TERMS += ["হামলার হুমকি", "আক্রমণের হুমকি"]
@@ -257,7 +265,9 @@ def triage_source_post(item):
     if threat_hits or preparation_hits:
         claim_types.append("threat_or_preparation_claim")
 
-    if physical_hits:
+    if "public_safety_emergency" in [x[0] for x in matched] and physical_hits:
+        record_type = "public_safety_incident_lead"
+    elif physical_hits:
         record_type = "physical_incident_lead"
     elif unrest_hits:
         record_type = "civil_unrest_event_lead"
@@ -729,7 +739,8 @@ def main():
             "humanitarian_displacement": "Humanitarian and displacement",
             "infrastructure_disruption": "Infrastructure and essential-service disruption",
             "public_health_emergency": "Public-health emergencies",
-            "disaster_environment": "Disasters and environment"
+            "disaster_environment": "Disasters and environment",
+            "public_safety_emergency": "Public safety, accidents and ordinary crime"
         }
         for category, matches in report_buckets.items():
             bucket_results.append({
