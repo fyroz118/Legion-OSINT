@@ -751,14 +751,24 @@ def main():
         bucket_results.sort(key=lambda x: x["matching_source_posts"], reverse=True)
 
         region_sections = []
+        security_categories = {
+            "armed_conflict_security", "political_security", "civil_unrest_labour",
+            "communal_identity", "infrastructure_disruption"
+        }
         all_region_order = list(region_labels.keys()) + sorted(set(region_posts) - set(region_labels))
         for region_key in all_region_order:
             records = relevant_region_posts.get(region_key, [])
+            security_records = [
+                item for item in records
+                if security_categories.intersection(triage_source_post(item)["categories"])
+            ]
             region_sections.append({
                 "region": region_labels.get(region_key, region_key.replace("_", " ").title()),
                 "source_post_count": len(region_posts.get(region_key, [])),
                 "relevant_source_post_count": len(records),
-                "source_records": [report_post(p) for p in records[:30]]
+                "security_relevant_source_post_count": len(security_records),
+                "source_records": [report_post(p) for p in security_records[:30]],
+                "section_scope_note": "Displayed examples are limited to conflict, political-security, civil-unrest, communal and infrastructure leads; public-safety accidents, ordinary crime, public-health and disaster leads are handled in their own categories."
             })
 
         bangladesh_posts = relevant_region_posts.get("bangladesh", [])
