@@ -44,7 +44,7 @@ class PublishTbcFeedTests(unittest.TestCase):
             self.assertEqual(report["report_version"], 12)
             self.assertEqual(report["hatewatch"]["hatewatch_version"], 3)
             self.assertEqual(report["hatewatch"]["unique_flagged_source_posts"], 0)
-            self.assertEqual(report["triage_version"], 12)
+            self.assertEqual(report["triage_version"], 13)
             self.assertEqual(report["executive_assessment"]["relevant_source_posts"], 1)
             self.assertEqual(report["executive_assessment"]["excluded_as_low_relevance"], 1)
             self.assertEqual(report["executive_assessment"]["incident_candidate_source_posts"], 1)
