@@ -23,7 +23,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Discover and screen public Telegram channels
+      - name: Validate discovery script
+        run: python -m py_compile scripts/discover_public_telegram.py
+      - name: Discover and screen public Telegram candidates
         run: python scripts/discover_public_telegram.py
       - name: Validate registries
         run: |
@@ -36,6 +38,8 @@ jobs:
           assert len(names)==len(set(names)), "duplicate active channel usernames"
           assert all(x.get("enabled") is True for x in active["channels"])
           assert all(x.get("enabled_for_collection") is False for x in seed["candidates"] if x.get("review_status")=="UNREVIEWED_CANDIDATE")
+          latest=json.loads(Path("discovery/latest.json").read_text())
+          assert latest.get("activation_policy")=="NO_AUTOMATIC_ACTIVATION_MANUAL_REVIEW_REQUIRED"
           json.loads(Path("discovery/latest.json").read_text())
           print("Registry validation passed:",len(names),"active channels;",len(seed["candidates"]),"candidates")
           PY
@@ -43,7 +47,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add config/channels.json discovery/seed_candidates.json discovery/latest.json
+          git add discovery/seed_candidates.json discovery/latest.json
           if ! git diff --cached --quiet; then
             git commit -m "Run autonomous public Telegram source discovery"
             git pull --rebase origin main
