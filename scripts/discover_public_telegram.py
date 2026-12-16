@@ -79,14 +79,17 @@ def inspect(candidate):
     newsroom=any(w in (username+" "+text).lower() for w in NEWS_WORDS)
     crosslink=bool(external)
     if actor:
-        category="political_or_community_actor"
-        source_class="political_actor"
+        category="possible_political_or_community_actor"
+        heuristic_role="possible_actor"
     elif newsroom:
-        category="news_or_media_channel"
-        source_class="independent_media"
+        category="possible_news_or_media_channel"
+        heuristic_role="possible_newsroom"
     else:
         category="unknown_or_specialist_channel"
-        source_class="unknown"
+        heuristic_role="unclassified"
+    # Search snippets and preview accessibility cannot authenticate editorial
+    # independence, ownership or affiliation. Keep source_class conservative.
+    source_class="unknown"
     # Accessibility is not editorial verification. All discoveries require review.
     auto=False
     region="Global"; language="und"
@@ -95,7 +98,7 @@ def inspect(candidate):
         if hint in hay: region,language=values; break
     return {
         "username":username, "region":region, "language":language,
-        "candidate_category":category, "source_class":source_class,
+        "candidate_category":category, "heuristic_source_role":heuristic_role, "source_class":source_class,
         "source_affiliation":"unverified_public_channel_identity",
         "source_identity_status":"Telegram public preview inspected; external affiliation not fully established",
         "discovery_notes":("Public preview title/description: "+text[:500]+"; external links: "+", ".join(external[:3]))[:900],
