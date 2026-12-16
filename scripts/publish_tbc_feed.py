@@ -102,8 +102,8 @@ RELEVANCE_RULES = {
         "political violence", "political assassination", "assassination attempt",
         "state of emergency", "declared curfew", "imposed curfew",
         "mass arrest", "political activists arrested", "opposition activists detained",
-        "security forces raided", "police raid", "crackdown on protesters",
-        "political prisoner", "police arrested", "security forces arrested", "activists arrested", "threatened retaliation", "threat of attack", "threatened an attack", "threatened to attack"
+        "crackdown on protesters",
+        "political prisoner", "threatened retaliation", "threat of attack", "threatened an attack", "threatened to attack"
     ],
     "civil_unrest_labour": [
         "protesters blocked", "workers blocked", "road blockade", "blocked the road",
@@ -205,11 +205,11 @@ NON_EVENT_CONTEXT_TERMS = [
 
 # Bangladesh recall layer: bilingual phrase triggers. These indicate review leads only.
 RELEVANCE_RULES["civil_unrest_labour"] += ["বিক্ষোভ", "প্রতিবাদ", "অবরোধ", "ধর্মঘট", "হরতাল", "শ্রমিক আন্দোলন", "ধাওয়া-পাল্টাধাওয়া", "ধাওয়া-পাল্টা ধাওয়া", "সংঘর্ষ", "পুলিশের সঙ্গে সংঘর্ষ"]
-RELEVANCE_RULES["political_security"] += ["রাজনৈতিক সংঘর্ষ", "রাজনৈতিক হামলা", "রাজনৈতিক হত্যাকাণ্ড", "রাজনৈতিক হত্যাচেষ্টা", "বিরোধী কর্মীদের আটক", "বিরোধী নেতাকর্মী গ্রেপ্তার", "পুলিশি অভিযান", "প্রতিবাদ দমনে অভিযান"]
-RELEVANCE_RULES["public_safety_emergency"] += ["সড়ক দুর্ঘটনা", "সড়ক দুর্ঘটনা", "ট্রাকের ধাক্কা", "বাসের ধাক্কা", "মোটরসাইকেল দুর্ঘটনা", "মাইক্রোবাসে সিলিন্ডার বিস্ফোরণ", "গ্যাস সিলিন্ডার বিস্ফোরণ", "সিলিন্ডার বিস্ফোরণ", "অগ্নিকাণ্ড", "ভবনে আগুন", "ভবন ধস", "ট্রেন দুর্ঘটনা", "নৌ দুর্ঘটনা", "স্বর্ণ চোরাচালান", "সোনা চোরাচালান", "স্বর্ণসহ আটক", "সোনাসহ আটক", "মাদকসহ আটক", "ডাকাতি", "ছিনতাই"]
+RELEVANCE_RULES["political_security"] += ["রাজনৈতিক সংঘর্ষ", "রাজনৈতিক হামলা", "রাজনৈতিক হত্যাকাণ্ড", "রাজনৈতিক হত্যাচেষ্টা", "বিরোধী কর্মীদের আটক", "বিরোধী নেতাকর্মী গ্রেপ্তার", "প্রতিবাদ দমনে অভিযান"]
+RELEVANCE_RULES["public_safety_emergency"] += ["সড়ক দুর্ঘটনা", "সড়ক দুর্ঘটনা", "ট্রাকের ধাক্কা", "ট্রাকের ধাক্কায়", "ট্রাকের ধাক্কায়", "বাসের ধাক্কা", "বাসের ধাক্কায়", "বাসের ধাক্কায়", "মোটরসাইকেল দুর্ঘটনা", "মাইক্রোবাসে সিলিন্ডার বিস্ফোরণ", "গ্যাস সিলিন্ডার বিস্ফোরণ", "সিলিন্ডার বিস্ফোরণ", "অগ্নিকাণ্ড", "ভবনে আগুন", "ভবন ধস", "ট্রেন দুর্ঘটনা", "নৌ দুর্ঘটনা", "স্বর্ণ চোরাচালান", "সোনা চোরাচালান", "স্বর্ণসহ আটক", "সোনাসহ আটক", "মাদকসহ আটক", "ডাকাতি", "ছিনতাই"]
 RELEVANCE_RULES["communal_identity"] += ["সাম্প্রদায়িক হামলা", "সাম্প্রদায়িক হামলা", "মন্দিরে হামলা", "মসজিদে হামলা", "গির্জায় হামলা", "গির্জায় হামলা", "সংখ্যালঘুদের ওপর হামলা", "ধর্মীয় উপাসনালয়ে হামলা"]
 RELEVANCE_RULES["infrastructure_disruption"] += ["বিদ্যুৎ বিচ্ছিন্ন", "বিদ্যুৎ সরবরাহ বন্ধ", "সড়ক অবরোধ", "রেল চলাচল বন্ধ"]
-PHYSICAL_INCIDENT_TERMS += ["missiles hit", "missile hit", "strike hit", "bombed the", "bombed a", "bombed in", "bombed near", "struck the", "struck a", "struck in", "drone hit", "was hit by a missile", "was hit by a drone", "হামলা চালিয়েছে", "হামলা চালায়", "হামলা করেছে", "আক্রমণ করেছে", "গুলি চালিয়েছে", "গুলি চালায়", "গুলিতে নিহত", "গুলিবিদ্ধ", "বিস্ফোরণ ঘটেছে", "বোমা বিস্ফোরণ", "অগ্নিসংযোগ করেছে", "ভাঙচুর করেছে", "সংঘর্ষে নিহত", "সংঘর্ষে আহত", "সড়ক দুর্ঘটনা", "সড়ক দুর্ঘটনা", "ট্রাকের ধাক্কা", "বাসের ধাক্কা", "মোটরসাইকেল দুর্ঘটনা", "গ্যাস সিলিন্ডার বিস্ফোরণ", "সিলিন্ডার বিস্ফোরণ", "অগ্নিকাণ্ড", "ভবন ধস", "ট্রেন দুর্ঘটনা", "নৌ দুর্ঘটনা"]
+PHYSICAL_INCIDENT_TERMS += ["missiles hit", "missile hit", "strike hit", "bombed the", "bombed a", "bombed in", "bombed near", "struck the", "struck a", "struck in", "drone hit", "was hit by a missile", "was hit by a drone", "হামলা চালিয়েছে", "হামলা চালায়", "হামলা করেছে", "আক্রমণ করেছে", "গুলি চালিয়েছে", "গুলি চালায়", "গুলিতে নিহত", "গুলিবিদ্ধ", "বিস্ফোরণ ঘটেছে", "বোমা বিস্ফোরণ", "ট্রাকের ধাক্কায়", "ট্রাকের ধাক্কায়", "বাসের ধাক্কায়", "বাসের ধাক্কায়", "সিলিন্ডার বিস্ফোরণ", "গ্যাস সিলিন্ডার বিস্ফোরণ", "অগ্নিসংযোগ করেছে", "ভাঙচুর করেছে", "সংঘর্ষে নিহত", "সংঘর্ষে আহত", "সড়ক দুর্ঘটনা", "সড়ক দুর্ঘটনা", "ট্রাকের ধাক্কা", "বাসের ধাক্কা", "মোটরসাইকেল দুর্ঘটনা", "গ্যাস সিলিন্ডার বিস্ফোরণ", "সিলিন্ডার বিস্ফোরণ", "অগ্নিকাণ্ড", "ভবন ধস", "ট্রেন দুর্ঘটনা", "নৌ দুর্ঘটনা"]
 UNREST_ACTION_TERMS += ["বিক্ষোভ করেছে", "বিক্ষোভ করেন", "বিক্ষোভ শুরু", "সড়ক অবরোধ", "রাস্তা অবরোধ", "অবরোধ করেছে", "অবরোধ করেন", "ধাওয়া-পাল্টাধাওয়া", "ধাওয়া-পাল্টা ধাওয়া", "সংঘর্ষে জড়ায়", "সংঘর্ষে জড়ায়", "পুলিশের সঙ্গে সংঘর্ষ", "শ্রমিকদের বিক্ষোভ"]
 SECURITY_ACTION_TERMS += ["গ্রেপ্তার করেছে", "গ্রেফতার করেছে", "আটক করেছে", "অভিযানে গ্রেপ্তার", "পুলিশ গ্রেপ্তার", "নিরাপত্তা বাহিনী গ্রেপ্তার"]
 THREAT_TERMS += ["হামলার হুমকি", "আক্রমণের হুমকি"]
@@ -794,7 +794,7 @@ def main():
         intelligence_report = {
             "schema_version": 3,
             "report_version": 12,
-            "triage_version": 12,
+            "triage_version": 13,
             "report_date": report_date,
             "timezone": timezone_name,
             "generated_at": summary["generated_at"],
