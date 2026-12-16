@@ -101,6 +101,22 @@ class PublishTbcFeedTests(unittest.TestCase):
         self.assertTrue(result["incident_candidate"])
         self.assertIn("civil_unrest_claim", result["claim_types"])
 
+    def test_public_channel_preview_does_not_auto_activate_discovery_candidate(self):
+        from unittest.mock import patch
+        from scripts import discover_public_telegram
+        preview = '<meta property="og:title" content="Example News Channel"><meta property="og:description" content="Public news updates">'
+        with patch.object(discover_public_telegram, "fetch", return_value=preview):
+            record, auto = discover_public_telegram.inspect({
+                "username": "ExampleNews",
+                "discovery_query": '"site:t.me/s" Bangladesh news',
+                "search_result": "https://news.google.com/example"
+            })
+        self.assertFalse(auto)
+        self.assertEqual(record["review_status"], "UNREVIEWED_CANDIDATE")
+        self.assertFalse(record["enabled_for_collection"])
+        self.assertEqual(record["source_class"], "unknown")
+        self.assertEqual(record["heuristic_source_role"], "possible_newsroom")
+
     def test_bengali_road_accident_is_public_safety_not_political_security(self):
         result = publish_tbc_feed.triage_source_post({
             "text": "বাবার সঙ্গে মোটরসাইকেলে যাওয়ার পথে ট্রাকের ধাক্কায় কিশোর নিহত"
