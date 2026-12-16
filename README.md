@@ -92,3 +92,20 @@ The active registry includes official/institutional Telegram feeds as a parallel
 ### User-directed activation of discovery candidates (18 November 2026)
 
 All 106 previously unreviewed discovery candidates were copied into `config/channels.json` and enabled for public-preview collection at the user's explicit direction. This is operational activation, **not editorial vetting or identity authentication**. Candidate provenance, region, language and category are retained in each active entry; all posts remain `UNVERIFIED` leads. Unconfirmed official-looking accounts are classified as `unknown`, not as authenticated government sources. Political parties, movements, advocacy groups and community channels are classified as actor/other or unknown sources, not independent media. The discovery seed file remains unchanged with its original `UNREVIEWED_CANDIDATE` status and disabled flags to preserve provenance. Collection may reveal unavailable, inactive, renamed or empty channels; inspect per-channel diagnostics before relying on coverage.
+
+## Current reporting-quality controls (triage V13)
+
+- Bengali fatality, injury, arrest and detention words alone do not create a political-security classification. Political context must be explicit.
+- Road crashes, gas-cylinder explosions, industrial accidents and ordinary crime have a separate public-safety category. Generic explosions are not automatically treated as armed-conflict events.
+- The regional conflict/security section displays only conflict, political-security, civil-unrest, communal and infrastructure leads. Public-safety, ordinary-crime, public-health and disaster leads remain in their own categories.
+- Counts remain source-post counts. Candidate incident grouping, event verification, source independence and geolocation still require analyst review.
+- The Telegram briefing renderer continues to accept report version 12; the revised triage rules are identified as triage version 13.
+
+## Discovery automation and review policy
+
+- Broad public-directory and search-engine discovery runs hourly. A secondary Google News RSS search plus Telegram public-preview discovery runs every six hours.
+- Discovery workflows are serialized to avoid competing commits to the cumulative candidate registry.
+- Public-preview checks are performed for new candidates and refreshed when the last check is at least seven days old. This avoids repeatedly checking the same large candidate pool on every hourly run.
+- Both discovery paths write candidates to the unreviewed registry only. Preview accessibility, a search result, a channel title or a heuristic role label does not establish ownership, editorial independence or reliability.
+- New candidates remain `UNREVIEWED_CANDIDATE`, `source_class=unknown` and `enabled_for_collection=false` until a human reviewer explicitly approves them. Discovery never edits the active allowlist.
+
