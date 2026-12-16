@@ -101,6 +101,35 @@ class PublishTbcFeedTests(unittest.TestCase):
         self.assertTrue(result["incident_candidate"])
         self.assertIn("civil_unrest_claim", result["claim_types"])
 
+    def test_bengali_road_accident_is_public_safety_not_political_security(self):
+        result = publish_tbc_feed.triage_source_post({
+            "text": "বাবার সঙ্গে মোটরসাইকেলে যাওয়ার পথে ট্রাকের ধাক্কায় কিশোর নিহত"
+        })
+        self.assertTrue(result["relevant"])
+        self.assertIn("public_safety_emergency", result["categories"])
+        self.assertNotIn("political_security", result["categories"])
+        self.assertEqual(result["record_type"], "public_safety_incident_lead")
+
+    def test_gas_cylinder_explosion_is_not_automatically_armed_conflict(self):
+        result = publish_tbc_feed.triage_source_post({
+            "text": "চলন্ত মাইক্রোবাসে গ্যাস সিলিন্ডার বিস্ফোরণ"
+        })
+        self.assertTrue(result["relevant"])
+        self.assertIn("public_safety_emergency", result["categories"])
+        self.assertNotIn("armed_conflict_security", result["categories"])
+        self.assertEqual(result["record_type"], "public_safety_incident_lead")
+
+    def test_political_arrest_requires_political_context(self):
+        result = publish_tbc_feed.triage_source_post({
+            "text": "বিরোধী নেতাকর্মী গ্রেপ্তার করেছে পুলিশ"
+        })
+        self.assertTrue(result["relevant"])
+        self.assertIn("political_security", result["categories"])
+
+    def test_generic_bengali_fatality_word_does_not_create_political_security_label(self):
+        result = publish_tbc_feed.triage_source_post({"text": "নিহত ও আহতের সংখ্যা প্রকাশ"})
+        self.assertNotIn("political_security", result["categories"])
+
     def test_political_commentary_is_not_a_physical_incident(self):
         for body in ["Trump weighs new strikes on Iran as peace talks stall; he is considering a new round of strikes.", "Tehran summit: Environment a silent victim of US-Israeli war on Iran; economist spoke at a seminar."]:
             with self.subTest(body=body):
