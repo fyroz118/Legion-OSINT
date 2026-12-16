@@ -52,14 +52,101 @@ jobs:
           path: output/*/
           if-no-files-found: error
           retention-days: 7
-      - name: Publish read-only TBC feed snapshot
+      - name: Publish archive and advance latest snapshot safely
         if: github.ref == 'refs/heads/main'
+        shell: bash
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/feed/latest.json docs/feed/archive/
+
+          # Keep this run's generated snapshot outside the Git worktree while
+          # the dated archive is rebased onto the current main branch.
+          cp docs/feed/latest.json /tmp/legion-generated-latest.json
+
+          # Archive paths are date-specific. Do not include latest.json in this
+          # commit: it is a rolling pointer and is the source of the old conflict.
+          git add docs/feed/archive/
           if ! git diff --cached --quiet; then
-            git commit -m "Publish latest public Telegram feed snapshot"
-            git pull --rebase origin main
-            git push origin HEAD:main
+            git commit -m "Publish daily public-source intelligence archive"
           fi
+
+          # Rebase archive-only changes. If main advanced during collection,
+          # the rolling latest file is untouched by this rebase.
+          git pull --rebase origin main
+
+          # Advance latest.json only if this run's generated_at is newer than
+          # the snapshot already on main. Never roll the public feed backwards.
+          python - <<'PY'
+          import json
+          from datetime import datetime
+          from pathlib import Path
+
+          generated = Path("/tmp/legion-generated-latest.json")
+          current = Path("docs/feed/latest.json")
+
+          def stamp(path):
+              try:
+                  value = json.loads(path.read_text(encoding="utf-8")).get("generated_at")
+                  return datetime.fromisoformat(value.replace("Z", "+00:00")) if value else None
+              except (OSError, ValueError, TypeError, AttributeError):
+                  return None
+
+          new_time = stamp(generated)
+          old_time = stamp(current)
+          if new_time is None:
+              raise SystemExit("Generated latest.json has no valid generated_at; refusing to publish it.")
+          if old_time is None or new_time > old_time:
+              current.write_bytes(generated.read_bytes())
+              print(f"Advancing latest.json: {old_time} -> {new_time}")
+          else:
+              print(f"Keeping newer main-branch latest.json: {old_time} (generated {new_time})")
+          PY
+
+          git add docs/feed/latest.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Advance latest public-source feed snapshot"
+          fi
+
+          # Retry a small number of times if an unrelated main-branch commit
+          # lands between fetch and push. On each rebase, upstream latest wins
+          # conflicts, then the timestamp check above decides whether to advance.
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "Unable to publish after 3 push attempts." >&2
+              exit 1
+            fi
+            git pull --rebase -X ours origin main
+            python - <<'PY'
+          import json
+          from datetime import datetime
+          from pathlib import Path
+
+          generated = Path("/tmp/legion-generated-latest.json")
+          current = Path("docs/feed/latest.json")
+
+          def stamp(path):
+              try:
+                  value = json.loads(path.read_text(encoding="utf-8")).get("generated_at")
+                  return datetime.fromisoformat(value.replace("Z", "+00:00")) if value else None
+              except (OSError, ValueError, TypeError, AttributeError):
+                  return None
+
+          new_time = stamp(generated)
+          old_time = stamp(current)
+          if new_time is None:
+              raise SystemExit("Generated latest.json has no valid generated_at; refusing to publish it.")
+          if old_time is None or new_time > old_time:
+              current.write_bytes(generated.read_bytes())
+              print(f"Advancing latest.json: {old_time} -> {new_time}")
+          else:
+              print(f"Keeping newer main-branch latest.json: {old_time} (generated {new_time})")
+          PY
+            git add docs/feed/latest.json
+            if ! git diff --cached --quiet; then
+              git commit -m "Advance latest public-source feed snapshot"
+            fi
+          done
