@@ -103,7 +103,7 @@ RELEVANCE_RULES = {
         "state of emergency", "declared curfew", "imposed curfew",
         "mass arrest", "political activists arrested", "opposition activists detained",
         "crackdown on protesters",
-        "political prisoner", "threatened retaliation", "threat of attack", "threatened an attack", "threatened to attack"
+        "political prisoner", "security forces arrested opposition activists", "police arrested opposition activists", "threatened retaliation", "threat of attack", "threatened an attack", "threatened to attack"
     ],
     "civil_unrest_labour": [
         "protesters blocked", "workers blocked", "road blockade", "blocked the road",
