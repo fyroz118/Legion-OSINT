@@ -63,6 +63,9 @@ jobs:
           # Keep this run's generated snapshot outside the Git worktree while
           # the dated archive is rebased onto the current main branch.
           cp docs/feed/latest.json /tmp/legion-generated-latest.json
+          # The feed builder also modifies the tracked rolling pointer. Restore
+          # the checked-out version before rebasing the archive-only commit.
+          git restore --source=HEAD -- docs/feed/latest.json
 
           # Archive paths are date-specific. Do not include latest.json in this
           # commit: it is a rolling pointer and is the source of the old conflict.
