@@ -254,14 +254,36 @@ def channel_username(href):
         return None
 
 def extract_candidates(page_html):
+    """Extract Telegram handles from anchors and encoded/raw search-result URLs."""
     parser = AnchorParser()
     parser.feed(page_html)
     found = set()
-    for href in parser.links:
-        username = channel_username(href)
-        if username:
+    candidates = list(parser.links)
+    decoded = html.unescape(page_html)
+    # Search providers often embed destination URLs in redirect parameters or
+    # script/JSON fragments rather than ordinary anchor href attributes.
+    candidates.extend(re.findall(
+        r"https?%3A%2F%2F(?:www\\.)?(?:t\\.me|telegram\\.me)%2F[A-Za-z0-9_/%?=&.-]+",
+        decoded, flags=re.I))
+    candidates.extend(re.findall(
+        r"https?://(?:www\\.)?(?:t\\.me|telegram\\.me)/[A-Za-z0-9_/?=&.-]+",
+        decoded, flags=re.I))
+    for href in candidates:
+        username = channel_username(unquote(href))
+        if username and not is_obvious_non_source(username):
             found.add(username)
     return found
+
+
+def is_obvious_non_source(username):
+    """Reject clear Telegram utility/service bots, not human-run public sources."""
+    name = username.lower()
+    exact = {
+        "telemetr_io_bot", "telemetrio_api_bot", "telemetrio_news",
+        "telemetrionalertbot", "tgstat", "telegram", "telegramtips",
+        "botfather", "spambot", "userinfobot", "getidsbot",
+    }
+    return name in exact or name.endswith("bot") or name.startswith("bot_")
 
 
 def directory_username(href):
@@ -340,6 +362,8 @@ def self_test():
         actual = channel_username(url)
         assert actual == expected, (url, actual, expected)
     assert extract_candidates('<a href="https://t.me/example_channel">x</a>') == {"example_channel"}
+    assert extract_candidates('<a href="https://www.google.com/url?q=https%3A%2F%2Ft.me%2Fencoded_source">x</a>') == {"encoded_source"}
+    assert extract_candidates('<a href="https://t.me/telemetr_io_bot">x</a>') == set()
     assert directory_username("https://tgmarket.io/c/example_channel") == "example_channel"
     assert directory_username("https://telemetr.io/en/channels/12345-example_channel") == "example_channel"
     assert extract_directory_candidates('<a href="https://tgmarket.io/c/example_channel">x</a>') == {"example_channel"}
@@ -438,8 +462,8 @@ def main():
     for region, language, query in QUERIES:
         for provider in ("duckduckgo", "bing", "google"):
             stats = provider_stats[provider]
-            if (stats["queries_with_links"] == 0 and
-                    (len(stats["errors"]) >= 3 or stats.get("empty_query_count", 0) >= 8)):
+            # Empty result pages are not provider failures; only repeated errors trip the breaker.
+            if len(stats["errors"]) >= 3:
                 stats["skipped_after_circuit_breaker"] = stats.get("skipped_after_circuit_breaker", 0) + 1
                 continue
             stats["queries_attempted"] += 1
