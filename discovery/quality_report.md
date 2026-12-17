@@ -1,11 +1,11 @@
 # Legion-OSINT channel discovery quality report
 
-Generated UTC: 2026-12-17T04:31:11.291416+00:00
-Discovery snapshot UTC: 2026-12-17T04:31:11.163675+00:00
+Generated UTC: 2026-12-17T04:54:46.865439+00:00
+Discovery snapshot UTC: 2026-12-17T04:54:46.635991+00:00
 
 ## Yield and review queue
 - candidate_records: 340
-- new_candidates_this_run: 0
+- new_candidates_this_run: 181
 - first_seen_within_24h: 0
 - active_allowlist_enabled: 239
 - candidate_matches_active_allowlist: 152
@@ -125,20 +125,35 @@ Discovery snapshot UTC: 2026-12-17T04:31:11.163675+00:00
     "skipped_after_circuit_breaker": 113
   },
   "bing": {
-    "queries_attempted": 8,
+    "queries_attempted": 116,
     "queries_with_links": 0,
     "links_found": 0,
     "errors": [],
-    "empty_query_count": 8,
-    "skipped_after_circuit_breaker": 108
+    "empty_query_count": 116
   },
   "google": {
-    "queries_attempted": 8,
+    "queries_attempted": 113,
     "queries_with_links": 0,
     "links_found": 0,
-    "errors": [],
-    "empty_query_count": 8,
-    "skipped_after_circuit_breaker": 108
+    "errors": [
+      {
+        "query": "site:t.me مكافحة التضليل تحقق الأخبار حقوق الإنسان رصد النزاعات",
+        "error": "HTTPError",
+        "detail": "HTTP Error 429: Too Many Requests"
+      },
+      {
+        "query": "site:t.me جنوبی ایشیا جنگی صورتحال دفاع جیوپولیٹکس خبر",
+        "error": "HTTPError",
+        "detail": "HTTP Error 429: Too Many Requests"
+      },
+      {
+        "query": "site:t.me আন্তর্জাতিক সংঘাত ভূরাজনীতি সামরিক বিশ্লেষণ স্বাধীন সংবাদ",
+        "error": "HTTPError",
+        "detail": "HTTP Error 429: Too Many Requests"
+      }
+    ],
+    "empty_query_count": 110,
+    "skipped_after_circuit_breaker": 3
   }
 }
 ~~~
@@ -147,8 +162,8 @@ Discovery snapshot UTC: 2026-12-17T04:31:11.163675+00:00
 ~~~json
 {
   "pages_attempted": 43,
-  "pages_with_candidates": 0,
-  "candidate_links_found": 0,
+  "pages_with_candidates": 2,
+  "candidate_links_found": 206,
   "errors": [
     {
       "url": "https://tgscope.io/telegram-channels-by-country/bangladesh",
@@ -172,16 +187,6 @@ Discovery snapshot UTC: 2026-12-17T04:31:11.163675+00:00
     },
     {
       "url": "https://tgscope.io/telegram-channels-by-country/palestine",
-      "error": "HTTPError",
-      "detail": "HTTP Error 403: Forbidden"
-    },
-    {
-      "url": "https://telemetr.io/en/catalog/india/politics",
-      "error": "HTTPError",
-      "detail": "HTTP Error 403: Forbidden"
-    },
-    {
-      "url": "https://telemetr.io/en/catalog/bangladesh/politics",
       "error": "HTTPError",
       "detail": "HTTP Error 403: Forbidden"
     }
