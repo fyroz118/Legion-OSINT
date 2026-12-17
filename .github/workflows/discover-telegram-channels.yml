@@ -41,6 +41,11 @@ jobs:
         env:
           MAX_PREVIEW_CHECKS: "300"
         run: python scripts/discover_telegram_channels.py
+      - name: Audit discovery yield and candidate quality
+        run: |
+          python -m py_compile scripts/audit_channel_discovery.py
+          python -c "import runpy; runpy.run_path('scripts/audit_channel_discovery.py', run_name='audit_test')['self_test']()"
+          python scripts/audit_channel_discovery.py
       - name: Persist cumulative candidate registry
         if: success()
         run: |
