@@ -27,6 +27,9 @@ def build(reg,active,now=None):
     rows=reg.get("candidates",[])
     active_names={str(x.get("username","")).strip().lstrip("@").casefold()
                   for x in active.get("channels",[]) if x.get("enabled",True)}
+    candidate_names={str(x.get("username","")).strip().lstrip("@").casefold() for x in rows}
+    active_missing_from_registry=sorted(n for n in active_names if n and n not in candidate_names)
+    candidates_not_in_active=sorted(n for n in candidate_names if n and n not in active_names)
     names=[str(x.get("username","")).strip().lstrip("@").casefold() for x in rows]
     dup=sorted(k for k,n in Counter(names).items() if k and n>1)
     checked=[x for x in rows if x.get("last_preview_check_utc")]
@@ -40,15 +43,20 @@ def build(reg,active,now=None):
       "pipeline":{
         "discovery_snapshot_utc":reg.get("generated_at_utc"),
         "candidate_records":len(rows),
-        "new_candidates_this_run":reg.get("new_candidates_this_run",0),
+        "new_registry_records_this_run":reg.get("new_registry_records_this_run",reg.get("new_candidates_this_run",0)),
+        "search_candidates_found_this_run":reg.get("search_candidates_found_this_run",0),
+        "directory_candidates_found_this_run":reg.get("directory_candidates_found_this_run",0),
         "first_seen_within_24h":recent,
         "active_allowlist_enabled":len(active_names),
         "candidate_matches_active_allowlist":sum(1 for n in names if n in active_names),
+        "active_allowlist_missing_from_registry":len(active_missing_from_registry),
+        "active_allowlist_missing_usernames":active_missing_from_registry,
+        "registry_candidates_not_in_active_allowlist":len(candidates_not_in_active),
         "unreviewed_not_enabled":len(unreviewed),
         "preview_checks_this_run":reg.get("previews_checked_this_run",0),
         "preview_checked_total":len(checked),
-        "preview_accessible":sum(1 for x in checked if x.get("accessible") is True),
-        "preview_inaccessible":sum(1 for x in checked if x.get("accessible") is False),
+        "preview_accessible_historical":sum(1 for x in checked if x.get("accessible") is True),
+        "preview_inaccessible_historical":sum(1 for x in checked if x.get("accessible") is False),
         "preview_never_checked":len(never),
         "preview_stale_over_7_days":len(stale),
         "duplicate_username_records":len(dup),
@@ -67,7 +75,8 @@ def build(reg,active,now=None):
       "limitations":reg.get("limitations",[]),
       "interpretation":[
         "Candidate volume is not useful-source yield.",
-        "Preview accessibility does not verify ownership, independence, accuracy or current activity.",
+        "Historical preview accessibility is not a current-run check and does not verify ownership, independence, accuracy or current activity.",
+        "Configured channels absent from the candidate registry may still be actively collected; reconciliation is informational only.",
         "Zero-result searches and provider errors indicate discovery coverage limitations, not absence of channels.",
         "All candidates remain disabled until analyst review."
       ]
@@ -81,7 +90,8 @@ def self_test():
     ]}
     r=build(sample,{"channels":[]},now)
     assert r["pipeline"]["candidate_records"]==2
-    assert r["pipeline"]["preview_accessible"]==1
+    assert r["pipeline"]["preview_accessible_historical"]==1
+    assert r["pipeline"]["active_allowlist_missing_from_registry"]==0
     assert r["pipeline"]["preview_never_checked"]==1
     assert r["distribution"]["regions"]["Bangladesh"]==1
     print("Discovery quality audit self-tests passed.")
@@ -95,17 +105,17 @@ def main():
     p=report["pipeline"]
     lines=["# Legion-OSINT channel discovery quality report","",f"Generated UTC: {report['generated_at_utc']}",
       f"Discovery snapshot UTC: {p['discovery_snapshot_utc']}","","## Yield and review queue"]
-    for k in ["candidate_records","new_candidates_this_run","first_seen_within_24h","active_allowlist_enabled","candidate_matches_active_allowlist","unreviewed_not_enabled"]:
+    for k in ["candidate_records","new_registry_records_this_run","search_candidates_found_this_run","directory_candidates_found_this_run","first_seen_within_24h","active_allowlist_enabled","candidate_matches_active_allowlist","active_allowlist_missing_from_registry","registry_candidates_not_in_active_allowlist","unreviewed_not_enabled"]:
         lines.append(f"- {k}: {p[k]}")
     lines += ["","## Preview coverage"]
-    for k in ["preview_checks_this_run","preview_checked_total","preview_accessible","preview_inaccessible","preview_never_checked","preview_stale_over_7_days"]:
+    for k in ["preview_checks_this_run","preview_checked_total","preview_accessible_historical","preview_inaccessible_historical","preview_never_checked","preview_stale_over_7_days"]:
         lines.append(f"- {k}: {p[k]}")
     lines += ["","## Registry integrity",f"- Duplicate username records: {p['duplicate_username_records']}",f"- Duplicate usernames: {', '.join(p['duplicate_usernames']) or 'None'}",""]
     for group,values in report["distribution"].items():
         lines.append(f"## {group.replace('_',' ').title()}")
         lines += [f"- {k}: {v}" for k,v in values.items()] or ["- No data"]
         lines.append("")
-    lines += ["## Provider diagnostics","~~~json",json.dumps(report["provider_diagnostics"],ensure_ascii=False,indent=2),"~~~","","## Directory diagnostics","~~~json",json.dumps(report["directory_diagnostics"],ensure_ascii=False,indent=2),"~~~","","## Interpretation"]
+    lines += ["## Allowlist reconciliation", "- Missing from discovery registry means configured channels not represented in this candidate registry; it does not mean collection is failing.", "- Usernames missing from registry: " + (", ".join(p["active_allowlist_missing_usernames"]) or "None"), "", "## Provider diagnostics","~~~json",json.dumps(report["provider_diagnostics"],ensure_ascii=False,indent=2),"~~~","","## Directory diagnostics","~~~json",json.dumps(report["directory_diagnostics"],ensure_ascii=False,indent=2),"~~~","","## Interpretation"]
     lines += [f"- {x}" for x in report["interpretation"]]
     (DISC/"quality_report.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
     fields=["username","candidate_url","title","discovery_regions","discovery_languages","discovery_providers","candidate_category","source_class","source_affiliation","source_identity_status","accessible","last_preview_check_utc","first_seen_utc","last_seen_utc","review_status","enabled_for_collection","discovery_notes"]
