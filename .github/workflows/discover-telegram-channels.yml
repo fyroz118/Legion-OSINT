@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "scripts/discover_telegram_channels.py"
+      - "scripts/audit_channel_discovery.py"
       - "discovery/seed_candidates.json"
       - ".github/workflows/discover-telegram-channels.yml"
   schedule:
