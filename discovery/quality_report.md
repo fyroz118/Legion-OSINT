@@ -1,21 +1,25 @@
 # Legion-OSINT channel discovery quality report
 
-Generated UTC: 2026-12-17T05:38:04.687584+00:00
-Discovery snapshot UTC: 2026-12-17T05:38:04.527551+00:00
+Generated UTC: 2026-12-17T05:46:25.320841+00:00
+Discovery snapshot UTC: 2026-12-17T05:46:25.147737+00:00
 
 ## Yield and review queue
 - candidate_records: 340
-- new_candidates_this_run: 0
+- new_registry_records_this_run: 0
+- search_candidates_found_this_run: 0
+- directory_candidates_found_this_run: 0
 - first_seen_within_24h: 0
 - active_allowlist_enabled: 239
 - candidate_matches_active_allowlist: 152
+- active_allowlist_missing_from_registry: 87
+- registry_candidates_not_in_active_allowlist: 188
 - unreviewed_not_enabled: 188
 
 ## Preview coverage
 - preview_checks_this_run: 0
 - preview_checked_total: 340
-- preview_accessible: 340
-- preview_inaccessible: 0
+- preview_accessible_historical: 340
+- preview_inaccessible_historical: 0
 - preview_never_checked: 0
 - preview_stale_over_7_days: 0
 
@@ -98,6 +102,10 @@ Discovery snapshot UTC: 2026-12-17T05:38:04.527551+00:00
 - UNREVIEWED_CANDIDATE: 188
 - ALREADY_CONFIGURED: 152
 
+## Allowlist reconciliation
+- Missing from discovery registry means configured channels not represented in this candidate registry; it does not mean collection is failing.
+- Usernames missing from registry: adaderananews, ajanews, ajenglishnews, akhandbharat_first, aljazeerabangla, altnewsin, anadoluagency_en, avapress, azadirdak, bangladeshcyberdefense, bangladeshislamichhatras, bangladeshshikkhabarta, bbc_news_bangla, bbcnewsburmese, bbcworld, bdnews24telegram, bellingcat_en, bjiofficial, bnonews, boomfactcheck, clashreport, cnalatest, conflict_watch_bangla, deepstateua, delhipoliceofficial, developmentnewsindia, dwnewsenglish, faytuks_network, france24_ar, france24_en, genzofficialbd, geosight, global_news_bd, hindu, hindustan, hindutvawatchin, ilhamintnews, indianexpress, indianhindus, irna_en, jamunatelevisionofficial, kyivindependent_official, middle_east_spectator, msuddinofficial, muslimatrix, mygovcoronanewsdesk, mygovhindi, newsboxbangla, newsoranews, ocha_ukraine, osintdefender, osintlive, osintwarfare, prothomaloonline, pusabofficial, qatarnewsagency, qudsnen, quickupdateindia, risegs, rudawarabic, rumorscanner, rusembbd, sanataniindian, sanatanishaktii, skybluewarriors, somoynews_tv, sorwaralam, tassagency_en, team_charlie9, telesureng, thedailystar, theirrawaddy, thenewsminuteofficial, thepakistannews, thesignalwire, thetimesofbd, tikvahethiopia, tolo_news, trtarabi, ukrainenow, united24media, wamnews_en, warnewsbysakib, warupdaters, we_are_bangladesh_0, wearebangladesh1, yourantifakenews
+
 ## Provider diagnostics
 ~~~json
 {
@@ -132,15 +140,10 @@ Discovery snapshot UTC: 2026-12-17T05:38:04.527551+00:00
     "empty_query_count": 116
   },
   "google": {
-    "queries_attempted": 115,
+    "queries_attempted": 116,
     "queries_with_links": 0,
     "links_found": 0,
     "errors": [
-      {
-        "query": "site:t.me আন্তর্জাতিক সংঘাত ভূরাজনীতি সামরিক বিশ্লেষণ স্বাধীন সংবাদ",
-        "error": "HTTPError",
-        "detail": "HTTP Error 429: Too Many Requests"
-      },
       {
         "query": "site:t.me গুজব অপতথ্য ফ্যাক্টচেক যাচাই সংবাদ",
         "error": "HTTPError",
@@ -150,10 +153,14 @@ Discovery snapshot UTC: 2026-12-17T05:38:04.527551+00:00
         "query": "site:t.me diaspora community news South Asian communities abroad",
         "error": "HTTPError",
         "detail": "HTTP Error 429: Too Many Requests"
+      },
+      {
+        "query": "site:t.me election observer civic integrity political violence monitoring",
+        "error": "HTTPError",
+        "detail": "HTTP Error 429: Too Many Requests"
       }
     ],
-    "empty_query_count": 112,
-    "skipped_after_circuit_breaker": 1
+    "empty_query_count": 113
   }
 }
 ~~~
@@ -206,6 +213,7 @@ Discovery snapshot UTC: 2026-12-17T05:38:04.527551+00:00
 
 ## Interpretation
 - Candidate volume is not useful-source yield.
-- Preview accessibility does not verify ownership, independence, accuracy or current activity.
+- Historical preview accessibility is not a current-run check and does not verify ownership, independence, accuracy or current activity.
+- Configured channels absent from the candidate registry may still be actively collected; reconciliation is informational only.
 - Zero-result searches and provider errors indicate discovery coverage limitations, not absence of channels.
 - All candidates remain disabled until analyst review.
