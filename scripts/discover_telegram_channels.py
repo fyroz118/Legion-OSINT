@@ -408,6 +408,8 @@ def main():
         row["discovery_notes"] = seed.get("discovery_notes", "Directory listing only; identity, role and reliability unverified.")
         row["seed_source_url"] = seed.get("seed_source_url", "https://tgmarket.io/countries/bd/news")
 
+    directory_candidate_keys = set()
+    search_candidate_keys = set()
     directory_stats = {"pages_attempted": 0, "pages_with_candidates": 0,
                        "candidate_links_found": 0, "errors": []}
     for source in DIRECTORY_SOURCES:
@@ -420,6 +422,7 @@ def main():
                 directory_stats["candidate_links_found"] += len(usernames)
             for username in usernames:
                 key = username.lower()
+                directory_candidate_keys.add(key)
                 row = found.setdefault(key, {
                     "username": username,
                     "candidate_url": "https://t.me/" + username,
@@ -474,6 +477,7 @@ def main():
                     stats["links_found"] += len(usernames)
                 for username in usernames:
                     key = username.lower()
+                    search_candidate_keys.add(key)
                     row = found.setdefault(key, {
                         "username": username,
                         "candidate_url": "https://t.me/" + username,
@@ -506,6 +510,10 @@ def main():
         except Exception:
             prior = {}
 
+    prior_keys = set(prior)
+    new_registry_records = set(found) - prior_keys
+    new_search_candidates = search_candidate_keys - prior_keys
+    new_directory_candidates = directory_candidate_keys - prior_keys
     now = datetime.now(timezone.utc).isoformat()
     for key, row in found.items():
         previous = prior.get(key, {})
@@ -548,7 +556,8 @@ def main():
 
     already_configured_count = sum(1 for row in candidates if row.get("collection_status") == "ACTIVE_ALLOWLIST")
     unreviewed_candidate_count = sum(1 for row in candidates if row.get("collection_status") == "NOT_ENABLED")
-    search_candidates_this_run = len(set(found) - seed_keys)
+    search_candidates_found_this_run = len(search_candidate_keys)
+    directory_candidates_found_this_run = len(directory_candidate_keys)
     providers_with_success = sum(1 for stats in provider_stats.values()
                                  if stats["queries_with_links"] > 0)
     total_query_errors = sum(len(stats["errors"]) for stats in provider_stats.values())
@@ -569,7 +578,12 @@ def main():
         "provider_diagnostics": provider_stats,
         "providers_returning_telegram_links": providers_with_success,
         "total_query_errors": total_query_errors,
-        "new_candidates_this_run": search_candidates_this_run,
+        "new_candidates_this_run": len(new_registry_records),  # Backward-compatible: now means genuinely new registry usernames.
+        "new_registry_records_this_run": len(new_registry_records),
+        "search_candidates_found_this_run": search_candidates_found_this_run,
+        "new_search_candidates_this_run": len(new_search_candidates),
+        "directory_candidates_found_this_run": directory_candidates_found_this_run,
+        "new_directory_candidates_this_run": len(new_directory_candidates),
         "directory_seed_candidates_loaded": len(seed_keys),
         "candidate_leads_loaded_this_run": len(found),
         "unique_candidates": len(candidates),
@@ -598,7 +612,11 @@ def main():
     (OUT / "discovery_summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({
-        "new_candidates": search_candidates_this_run,
+        "new_registry_records": len(new_registry_records),
+        "search_candidates_found": search_candidates_found_this_run,
+        "new_search_candidates": len(new_search_candidates),
+        "directory_candidates_found": directory_candidates_found_this_run,
+        "new_directory_candidates": len(new_directory_candidates),
         "directory_seed_candidates": len(seed_keys),
         "cumulative_candidates": len(candidates),
         "already_configured_channels": already_configured_count,
