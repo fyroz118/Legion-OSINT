@@ -1,0 +1,196 @@
+# Legion-OSINT channel discovery quality report
+
+Generated UTC: 2026-12-17T04:31:11.291416+00:00
+Discovery snapshot UTC: 2026-12-17T04:31:11.163675+00:00
+
+## Yield and review queue
+- candidate_records: 340
+- new_candidates_this_run: 0
+- first_seen_within_24h: 0
+- active_allowlist_enabled: 239
+- candidate_matches_active_allowlist: 152
+- unreviewed_not_enabled: 188
+
+## Preview coverage
+- preview_checks_this_run: 0
+- preview_checked_total: 340
+- preview_accessible: 340
+- preview_inaccessible: 0
+- preview_never_checked: 0
+- preview_stale_over_7_days: 0
+
+## Registry integrity
+- Duplicate username records: 0
+- Duplicate usernames: None
+
+## Regions
+- Bangladesh: 137
+- India: 118
+- Myanmar: 31
+- Global: 16
+- Ukraine: 11
+- Palestine: 5
+- MENA/global: 5
+- MENA: 3
+- Global/Eurasia: 3
+- South Asia: 2
+- Bangladesh/global: 2
+- North America: 1
+- Europe/MENA: 1
+- Global/MENA: 1
+- North Africa: 1
+
+## Languages
+- bn: 141
+- hi: 108
+- en: 47
+- my: 32
+- uk: 10
+- ar: 5
+- ml: 2
+- gu: 1
+- ta: 1
+- te: 1
+- und: 1
+- kn: 1
+- ur: 1
+- ru: 1
+
+## Providers
+- telemetrio_public_directory: 215
+- tgmarket_public_directory: 146
+
+## Candidate Categories
+- unknown: 194
+- media_candidate: 28
+- political_actor_candidate: 15
+- local_news_candidate: 12
+- conflict_news_aggregator_candidate: 7
+- political_movement_candidate: 6
+- political_commentary_candidate: 5
+- political_party_actor_candidate: 4
+- conflict_commentary_candidate: 3
+- commentary_candidate: 3
+- bangladesh_news_candidate: 3
+- geopolitical_commentary_candidate: 3
+- civil_society_candidate: 2
+- conflict_osint_aggregator_candidate: 2
+- regional_defence_osint_candidate: 2
+
+## Source Classes
+- unknown: 204
+- media_candidate: 27
+- political_actor_candidate: 13
+- local_news_candidate: 12
+- conflict_news_aggregator_candidate: 7
+- political_commentary_candidate: 5
+- political_party_actor_candidate: 4
+- commentary_candidate: 3
+- bangladesh_news_candidate: 3
+- independent_media_candidate: 3
+- official_government_candidate: 3
+- geopolitical_commentary_candidate: 3
+- regional_defence_osint_candidate: 2
+- bangladesh_commentary_candidate: 2
+- news_commentary_candidate: 2
+
+## Review Statuses
+- UNREVIEWED_CANDIDATE: 188
+- ALREADY_CONFIGURED: 152
+
+## Provider diagnostics
+~~~json
+{
+  "duckduckgo": {
+    "queries_attempted": 3,
+    "queries_with_links": 0,
+    "links_found": 0,
+    "errors": [
+      {
+        "query": "site:t.me/s/ বাংলাদেশ জেলা সংবাদ সাংবাদিক",
+        "error": "RuntimeError",
+        "detail": "duckduckgo_blocked_or_challenged"
+      },
+      {
+        "query": "site:t.me বাংলাদেশ স্থানীয় সংবাদ জেলা প্রতিনিধি",
+        "error": "RuntimeError",
+        "detail": "duckduckgo_blocked_or_challenged"
+      },
+      {
+        "query": "site:t.me বাংলাদেশ মানবাধিকার পর্যবেক্ষক",
+        "error": "RuntimeError",
+        "detail": "duckduckgo_blocked_or_challenged"
+      }
+    ],
+    "skipped_after_circuit_breaker": 113
+  },
+  "bing": {
+    "queries_attempted": 8,
+    "queries_with_links": 0,
+    "links_found": 0,
+    "errors": [],
+    "empty_query_count": 8,
+    "skipped_after_circuit_breaker": 108
+  },
+  "google": {
+    "queries_attempted": 8,
+    "queries_with_links": 0,
+    "links_found": 0,
+    "errors": [],
+    "empty_query_count": 8,
+    "skipped_after_circuit_breaker": 108
+  }
+}
+~~~
+
+## Directory diagnostics
+~~~json
+{
+  "pages_attempted": 43,
+  "pages_with_candidates": 0,
+  "candidate_links_found": 0,
+  "errors": [
+    {
+      "url": "https://tgscope.io/telegram-channels-by-country/bangladesh",
+      "error": "HTTPError",
+      "detail": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://tgscope.io/telegram-channels-by-country/india",
+      "error": "HTTPError",
+      "detail": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://tgscope.io/telegram-channels-by-country/myanmar",
+      "error": "HTTPError",
+      "detail": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://tgscope.io/telegram-channels-by-country/ukraine",
+      "error": "HTTPError",
+      "detail": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://tgscope.io/telegram-channels-by-country/palestine",
+      "error": "HTTPError",
+      "detail": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://telemetr.io/en/catalog/india/politics",
+      "error": "HTTPError",
+      "detail": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://telemetr.io/en/catalog/bangladesh/politics",
+      "error": "HTTPError",
+      "detail": "HTTP Error 403: Forbidden"
+    }
+  ]
+}
+~~~
+
+## Interpretation
+- Candidate volume is not useful-source yield.
+- Preview accessibility does not verify ownership, independence, accuracy or current activity.
+- Zero-result searches and provider errors indicate discovery coverage limitations, not absence of channels.
+- All candidates remain disabled until analyst review.
