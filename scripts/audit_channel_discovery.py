@@ -127,6 +127,6 @@ def main():
             for key in ("discovery_regions","discovery_languages","discovery_providers"):
                 clean[key]="; ".join(row.get(key,[]))
             w.writerow(clean)
-    print(json.dumps({k:p[k] for k in ["candidate_records","new_candidates_this_run","unreviewed_not_enabled","preview_checks_this_run","preview_accessible","preview_never_checked","duplicate_username_records"]}))
+    print(json.dumps({k:p[k] for k in ["candidate_records","new_registry_records_this_run","search_candidates_found_this_run","directory_candidates_found_this_run","active_allowlist_missing_from_registry","unreviewed_not_enabled","preview_checks_this_run","preview_accessible_historical","preview_never_checked","duplicate_username_records"]}))
 
 if __name__=="__main__": main()
