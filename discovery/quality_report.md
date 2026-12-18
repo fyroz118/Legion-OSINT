@@ -1,7 +1,7 @@
 # Legion-OSINT channel discovery quality report
 
-Generated UTC: 2026-12-18T00:37:36.316402+00:00
-Discovery snapshot UTC: 2026-12-18T00:37:36.173107+00:00
+Generated UTC: 2026-12-18T06:37:55.843282+00:00
+Discovery snapshot UTC: 2026-12-18T06:37:55.712988+00:00
 
 ## Yield and review queue
 - candidate_records: 340
@@ -136,32 +136,32 @@ Discovery snapshot UTC: 2026-12-18T00:37:36.173107+00:00
     "queries_attempted": 116,
     "queries_with_links": 0,
     "links_found": 0,
-    "errors": [
-      {
-        "query": "site:t.me حزب سياسي قناة رسمية أخبار محلية",
-        "error": "RuntimeError",
-        "detail": "bing_blocked_or_challenged"
-      }
-    ],
-    "empty_query_count": 115
+    "errors": [],
+    "empty_query_count": 116
   },
   "google": {
-    "queries_attempted": 116,
+    "queries_attempted": 115,
     "queries_with_links": 0,
     "links_found": 0,
     "errors": [
       {
-        "query": "site:t.me diaspora community news South Asian communities abroad",
+        "query": "site:t.me আন্তর্জাতিক সংঘাত ভূরাজনীতি সামরিক বিশ্লেষণ স্বাধীন সংবাদ",
         "error": "HTTPError",
         "detail": "HTTP Error 429: Too Many Requests"
       },
       {
-        "query": "site:t.me election observer civic integrity political violence monitoring",
+        "query": "site:t.me গুজব অপতথ্য ফ্যাক্টচেক যাচাই সংবাদ",
+        "error": "HTTPError",
+        "detail": "HTTP Error 429: Too Many Requests"
+      },
+      {
+        "query": "site:t.me diaspora community news South Asian communities abroad",
         "error": "HTTPError",
         "detail": "HTTP Error 429: Too Many Requests"
       }
     ],
-    "empty_query_count": 114
+    "empty_query_count": 112,
+    "skipped_after_circuit_breaker": 1
   }
 }
 ~~~
