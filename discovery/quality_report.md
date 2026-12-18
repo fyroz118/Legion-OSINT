@@ -1,7 +1,7 @@
 # Legion-OSINT channel discovery quality report
 
-Generated UTC: 2026-12-17T21:15:29.466005+00:00
-Discovery snapshot UTC: 2026-12-17T21:15:29.319042+00:00
+Generated UTC: 2026-12-18T00:37:36.316402+00:00
+Discovery snapshot UTC: 2026-12-18T00:37:36.173107+00:00
 
 ## Yield and review queue
 - candidate_records: 340
@@ -136,32 +136,32 @@ Discovery snapshot UTC: 2026-12-17T21:15:29.319042+00:00
     "queries_attempted": 116,
     "queries_with_links": 0,
     "links_found": 0,
-    "errors": [],
-    "empty_query_count": 116
+    "errors": [
+      {
+        "query": "site:t.me حزب سياسي قناة رسمية أخبار محلية",
+        "error": "RuntimeError",
+        "detail": "bing_blocked_or_challenged"
+      }
+    ],
+    "empty_query_count": 115
   },
   "google": {
-    "queries_attempted": 110,
+    "queries_attempted": 116,
     "queries_with_links": 0,
     "links_found": 0,
     "errors": [
       {
-        "query": "site:t.me conflict data incident monitoring humanitarian situation reports",
+        "query": "site:t.me diaspora community news South Asian communities abroad",
         "error": "HTTPError",
         "detail": "HTTP Error 429: Too Many Requests"
       },
       {
-        "query": "site:t.me disinformation influence operations propaganda fact checking",
-        "error": "HTTPError",
-        "detail": "HTTP Error 429: Too Many Requests"
-      },
-      {
-        "query": "site:t.me anti Muslim hate crime discrimination community monitoring",
+        "query": "site:t.me election observer civic integrity political violence monitoring",
         "error": "HTTPError",
         "detail": "HTTP Error 429: Too Many Requests"
       }
     ],
-    "empty_query_count": 107,
-    "skipped_after_circuit_breaker": 6
+    "empty_query_count": 114
   }
 }
 ~~~
