@@ -1,7 +1,7 @@
 # Legion-OSINT channel discovery quality report
 
-Generated UTC: 2026-12-19T14:13:07.618570+00:00
-Discovery snapshot UTC: 2026-12-19T14:13:07.499269+00:00
+Generated UTC: 2026-12-19T18:27:59.163263+00:00
+Discovery snapshot UTC: 2026-12-19T18:27:58.762479+00:00
 
 ## Yield and review queue
 - candidate_records: 340
@@ -136,32 +136,38 @@ Discovery snapshot UTC: 2026-12-19T14:13:07.499269+00:00
     "queries_attempted": 116,
     "queries_with_links": 0,
     "links_found": 0,
-    "errors": [],
-    "empty_query_count": 116
+    "errors": [
+      {
+        "query": "site:t.me বাংলাদেশ মানবাধিকার পর্যবেক্ষক শ্রমিক অধিকার",
+        "error": "RuntimeError",
+        "detail": "bing_blocked_or_challenged"
+      }
+    ],
+    "empty_query_count": 115
   },
   "google": {
-    "queries_attempted": 114,
+    "queries_attempted": 109,
     "queries_with_links": 0,
     "links_found": 0,
     "errors": [
       {
-        "query": "site:t.me جنوبی ایشیا جنگی صورتحال دفاع جیوپولیٹکس خبر",
+        "query": "site:t.me military analysis defence policy strategic studies geopolitics",
         "error": "HTTPError",
         "detail": "HTTP Error 429: Too Many Requests"
       },
       {
-        "query": "site:t.me আন্তর্জাতিক সংঘাত ভূরাজনীতি সামরিক বিশ্লেষণ স্বাধীন সংবাদ",
+        "query": "site:t.me conflict data incident monitoring humanitarian situation reports",
         "error": "HTTPError",
         "detail": "HTTP Error 429: Too Many Requests"
       },
       {
-        "query": "site:t.me গুজব অপতথ্য ফ্যাক্টচেক যাচাই সংবাদ",
+        "query": "site:t.me disinformation influence operations propaganda fact checking",
         "error": "HTTPError",
         "detail": "HTTP Error 429: Too Many Requests"
       }
     ],
-    "empty_query_count": 111,
-    "skipped_after_circuit_breaker": 2
+    "empty_query_count": 106,
+    "skipped_after_circuit_breaker": 7
   }
 }
 ~~~
