@@ -1,8 +1,8 @@
 {
-  "generated_at_utc": "2026-12-18T22:49:37.177825+00:00",
+  "generated_at_utc": "2026-12-19T02:11:57.868855+00:00",
   "scope": "Diagnostics only. Does not verify, enable, disable or modify channels.",
   "pipeline": {
-    "discovery_snapshot_utc": "2026-12-18T22:49:36.977122+00:00",
+    "discovery_snapshot_utc": "2026-12-19T02:11:57.718753+00:00",
     "candidate_records": 340,
     "new_registry_records_this_run": 0,
     "search_candidates_found_this_run": 0,
@@ -220,15 +220,10 @@
       "empty_query_count": 116
     },
     "google": {
-      "queries_attempted": 113,
+      "queries_attempted": 114,
       "queries_with_links": 0,
       "links_found": 0,
       "errors": [
-        {
-          "query": "site:t.me مكافحة التضليل تحقق الأخبار حقوق الإنسان رصد النزاعات",
-          "error": "HTTPError",
-          "detail": "HTTP Error 429: Too Many Requests"
-        },
         {
           "query": "site:t.me جنوبی ایشیا جنگی صورتحال دفاع جیوپولیٹکس خبر",
           "error": "HTTPError",
@@ -238,10 +233,15 @@
           "query": "site:t.me আন্তর্জাতিক সংঘাত ভূরাজনীতি সামরিক বিশ্লেষণ স্বাধীন সংবাদ",
           "error": "HTTPError",
           "detail": "HTTP Error 429: Too Many Requests"
+        },
+        {
+          "query": "site:t.me গুজব অপতথ্য ফ্যাক্টচেক যাচাই সংবাদ",
+          "error": "HTTPError",
+          "detail": "HTTP Error 429: Too Many Requests"
         }
       ],
-      "empty_query_count": 110,
-      "skipped_after_circuit_breaker": 3
+      "empty_query_count": 111,
+      "skipped_after_circuit_breaker": 2
     }
   },
   "directory_diagnostics": {
