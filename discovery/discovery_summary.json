@@ -1,11 +1,11 @@
 {
-  "generated_at_utc": "2026-12-20T22:25:38.376958+00:00",
+  "generated_at_utc": "2026-12-21T02:05:09.667227+00:00",
   "discovery_method": "Public web-index search plus public Telegram directory pages (TG Market, TGScope, Telemetrio) and unreviewed seed leads",
   "queries_attempted_per_provider": 116,
   "directory_diagnostics": {
     "pages_attempted": 43,
-    "pages_with_candidates": 0,
-    "candidate_links_found": 0,
+    "pages_with_candidates": 2,
+    "candidate_links_found": 206,
     "errors": [
       {
         "url": "https://tgscope.io/telegram-channels-by-country/bangladesh",
@@ -29,16 +29,6 @@
       },
       {
         "url": "https://tgscope.io/telegram-channels-by-country/palestine",
-        "error": "HTTPError",
-        "detail": "HTTP Error 403: Forbidden"
-      },
-      {
-        "url": "https://telemetr.io/en/catalog/india/politics",
-        "error": "HTTPError",
-        "detail": "HTTP Error 403: Forbidden"
-      },
-      {
-        "url": "https://telemetr.io/en/catalog/bangladesh/politics",
         "error": "HTTPError",
         "detail": "HTTP Error 403: Forbidden"
       }
@@ -71,50 +61,50 @@
     },
     "bing": {
       "queries_attempted": 116,
-      "queries_with_links": 0,
-      "links_found": 0,
+      "queries_with_links": 1,
+      "links_found": 2,
       "errors": [],
-      "empty_query_count": 116
+      "empty_query_count": 115
     },
     "google": {
-      "queries_attempted": 110,
+      "queries_attempted": 114,
       "queries_with_links": 0,
       "links_found": 0,
       "errors": [
         {
-          "query": "site:t.me conflict data incident monitoring humanitarian situation reports",
+          "query": "site:t.me جنوبی ایشیا جنگی صورتحال دفاع جیوپولیٹکس خبر",
           "error": "HTTPError",
           "detail": "HTTP Error 429: Too Many Requests"
         },
         {
-          "query": "site:t.me disinformation influence operations propaganda fact checking",
+          "query": "site:t.me আন্তর্জাতিক সংঘাত ভূরাজনীতি সামরিক বিশ্লেষণ স্বাধীন সংবাদ",
           "error": "HTTPError",
           "detail": "HTTP Error 429: Too Many Requests"
         },
         {
-          "query": "site:t.me anti Muslim hate crime discrimination community monitoring",
+          "query": "site:t.me গুজব অপতথ্য ফ্যাক্টচেক যাচাই সংবাদ",
           "error": "HTTPError",
           "detail": "HTTP Error 429: Too Many Requests"
         }
       ],
-      "empty_query_count": 107,
-      "skipped_after_circuit_breaker": 6
+      "empty_query_count": 111,
+      "skipped_after_circuit_breaker": 2
     }
   },
-  "providers_returning_telegram_links": 0,
+  "providers_returning_telegram_links": 1,
   "total_query_errors": 6,
-  "new_candidates_this_run": 0,
-  "new_registry_records_this_run": 0,
-  "search_candidates_found_this_run": 0,
-  "new_search_candidates_this_run": 0,
-  "directory_candidates_found_this_run": 0,
+  "new_candidates_this_run": 2,
+  "new_registry_records_this_run": 2,
+  "search_candidates_found_this_run": 2,
+  "new_search_candidates_this_run": 2,
+  "directory_candidates_found_this_run": 202,
   "new_directory_candidates_this_run": 0,
   "directory_seed_candidates_loaded": 146,
-  "candidate_leads_loaded_this_run": 146,
-  "unique_candidates": 340,
+  "candidate_leads_loaded_this_run": 329,
+  "unique_candidates": 342,
   "already_configured_channels": 152,
-  "unreviewed_not_enabled_candidates": 188,
-  "previews_checked_this_run": 0,
+  "unreviewed_not_enabled_candidates": 190,
+  "previews_checked_this_run": 2,
   "limitations": [
     "Public search-engine indexes are incomplete, ranking-biased and may block automated requests.",
     "This does not access Telegram global search or private channels.",
