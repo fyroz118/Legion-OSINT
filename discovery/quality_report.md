@@ -1,13 +1,13 @@
 # Legion-OSINT channel discovery quality report
 
-Generated UTC: 2026-12-21T02:05:09.774679+00:00
-Discovery snapshot UTC: 2026-12-21T02:05:09.667227+00:00
+Generated UTC: 2026-12-21T08:55:18.093152+00:00
+Discovery snapshot UTC: 2026-12-21T08:55:17.924284+00:00
 
 ## Yield and review queue
 - candidate_records: 342
-- new_registry_records_this_run: 2
-- search_candidates_found_this_run: 2
-- directory_candidates_found_this_run: 202
+- new_registry_records_this_run: 0
+- search_candidates_found_this_run: 0
+- directory_candidates_found_this_run: 0
 - first_seen_within_24h: 2
 - active_allowlist_enabled: 239
 - candidate_matches_active_allowlist: 152
@@ -16,7 +16,7 @@ Discovery snapshot UTC: 2026-12-21T02:05:09.667227+00:00
 - unreviewed_not_enabled: 190
 
 ## Preview coverage
-- preview_checks_this_run: 2
+- preview_checks_this_run: 0
 - preview_checked_total: 342
 - preview_accessible_historical: 342
 - preview_inaccessible_historical: 0
@@ -136,34 +136,34 @@ Discovery snapshot UTC: 2026-12-21T02:05:09.667227+00:00
   },
   "bing": {
     "queries_attempted": 116,
-    "queries_with_links": 1,
-    "links_found": 2,
+    "queries_with_links": 0,
+    "links_found": 0,
     "errors": [],
-    "empty_query_count": 115
+    "empty_query_count": 116
   },
   "google": {
-    "queries_attempted": 114,
+    "queries_attempted": 112,
     "queries_with_links": 0,
     "links_found": 0,
     "errors": [
       {
+        "query": "site:t.me anti Muslim hate crime discrimination community monitoring",
+        "error": "HTTPError",
+        "detail": "HTTP Error 429: Too Many Requests"
+      },
+      {
+        "query": "site:t.me مكافحة التضليل تحقق الأخبار حقوق الإنسان رصد النزاعات",
+        "error": "HTTPError",
+        "detail": "HTTP Error 429: Too Many Requests"
+      },
+      {
         "query": "site:t.me جنوبی ایشیا جنگی صورتحال دفاع جیوپولیٹکس خبر",
-        "error": "HTTPError",
-        "detail": "HTTP Error 429: Too Many Requests"
-      },
-      {
-        "query": "site:t.me আন্তর্জাতিক সংঘাত ভূরাজনীতি সামরিক বিশ্লেষণ স্বাধীন সংবাদ",
-        "error": "HTTPError",
-        "detail": "HTTP Error 429: Too Many Requests"
-      },
-      {
-        "query": "site:t.me গুজব অপতথ্য ফ্যাক্টচেক যাচাই সংবাদ",
         "error": "HTTPError",
         "detail": "HTTP Error 429: Too Many Requests"
       }
     ],
-    "empty_query_count": 111,
-    "skipped_after_circuit_breaker": 2
+    "empty_query_count": 109,
+    "skipped_after_circuit_breaker": 4
   }
 }
 ~~~
@@ -172,8 +172,8 @@ Discovery snapshot UTC: 2026-12-21T02:05:09.667227+00:00
 ~~~json
 {
   "pages_attempted": 43,
-  "pages_with_candidates": 2,
-  "candidate_links_found": 206,
+  "pages_with_candidates": 0,
+  "candidate_links_found": 0,
   "errors": [
     {
       "url": "https://tgscope.io/telegram-channels-by-country/bangladesh",
@@ -197,6 +197,16 @@ Discovery snapshot UTC: 2026-12-21T02:05:09.667227+00:00
     },
     {
       "url": "https://tgscope.io/telegram-channels-by-country/palestine",
+      "error": "HTTPError",
+      "detail": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://telemetr.io/en/catalog/india/politics",
+      "error": "HTTPError",
+      "detail": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://telemetr.io/en/catalog/bangladesh/politics",
       "error": "HTTPError",
       "detail": "HTTP Error 403: Forbidden"
     }
