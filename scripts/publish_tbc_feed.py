@@ -431,6 +431,70 @@ def build_temporal_comparison(report_date, current_posts, archive_dir, timezone_
     return result
 
 
+
+def build_news_briefs(posts, relevant_posts, max_general=30):
+    """Separate incident-related leads from general direct-publisher headlines."""
+    relevant = list(relevant_posts)
+    relevant_ids = {str(item.get("id") or "") for item in relevant}
+    allowed_classes = {"independent_media", "official_media", "fact_checking"}
+    general = []
+    for item in posts:
+        if str(item.get("id") or "") in relevant_ids:
+            continue
+        if item.get("platform") != "RSS/Atom" or item.get("source_role") != "direct_publisher_feed":
+            continue
+        if str(item.get("source_class") or "unknown") not in allowed_classes:
+            continue
+        body = " ".join(str(item.get("text") or "").split())
+        if len(body) < 60 or _phrase_hits(body.lower(), NON_EVENT_CONTEXT_TERMS):
+            continue
+        general.append(item)
+
+    def balanced(items, limit):
+        groups = {}
+        for item in items:
+            key = str(item.get("priority_region") or "global").strip().lower()
+            groups.setdefault(key, []).append(item)
+        for values in groups.values():
+            values.sort(key=lambda p: str(p.get("published_at") or ""), reverse=True)
+        priority = ["bangladesh", "south_asia", "india", "pakistan", "myanmar",
+                    "nepal", "sri_lanka", "afghanistan", "mena", "europe", "global"]
+        keys = sorted(groups, key=lambda key: (priority.index(key) if key in priority else len(priority), key))
+        output = []
+        for index in range(max((len(v) for v in groups.values()), default=0)):
+            for key in keys:
+                if index < len(groups[key]) and len(output) < limit:
+                    output.append(groups[key][index])
+            if len(output) >= limit:
+                break
+        return output
+
+    selected = balanced(relevant, 100) + balanced(general, max_general)
+    briefs = []
+    for item in selected:
+        triage = triage_source_post(item)
+        body = " ".join(str(item.get("text") or "").split())
+        if item.get("platform") == "RSS/Atom":
+            headline = re.split(r"\s+[—–|]\s+", body, maxsplit=1)[0]
+        else:
+            headline = re.split(r"(?<=[.!?।])\s+", body, maxsplit=1)[0]
+        briefs.append({
+            "id": item.get("id"),
+            "brief_type": "incident_related_lead" if triage["relevant"] else "general_news_headline",
+            "record_type": triage["record_type"],
+            "relevance_categories": triage["categories"],
+            "headline": headline[:240],
+            "excerpt": body[:520],
+            "publisher_name": item.get("publisher_name") or item.get("channel_username") or "Unknown source",
+            "platform": item.get("platform") or "unknown",
+            "priority_region": item.get("priority_region") or "global",
+            "source_class": item.get("source_class") or "unknown",
+            "published_at": item.get("published_at"),
+            "source_url": item.get("source_url"),
+            "evidence_status": "UNVERIFIED"
+        })
+    return briefs
+
 def main():
     folders = sorted(p for p in OUTPUT.iterdir() if p.is_dir()) if OUTPUT.exists() else []
     if not folders:
@@ -795,6 +859,14 @@ def main():
             for district in district_mentions(item.get("text", "")):
                 bangladesh_district_counts[district] = bangladesh_district_counts.get(district, 0) + 1
 
+        # News-first list: relevance-filtered leads plus general direct-newsroom headlines.
+        news_briefs = build_news_briefs(day_posts, relevant_posts, max_general=30)
+        news_brief_counts = {
+            "total_news_briefs": len(news_briefs),
+            "incident_related_leads": sum(1 for x in news_briefs if x["brief_type"] == "incident_related_lead"),
+            "general_newsroom_headlines": sum(1 for x in news_briefs if x["brief_type"] == "general_news_headline")
+        }
+
         # Exact normalized text groups are repost indicators, never incident deduplication.
         duplicate_text_clusters = build_repost_clusters(day_posts, report_post)
         candidate_groups = build_candidate_groups(incident_candidates, report_post)
@@ -803,12 +875,12 @@ def main():
 
         intelligence_report = {
             "schema_version": 3,
-            "report_version": 12,
+            "report_version": 13,
             "triage_version": 13,
             "report_date": report_date,
             "timezone": timezone_name,
             "generated_at": summary["generated_at"],
-            "title": "Legion-OSINT V12 Bangladesh Recall and Claim-Precision Validation Report",
+            "title": "Legion-OSINT V13 News-First Daily Intelligence Brief",
             "classification": "Open-Source Intelligence — unverified source-lead assessment",
             "executive_assessment": {
                 "source_posts_in_daily_archive": len(day_posts),
@@ -838,7 +910,7 @@ def main():
             "report_sections": [
                 {
                     "heading": "1. Executive assessment and collection picture",
-                    "text": "V12 adds Bengali-language Bangladesh review triggers and commentary-context suppression. Keyword matches remain review leads, not verified events; counts are source posts, not incidents.",
+                    "text": "News briefs appear before operational statistics. Incident-related leads and general newsroom headlines are separated; every item remains unverified until analyst review.",
                     "metrics": {
                         "collected_posts": len(day_posts),
                         "relevant_source_posts": len(relevant_posts),
@@ -893,8 +965,8 @@ def main():
                     "clusters": duplicate_text_clusters
                 },
                 {
-                    "heading": "9. Temporal source-activity comparison",
-                    "text": "Daily counts compare collected and relevance-filtered posts in available rolling archives. These are reporting-volume indicators, not violence trends or forecasts. Missing archives are not zero-event days.",
+                    "heading": "9. Temporal activity, source and coverage limitations",
+                    "text": "Collection volume is not an event trend. Public Telegram previews and RSS/Atom feeds are bounded; source-region labels are not event geolocation. Publication time is not incident time, and missing records do not mean no events occurred.",
                     "daily_counts": temporal_comparison
                 },
                 {
@@ -909,10 +981,6 @@ def main():
                         "Arrests, curfews, emergency deployments and restrictions with verified scope"
                     ]
                 },
-                {
-                    "heading": "11. Sources, bias and coverage limitations",
-                    "text": "Source class and affiliation are descriptive metadata and may be incomplete. Public Telegram previews and RSS/Atom feeds are bounded; absence of a post is not evidence of no event. Publication time is not incident time. Relevance filtering can miss local-language reports or match unrelated text."
-                }
             ],
             "hatewatch": hatewatch_payload,
             "incident_candidate_groups": candidate_groups,
@@ -931,6 +999,8 @@ def main():
             "incident_candidate_records_available": len(incident_candidates),
             "minimum_target_met": len(relevant_posts) >= 50,
             "source_records": [report_post(p) for p in selected_report_posts],
+            "news_briefs": news_briefs,
+            "news_brief_counts": news_brief_counts,
             "temporal_comparison": temporal_comparison,
             "notice": "UNVERIFIED SOURCE LEADS. Precision-first deterministic phrase triage only; not AI-generated or independently verified event synthesis. Generic military/political terms alone do not establish an incident. No inference of guilt, central direction, religious motive or imminent violence. Monitoring-region metadata is not event geolocation; district names are text mentions only. Verify original sources before reporting."
         }
