@@ -60,7 +60,7 @@ class PublishTbcFeedTests(unittest.TestCase):
             self.assertEqual(bangladesh["district_name_mentions"], {"Gazipur": 1})
             self.assertEqual(len(report["temporal_comparison"]), 8)
             region_section = next(section for section in report["report_sections"] if section["heading"].startswith("3."))
-            self.assertEqual(len(region_section["regions"]), 9)
+            self.assertEqual(len(region_section["regions"]), 10)
             self.assertTrue(region_section["all_regions_displayed"])
             audit = report["bangladesh_false_negative_audit"]
             self.assertEqual(audit["total_source_posts"], 2)
