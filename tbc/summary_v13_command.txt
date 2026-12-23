@@ -54,11 +54,11 @@ if str(u) in [str(x) for x in OWNER_IDS] and message.chat.type == "private":
                             for index, item in enumerate(bd_briefs):
                                 label = "INCIDENT-RELATED LEAD" if item.get("brief_type") == "incident_related_lead" else "GENERAL NEWS HEADLINE"
                                 publisher = item.get("publisher_name") or "Unknown source"
-                                lines.append(str(index + 1) + ". [" + label + "] " + str(item.get("headline") or item.get("excerpt") or "Headline unavailable"))
+                                lines.append(str(index + 1) + ". [" + label + "] " + str(item.get("headline") or item.get("excerpt") or "Headline unavailable")[:180])
                                 lines.append("   " + publisher + " | " + str(item.get("published_at") or "publication time unknown") + " | " + str(item.get("source_class") or "source class unknown") + " | UNVERIFIED")
                                 excerpt = " ".join(str(item.get("excerpt") or "").split())
                                 if excerpt and excerpt != str(item.get("headline") or ""):
-                                    lines.append("   " + excerpt[:220])
+                                    lines.append("   " + excerpt[:120])
                                 lines.append("   Source: " + str(item.get("source_url") or "URL unavailable"))
                         else:
                             lines.append("No Bangladesh headline or relevance-filtered lead was selected. This is not evidence that no event occurred.")
