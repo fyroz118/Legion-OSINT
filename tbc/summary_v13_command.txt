@@ -1,6 +1,6 @@
 if str(u) in [str(x) for x in OWNER_IDS] and message.chat.type == "private":
     try:
-        bot.sendMessage("Building the 10-section daily OSINT intelligence report...")
+        bot.sendMessage("Preparing the news-first daily OSINT brief...")
         parts = str(params or "").strip().split()
         if len(parts) > 1:
             bot.sendMessage("Usage: /summary [YYYY-MM-DD]")
@@ -10,6 +10,7 @@ if str(u) in [str(x) for x in OWNER_IDS] and message.chat.type == "private":
                 latest = HTTP.get(FEED_URL)
                 if latest.status_code != 200:
                     bot.sendMessage("Could not determine the latest reporting date. Try /summary YYYY-MM-DD.")
+                    report_date = ""
                 else:
                     report_date = str(latest.json().get("summary", {}).get("report_date", "")).strip()
 
@@ -20,185 +21,125 @@ if str(u) in [str(x) for x in OWNER_IDS] and message.chat.type == "private":
                 url = "https://raw.githubusercontent.com/fyroz118/Legion-OSINT/main/docs/feed/archive/" + report_date + "/intelligence_report.json"
                 response = HTTP.get(url)
                 if response.status_code != 200:
-                    bot.sendMessage("Expanded daily archive not found for " + report_date + ". No headline-only fallback is used.")
+                    bot.sendMessage("News-first expanded report not found for " + report_date + ". Wait for the next successful collection run.")
                 else:
                     report = response.json()
-                    if str(report.get("report_version", "")) != "12":
-                        bot.sendMessage("This command requires a V12 expanded archive. The available archive is older or has a different schema. Wait for the next successful collector/publisher run.")
+                    if str(report.get("report_version", "")) != "13":
+                        bot.sendMessage("The archive is not yet V13. Wait for the next successful scheduled collection after the V13 publisher update.")
                     else:
                         executive = report.get("executive_assessment", {})
-                        sections = report.get("report_sections", [])
-                        bd = {}
-                        regional = {}
-                        communal = {}
-                        topics = {}
-                        candidates = {}
-                        watch = {}
-                        for section in sections:
-                            heading = str(section.get("heading", ""))
-                            if heading.startswith("2."):
-                                bd = section
-                            elif heading.startswith("3."):
-                                regional = section
-                            elif heading.startswith("4."):
-                                communal = section
-                            elif heading.startswith("6."):
-                                topics = section
-                            elif heading.startswith("7."):
-                                candidates = section
-                            elif heading.startswith("10."):
-                                watch = section
+                        counts = report.get("news_brief_counts", {})
+                        briefs = report.get("news_briefs", [])
+                        bd_briefs = [x for x in briefs if str(x.get("priority_region", "")).lower() == "bangladesh"]
+                        other_briefs = [x for x in briefs if str(x.get("priority_region", "")).lower() != "bangladesh"]
 
                         lines = [
-                            "MASTER DAILY OSINT INTELLIGENCE REPORT",
-                            "Project: Global Political, Conflict, Security and Social Stability Monitoring",
-                            "Classification: Open-Source Intelligence — unverified source-lead assessment",
-                            "Reporting date: " + str(report.get("report_date", report_date)),
-                            "Time zone: Asia/Dhaka (UTC+6) | Source timestamps shown as stored; not independently converted",
-                            "Generated: " + str(report.get("generated_at", "not recorded")),
+                            "LEGION-OSINT — NEWS-FIRST DAILY INTELLIGENCE BRIEF",
+                            "Project: Bangladesh-priority political, conflict, security and social-stability monitoring",
+                            "Date: " + str(report.get("report_date", report_date)) + " | Timezone: Asia/Dhaka (UTC+6)",
+                            "Classification: UNVERIFIED PUBLIC-SOURCE LEADS — not a verified incident assessment",
                             "",
                             "SECTION 1 — EXECUTIVE SUMMARY",
-                            "Collection snapshot: " + str(executive.get("source_posts_in_daily_archive", 0)) + " source posts; " + str(executive.get("relevant_source_posts", 0)) + " relevant source posts; " + str(executive.get("incident_candidate_source_posts", 0)) + " incident-candidate source posts.",
-                            "Bangladesh: " + str(executive.get("bangladesh_total_source_posts", 0)) + " collected; " + str(executive.get("bangladesh_relevant_source_posts", 0)) + " relevance-filtered source posts.",
-                            "Platforms in this archive: Telegram " + str(executive.get("telegram_posts", 0)) + "; RSS/Atom " + str(executive.get("rss_articles", 0)) + ".",
-                            "This is an automated source-lead assessment, not a comprehensive investigation or verified event synthesis.",
-                            "Most significant collected leads are listed in the Bangladesh, regional and incident sections below. No event significance ranking is inferred from keyword counts.",
+                            "News briefs: " + str(counts.get("total_news_briefs", len(briefs))) +
+                            " | Incident-related leads: " + str(counts.get("incident_related_leads", 0)) +
+                            " | General direct-newsroom headlines: " + str(counts.get("general_newsroom_headlines", 0)),
+                            "The figures above count source posts/headlines, not unique incidents. General headlines are not incident claims.",
+                            "All substantive items and source links are listed once in Sections 2–3. Operational diagnostics are deliberately kept out of the main briefing.",
                             "",
-                            "SECTION 2 — BANGLADESH INTELLIGENCE REPORT",
-                            str(bd.get("text", "No Bangladesh narrative text is available in this archive.")),
-                            "Bangladesh source posts: " + str(bd.get("bangladesh_total_posts", executive.get("bangladesh_total_source_posts", 0))) + "; relevant source posts: " + str(bd.get("bangladesh_relevant_posts", executive.get("bangladesh_relevant_source_posts", 0))) + ".",
-                            "Category indicators: " + str(bd.get("category_counts", {})),
-                            "District-name text mentions (not geolocation): " + str(bd.get("district_name_mentions", {}))
+                            "SECTION 2 — BANGLADESH NEWS AND INCIDENT LEADS",
+                            "Region is the configured monitoring region, not independently established event location."
                         ]
 
-                        bd_records = bd.get("source_records", [])
-                        if bd_records:
-                            lines.append("BANGLADESH SOURCE LEADS:")
-                            for index, item in enumerate(bd_records[:30]):
-                                publisher = item.get("publisher_name") or item.get("channel_username") or "unknown source"
-                                lines.append(str(index + 1) + ". " + str(publisher) + " | " + str(item.get("published_at") or "publication time unknown") + " | " + str(item.get("record_type", "relevant source lead")) + " | UNVERIFIED")
-                                lines.append("Text: " + " ".join(str(item.get("text", "")).split())[:360])
-                                lines.append("Location status: " + str(item.get("event_location_status", "not independently established")))
-                                lines.append("Source: " + str(item.get("source_url", "")))
-                        audit = bd.get("false_negative_audit", {})
-                        if audit:
-                            lines.append("BANGLADESH EXCLUDED-POST AUDIT: " + str(audit.get("excluded_sample_count", 0)) + " of " + str(audit.get("excluded_source_posts", 0)) + " excluded source posts sampled. " + str(audit.get("excluded_sample_notice", "")))
+                        if bd_briefs:
+                            for index, item in enumerate(bd_briefs):
+                                label = "INCIDENT-RELATED LEAD" if item.get("brief_type") == "incident_related_lead" else "GENERAL NEWS HEADLINE"
+                                publisher = item.get("publisher_name") or "Unknown source"
+                                lines.append(str(index + 1) + ". [" + label + "] " + str(item.get("headline") or item.get("excerpt") or "Headline unavailable"))
+                                lines.append("   " + publisher + " | " + str(item.get("published_at") or "publication time unknown") + " | " + str(item.get("source_class") or "source class unknown") + " | UNVERIFIED")
+                                excerpt = " ".join(str(item.get("excerpt") or "").split())
+                                if excerpt and excerpt != str(item.get("headline") or ""):
+                                    lines.append("   " + excerpt[:220])
+                                lines.append("   Source: " + str(item.get("source_url") or "URL unavailable"))
+                        else:
+                            lines.append("No Bangladesh headline or relevance-filtered lead was selected. This is not evidence that no event occurred.")
 
                         lines.extend([
                             "",
-                            "SECTION 3 — INTERNATIONAL CONFLICT AND SECURITY",
-                            str(regional.get("text", "No regional narrative text is available."))
+                            "SECTION 3 — SOUTH ASIA, CONFLICT AND INTERNATIONAL NEWS"
                         ])
-                        for region in regional.get("regions", []):
-                            lines.append("REGION: " + str(region.get("region", "Unspecified")) + " | collected " + str(region.get("source_post_count", 0)) + " | relevant " + str(region.get("relevant_source_post_count", 0)))
-                            for index, item in enumerate(region.get("source_records", [])[:5]):
-                                publisher = item.get("publisher_name") or item.get("channel_username") or "unknown source"
-                                lines.append("- " + str(publisher) + " | " + str(item.get("published_at") or "time unknown") + " | UNVERIFIED")
-                                lines.append("  " + " ".join(str(item.get("text", "")).split())[:260])
-                                lines.append("  " + str(item.get("source_url", "")))
+                        if other_briefs:
+                            for index, item in enumerate(other_briefs):
+                                label = "INCIDENT-RELATED LEAD" if item.get("brief_type") == "incident_related_lead" else "GENERAL NEWS HEADLINE"
+                                publisher = item.get("publisher_name") or "Unknown source"
+                                lines.append(str(index + 1) + ". [" + label + "] " + str(item.get("headline") or item.get("excerpt") or "Headline unavailable"))
+                                lines.append("   " + publisher + " | " + str(item.get("published_at") or "publication time unknown") + " | monitoring region: " + str(item.get("priority_region") or "unknown") + " | " + str(item.get("source_class") or "source class unknown") + " | UNVERIFIED")
+                                excerpt = " ".join(str(item.get("excerpt") or "").split())
+                                if excerpt and excerpt != str(item.get("headline") or ""):
+                                    lines.append("   " + excerpt[:220])
+                                lines.append("   Source: " + str(item.get("source_url") or "URL unavailable"))
+                        else:
+                            lines.append("No non-Bangladesh news briefs were selected.")
 
                         lines.extend([
                             "",
-                            "SECTION 4 — COMMUNAL AND SOCIAL VIOLENCE",
-                            str(communal.get("text", "No separate communal-risk narrative is available."))
+                            "SECTION 4 — COMMUNAL AND SOCIAL VIOLENCE WATCH",
+                            "Communal or hate-crime classification requires evidence of targeting and motive; identity words or political rhetoric alone are insufficient."
                         ])
                         hatewatch = report.get("hatewatch", {})
-                        if hatewatch:
-                            lines.append("HATEWATCH — Muslim-targeted hate/discrimination review leads; phrase matches only.")
-                            lines.append("Category counts: " + str(hatewatch.get("counts", {})))
-                            lines.append(str(hatewatch.get("notice", "All matches are UNVERIFIED and require human review.")))
-                            for category in hatewatch.get("categories", []):
-                                if category.get("source_post_count", 0):
-                                    lines.append("HATEWATCH CATEGORY: " + str(category.get("category", "")) + " | source posts: " + str(category.get("source_post_count", 0)))
-                                    for index, item in enumerate(category.get("records", [])[:5]):
-                                        lines.append("- " + str(item.get("publisher_name") or item.get("channel_username") or "unknown source") + " | " + str(item.get("published_at") or "time unknown") + " | UNVERIFIED")
-                                        lines.append("  " + " ".join(str(item.get("text", "")).split())[:260])
-                                        lines.append("  " + str(item.get("source_url", "")))
-                        else:
-                            lines.append("Hatewatch data is not present in this archive; absence is not evidence that no anti-Muslim incident occurred.")
-                        for item in communal.get("source_records", [])[:15]:
-                            lines.append("- " + str(item.get("publisher_name") or "unknown source") + " | " + " ".join(str(item.get("text", "")).split())[:260] + " | " + str(item.get("source_url", "")))
+                        lines.append("Hatewatch flagged source posts: " + str(hatewatch.get("unique_flagged_source_posts", 0)) + ". These are phrase-triggered review leads, not verified hate incidents.")
+                        lines.append(str(hatewatch.get("notice", "No separate hatewatch assessment is available.")))
 
                         lines.extend([
                             "",
                             "SECTION 5 — POLITICAL DEVELOPMENTS",
-                            "The archive has no separately verified political-development dataset. The following are relevance-filtered source leads, not confirmed party activities or institutional facts."
+                            "Political and civil-unrest items are included in Sections 2–3 where the source text met the current review rules. Party statements, mobilisation notices and partisan claims must be attributed to the issuing source; they are not independent confirmation."
                         ])
-                        political_records = []
-                        for item in report.get("source_records", []):
-                            cats = item.get("relevance_categories", [])
-                            if "political_security" in cats or "civil_unrest_labour" in cats:
-                                political_records.append(item)
-                        if political_records:
-                            for index, item in enumerate(political_records[:20]):
-                                lines.append(str(index + 1) + ". " + str(item.get("publisher_name") or "unknown source") + " | " + str(item.get("published_at") or "time unknown") + " | " + str(item.get("record_type", "source lead")) + " | UNVERIFIED")
-                                lines.append("  " + " ".join(str(item.get("text", "")).split())[:300])
-                                lines.append("  " + str(item.get("source_url", "")))
-                        else:
-                            lines.append("No political-security or civil-unrest source leads were selected by the current rule set.")
 
                         lines.extend([
                             "",
-                            "SECTION 6 — MISINFORMATION AND INFORMATION ENVIRONMENT",
-                            "The current collector does not perform reliable claim-level fact-checking or coordinated-network attribution. Do not interpret repeated text as proof of misinformation or coordination."
+                            "SECTION 6 — INFORMATION ENVIRONMENT AND REPEATED CLAIMS"
                         ])
-                        cluster_section = {}
-                        for section in sections:
-                            if section.get("clusters") is not None:
-                                cluster_section = section
-                        clusters = cluster_section.get("clusters", [])
-                        if clusters:
-                            lines.append("REPEATED-TEXT REVIEW LEADS (not proof of coordination or falsehood):")
-                            for index, cluster in enumerate(clusters[:12]):
-                                lines.append(str(index + 1) + ". Repeated posts: " + str(cluster.get("repost_count", 0)) + " | distinct source groups: " + str(cluster.get("distinct_source_count", 0)) + " | " + str(cluster.get("repetition_type", "independence unassessed")))
-                                lines.append("Text excerpt: " + str(cluster.get("text_excerpt", ""))[:240])
-                                lines.append("Sources: " + ", ".join(cluster.get("source_names", [])[:8]))
-                        else:
-                            lines.append("No repeated-text clusters were recorded. Misinformation status: not systematically assessed.")
+                        clusters = report.get("duplicate_text_clusters", [])
+                        cross_source = [x for x in clusters if int(x.get("distinct_source_count", 0)) > 1]
+                        lines.append("Exact repeated-text clusters: " + str(len(clusters)) + "; cross-source text repetitions: " + str(len(cross_source)) + ". Repetition does not establish truth, coordination or independent corroboration.")
+                        for index, cluster in enumerate(cross_source[:5]):
+                            lines.append("- " + str(cluster.get("repost_count", 0)) + " repeated posts across " + str(cluster.get("distinct_source_count", 0)) + " source identities: " + str(cluster.get("text_excerpt", ""))[:180])
+                            lines.append("  Sources: " + ", ".join(cluster.get("source_names", [])[:6]))
 
                         lines.extend([
                             "",
                             "SECTION 7 — INCIDENT REGISTER",
-                            "Source-post candidates only. These are not unique, verified incidents. Date below is publication time where available, not necessarily incident time. Confidence is LOW pending analyst verification."
+                            "Incident-candidate source posts: " + str(executive.get("incident_candidate_source_posts", 0)) + ". These are not unique or verified incidents. Each candidate needs event-date, location, source-identity and independent-corroboration review. Read the incident-related items in Sections 2–3; they are not repeated here."
                         ])
-                        candidate_records = candidates.get("candidate_records", [])
-                        if candidate_records:
-                            for index, item in enumerate(candidate_records[:40]):
-                                lines.append(str(item.get("provisional_incident_id") or ("SOURCE-LEAD-" + str(index + 1))) + " | publication: " + str(item.get("published_at") or "time unknown") + " | " + str(item.get("priority_region") or "region unknown") + " | " + str(item.get("record_type") or "candidate lead") + " | UNVERIFIED | LOW")
-                                lines.append("Incident claim: " + " ".join(str(item.get("text", "")).split())[:300])
-                                lines.append("Source: " + str(item.get("source_url", "")))
-                        else:
-                            lines.append("No source posts met the current incident-candidate rules. This does not establish that no incidents occurred.")
 
                         lines.extend([
                             "",
-                            "SECTION 8 — EARLY-WARNING ASSESSMENT",
-                            "Automated keyword triage does not assign Low/Moderate/High/Critical risk or forecast violence. The following are monitoring indicators, not assessed threats."
+                            "SECTION 8 — EARLY-WARNING INDICATORS",
+                            "No automated risk rating or violence forecast is issued. Monitor independently corroborated changes in:"
                         ])
-                        for indicator in watch.get("watch_indicators", []):
-                            lines.append("- " + str(indicator))
-                        lines.append("No geographic risk rating or escalation forecast is issued without independently verified incident data, actor capability/intent evidence and a defined time horizon.")
+                        for indicator in [
+                            "New independently corroborated attacks, fatalities or mass-casualty claims",
+                            "Repeated attacks or disruption affecting transport, health, energy or communications",
+                            "Mobilisation or explicit threats linked to identifiable targets",
+                            "Retaliatory mobilisation, communal targeting or displacement",
+                            "Geographic spread supported by independent incident-level evidence",
+                            "Curfews, emergency deployments, arrests or restrictions with verified scope"
+                        ]:
+                            lines.append("- " + indicator)
 
                         lines.extend([
                             "",
-                            "SECTION 9 — SOURCE AND COVERAGE ASSESSMENT",
-                            "Source posts in archive: " + str(executive.get("source_posts_in_daily_archive", 0)) + "; relevant: " + str(executive.get("relevant_source_posts", 0)) + "; excluded by triage: " + str(executive.get("excluded_as_low_relevance", 0)) + ".",
-                            "Telegram: " + str(executive.get("telegram_posts", 0)) + "; RSS/Atom: " + str(executive.get("rss_articles", 0)) + ".",
-                            "Regions represented: " + str(executive.get("regions_represented", 0)) + "; regions with relevant leads: " + str(executive.get("regions_with_relevant_leads", 0)) + ".",
-                            "Selected source records: " + str(executive.get("selected_source_records_displayed", 0)) + "; omitted from selected-record display: " + str(executive.get("selected_source_records_omitted", 0)) + ".",
-                            "Regional counts reconcile: " + str(executive.get("regional_counts_reconcile_to_archive", "not reported")) + "."
+                            "SECTION 9 — SOURCES AND COVERAGE LIMITATIONS",
+                            "Collection included " + str(executive.get("telegram_posts", 0)) + " Telegram posts and " + str(executive.get("rss_articles", 0)) + " RSS/Atom articles in the daily archive. These are collection counts, not news or incident counts.",
+                            "Coverage is limited to configured public Telegram previews and RSS/Atom feeds. No private groups are accessed. X, Facebook and YouTube are not directly searched unless a configured public feed represents them.",
+                            "Unknown or unofficial source identity does not establish independence or reliability. Publication time is not incident time; source monitoring region is not event geolocation. Every claim remains UNVERIFIED."
                         ])
-                        for region in regional.get("regions", []):
-                            lines.append("- " + str(region.get("region", "Unknown")) + ": " + str(region.get("source_post_count", 0)) + " total; " + str(region.get("relevant_source_post_count", 0)) + " relevant.")
-                        lines.append("Accessible source scope: configured public Telegram previews and configured RSS/Atom feeds only. X, Facebook and YouTube are not directly searched by this collector unless separately represented in configured RSS sources.")
-                        lines.append("Coverage is bounded and incomplete. Missing records, zero matches or inaccessible sources do not mean no events occurred.")
-                        lines.append(str(report.get("notice", "")))
 
                         lines.extend([
                             "",
                             "SECTION 10 — OVERALL INTELLIGENCE JUDGMENT",
-                            "This automated report describes activity in a bounded source collection, not the full real-world security situation. It cannot establish incident truth, independent corroboration, causal relationships, propaganda coordination or imminent risk.",
-                            "Analyst priority: verify original media and source identity; establish incident date and precise location; separate event occurrence from claims about perpetrators, motive and casualties; corroborate through genuinely independent sources; and compare verified events across reporting periods.",
+                            "This is a bounded news and source-lead digest, not a comprehensive account of the real-world situation. Keyword triage can miss relevant reports and can include unrelated text. Do not infer perpetrators, motives, casualty totals, coordination or imminent violence from a single post.",
+                            "Analyst priority: verify original reporting, establish event date and location, distinguish official statements from independent reporting, identify reposts, and corroborate important claims using genuinely independent sources.",
                             "",
                             "END OF DAILY OSINT REPORT"
                         ])
@@ -219,6 +160,6 @@ if str(u) in [str(x) for x in OWNER_IDS] and message.chat.type == "private":
                         if len(chunks) > 25:
                             bot.sendMessage("Telegram message limit reached. Remaining detail is available in the GitHub daily archive.")
     except Exception:
-        bot.sendMessage("Could not build the 10-section report. Check the daily archive and TBC Error Logs.")
+        bot.sendMessage("Could not build the news-first report. Check the daily archive and TBC Error Logs.")
 else:
     bot.sendMessage("Access denied. Legion-OSINT is restricted to its owner in private chat.")
