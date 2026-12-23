@@ -13,7 +13,7 @@ class PublishTbcFeedTests(unittest.TestCase):
             root = Path(tmp)
             day = root / "output" / "2026-11-18"
             day.mkdir(parents=True)
-            fields = ["channel_username", "message_id", "published_at", "collected_at", "text", "source_url", "language", "priority_region", "source_class", "source_type", "source_affiliation", "monitoring_weight", "publisher_name", "platform"]
+            fields = ["channel_username", "message_id", "published_at", "collected_at", "text", "source_url", "language", "priority_region", "source_class", "source_type", "source_affiliation", "monitoring_weight", "publisher_name", "platform", "source_role"]
             with (day / "telegram_posts.csv").open("w", encoding="utf-8", newline="") as handle:
                 writer = csv.DictWriter(handle, fieldnames=fields)
                 writer.writeheader()
@@ -22,6 +22,7 @@ class PublishTbcFeedTests(unittest.TestCase):
                 writer = csv.DictWriter(handle, fieldnames=fields)
                 writer.writeheader()
                 writer.writerow({"channel_username":"daily_star_rss", "message_id":"abc", "published_at":"2026-11-18T09:00:00+06:00", "collected_at":"2026-11-18T09:05:00Z", "text":"Actress wears a bridal dress in a fashion photo shoot.", "source_url":"https://www.thedailystar.net/story", "language":"en", "priority_region":"bangladesh", "source_class":"independent_media", "source_type":"public_rss_article", "source_affiliation":"newsroom", "monitoring_weight":"high", "publisher_name":"The Daily Star", "platform":"RSS/Atom"})
+                writer.writerow({"channel_username":"the_hindu_rss", "message_id":"def", "published_at":"2026-11-18T10:00:00+06:00", "collected_at":"2026-11-18T10:05:00Z", "text":"Central bank raises policy rate after inflation review — The central bank announced a new policy rate following its monetary policy meeting.", "source_url":"https://www.thehindu.com/economy/story", "language":"en", "priority_region":"india", "source_class":"independent_media", "source_type":"public_rss_article", "source_affiliation":"newsroom", "monitoring_weight":"high", "publisher_name":"The Hindu", "platform":"RSS/Atom", "source_role":"direct_publisher_feed"})
             (day / "collection_summary.json").write_text(json.dumps({"report_date":"2026-11-18", "configured_channels":["localreporter"], "channel_diagnostics":{"localreporter":{"stop_reason":"date_boundary"}}, "collection_errors":[], "limitations":["preview only"]}), encoding="utf-8")
             (day / "news_collection_summary.json").write_text(json.dumps({"configured_sources":["daily_star_rss"], "source_diagnostics":{"daily_star_rss":{"status":"ok"}}, "limitations":["RSS only"]}), encoding="utf-8")
             destination = root / "docs" / "feed" / "latest.json"
@@ -29,7 +30,7 @@ class PublishTbcFeedTests(unittest.TestCase):
             with patch.object(publish_tbc_feed, "OUTPUT", root / "output"), patch.object(publish_tbc_feed, "DEST", destination), patch.object(publish_tbc_feed, "ARCHIVE_DIR", archive_dir):
                 publish_tbc_feed.main()
             payload = json.loads(destination.read_text(encoding="utf-8"))
-            self.assertEqual(len(payload["posts"]), 2)
+            self.assertEqual(len(payload["posts"]), 3)
             self.assertEqual(payload["schema_version"], 2)
             self.assertEqual({p["platform"] for p in payload["posts"]}, {"Telegram", "RSS/Atom"})
             rss_post = next(p for p in payload["posts"] if p["platform"] == "RSS/Atom")
@@ -41,7 +42,7 @@ class PublishTbcFeedTests(unittest.TestCase):
             self.assertNotIn("analyst_decisions", payload)
             report_path = archive_dir / "2026-11-18" / "intelligence_report.json"
             report = json.loads(report_path.read_text(encoding="utf-8"))
-            self.assertEqual(report["report_version"], 12)
+            self.assertEqual(report["report_version"], 13)
             self.assertEqual(report["hatewatch"]["hatewatch_version"], 3)
             self.assertEqual(report["hatewatch"]["unique_flagged_source_posts"], 0)
             self.assertEqual(report["triage_version"], 13)
@@ -50,6 +51,10 @@ class PublishTbcFeedTests(unittest.TestCase):
             self.assertEqual(report["executive_assessment"]["incident_candidate_source_posts"], 1)
             self.assertEqual(report["executive_assessment"]["bangladesh_relevant_source_posts"], 1)
             self.assertEqual(report["bangladesh_relevant_source_posts"], 1)
+            self.assertEqual(report["news_brief_counts"]["incident_related_leads"], 1)
+            self.assertEqual(report["news_brief_counts"]["general_newsroom_headlines"], 1)
+            self.assertEqual(len(report["news_briefs"]), 2)
+            self.assertTrue(any(x["headline"].startswith("Central bank raises policy rate") for x in report["news_briefs"]))
             bangladesh = next(section for section in report["report_sections"] if section["heading"].startswith("2."))
             self.assertEqual(bangladesh["bangladesh_relevant_posts"], 1)
             self.assertEqual(bangladesh["district_name_mentions"], {"Gazipur": 1})
