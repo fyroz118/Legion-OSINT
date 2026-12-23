@@ -15,11 +15,21 @@ NEWS_TERMS = {
     "election", "parliament", "court", "ruling", "border", "displacement",
     "refugee", "sanction", "ceasefire", "airstrike", "shelling", "violence",
     "rights", "corruption", "resignation", "minister", "policy", "budget",
+    "government", "president", "prime minister", "cabinet", "inflation", "prices",
+    "economy", "trade", "export", "import", "wage", "workers", "judgment", "verdict",
+    "campaign", "vote", "health", "hospital", "vaccine", "dengue", "education",
+    "university", "transport", "rail", "road", "energy", "power", "climate",
+    "drought", "storm", "humanitarian", "military", "missile", "drone", "bombing",
+    "peace talks", "negotiations", "diplomatic", "rescue", "evacuation", "displaced",
     # Bengali
     "হামলা", "সংঘর্ষ", "নিহত", "আহত", "গ্রেপ্তার", "আটক", "বিক্ষোভ",
     "নির্বাচন", "সংসদ", "আদালত", "বিস্ফোরণ", "অগ্নিকাণ্ড", "বন্যা",
     "ঘূর্ণিঝড়", "ভূমিকম্প", "রোগ", "প্রাদুর্ভাব", "দুর্ঘটনা", "ধর্ষণ",
     "নির্যাতন", "উচ্ছেদ", "শ্রমিক", "ধর্মঘট", "রাজনীতি", "সরকার",
+    "অর্থনীতি", "মূল্যস্ফীতি", "দাম", "বাজার", "রপ্তানি", "আমদানি", "মজুরি",
+    "প্রধানমন্ত্রী", "রাষ্ট্রপতি", "বিচার", "রায়", "স্বাস্থ্য", "হাসপাতাল", "টিকা",
+    "ডেঙ্গু", "শিক্ষা", "বিশ্ববিদ্যালয়", "পরিবহন", "রেল", "সড়ক", "বিদ্যুৎ",
+    "জ্বালানি", "জলবায়ু", "খরা", "ঝড়", "ত্রাণ", "উদ্ধার", "নিখোঁজ", "কূটনীতি",
     # Hindi / Urdu common news terms
     "हमला", "हिंसा", "मौत", "घायल", "गिरफ्तार", "प्रदर्शन", "चुनाव",
     "विस्फोट", "बाढ़", "भूकंप", "आग", "مظاہرہ", "حملہ", "تشدد",
@@ -47,7 +57,7 @@ def _timestamp(row):
 
 
 def _score(row):
-    text = (row.get("text") or "").lower()
+    text = " ".join((row.get(key) or "") for key in ("article_title", "text", "article_summary")).lower()
     score = sum(2 for term in NEWS_TERMS if term in text)
     region = (row.get("priority_region") or "global").lower()
     score += 5 if region == "bangladesh" else 2 if region in {
