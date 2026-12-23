@@ -71,6 +71,23 @@ class PublishTbcFeedTests(unittest.TestCase):
             self.assertTrue(candidate["provisional_incident_id"].startswith("PL-2026-11-18-"))
             self.assertIn("unresolved single-source lead", candidate["incident_group_status"])
 
+    def test_general_google_news_aggregator_headlines_are_included(self):
+        posts = [{
+            "id": "google_news_bd:123",
+            "platform": "RSS/Atom",
+            "source_role": "discovery_aggregator",
+            "source_class": "search_aggregator",
+            "priority_region": "bangladesh",
+            "publisher_name": "Google News — Bangladesh politics",
+            "published_at": "2026-12-23T10:00:00+06:00",
+            "text": "Parliament approves revised national budget after debate — Lawmakers passed the revised budget following a lengthy debate.",
+            "source_url": "https://news.google.com/example"
+        }]
+        briefs = publish_tbc_feed.build_news_briefs(posts, [])
+        self.assertEqual(len(briefs), 1)
+        self.assertEqual(briefs[0]["brief_type"], "general_news_headline")
+        self.assertIn("Parliament approves", briefs[0]["headline"])
+
     def test_precision_triage_rejects_entertainment_and_generic_commentary(self):
         cases = [
             "Call of Duty game progression tips: attack and defend the objective.",
