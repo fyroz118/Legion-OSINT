@@ -56,6 +56,11 @@ def _timestamp(row):
         return 0
 
 
+def _news_signal_count(row):
+    text = " ".join((row.get(key) or "") for key in ("article_title", "text", "article_summary")).lower()
+    return sum(1 for term in NEWS_TERMS if term in text)
+
+
 def _score(row):
     text = " ".join((row.get(key) or "") for key in ("article_title", "text", "article_summary")).lower()
     score = sum(2 for term in NEWS_TERMS if term in text)
@@ -76,7 +81,7 @@ def _score(row):
 def select_news_items(rows, limit=50):
     """Return a relevance-ranked, region/source-diverse digest."""
     # Keep low-signal chatter in raw evidence, not the reader-facing news digest.
-    eligible = [row for row in rows if _score(row) >= 2]
+    eligible = [row for row in rows if _news_signal_count(row) >= 1]
     ranked = sorted(
         eligible,
         key=lambda row: (_score(row), _timestamp(row)),
@@ -125,12 +130,18 @@ def render_news_digest(rows, limit=50):
         source = row.get("publisher_name") or row.get("channel_username") or "Unknown source"
         region = row.get("priority_region") or "region not established"
         stamp = row.get("published_at") or "publication time unavailable"
-        body = re.sub(r"\s+", " ", row.get("text") or "").strip()
+        headline = re.sub(r"\s+", " ", row.get("article_title") or "").strip()
+        body = re.sub(r"\s+", " ", row.get("article_summary") or row.get("text") or "").strip()
+        if headline and body.lower().startswith(headline.lower()):
+            body = body[len(headline):].lstrip(" —:-")
         if len(body) > 650:
             body = body[:647].rsplit(" ", 1)[0] + "..."
         url = row.get("source_url") or ""
-        lines.append(f"{index}. **{source} — {region} — {stamp}**")
-        lines.append(f"   {body or 'No text extract available.'}")
+        title = headline or (body[:150].rsplit(" ", 1)[0] if len(body) > 150 else body) or "Untitled source item"
+        lines.append(f"{index}. **{title}**")
+        lines.append(f"   {source} — {region} — {stamp}")
+        if body and body != title:
+            lines.append(f"   {body}")
         if url:
             lines.append(f"   Source: {url}")
         lines.append("")
