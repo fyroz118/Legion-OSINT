@@ -157,9 +157,7 @@ def compact_coverage(rows, channels, rss_sources, rss_diagnostics):
     )
     return {
         "report_date_source_posts": len(rows),
-        "telegram_channels_configured": len(channels),
-        "rss_publishers_configured": len(rss_sources),
         "source_posts_by_region": dict(sorted(regions.items())),
         "source_posts_by_platform": dict(sorted(platforms.items())),
-        "rss_sources_with_errors": errors,
+        "rss_source_error_count": len(errors),
     }
