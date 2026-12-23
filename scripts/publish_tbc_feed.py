@@ -436,17 +436,17 @@ def build_news_briefs(posts, relevant_posts, max_general=30):
     """Separate incident-related leads from general direct-publisher headlines."""
     relevant = list(relevant_posts)
     relevant_ids = {str(item.get("id") or "") for item in relevant}
-    allowed_classes = {"independent_media", "official_media", "fact_checking"}
+    allowed_classes = {"independent_media", "official_media", "fact_checking", "search_aggregator"}
     general = []
     for item in posts:
         if str(item.get("id") or "") in relevant_ids:
             continue
-        if item.get("platform") != "RSS/Atom" or item.get("source_role") != "direct_publisher_feed":
+        if item.get("platform") != "RSS/Atom" or item.get("source_role") not in {"direct_publisher_feed", "discovery_aggregator"}:
             continue
         if str(item.get("source_class") or "unknown") not in allowed_classes:
             continue
         body = " ".join(str(item.get("text") or "").split())
-        if len(body) < 60 or _phrase_hits(body.lower(), NON_EVENT_CONTEXT_TERMS):
+        if len(body) < 25 or _phrase_hits(body.lower(), NON_EVENT_CONTEXT_TERMS):
             continue
         general.append(item)
 
@@ -860,7 +860,7 @@ def main():
                 bangladesh_district_counts[district] = bangladesh_district_counts.get(district, 0) + 1
 
         # News-first list: relevance-filtered leads plus general direct-newsroom headlines.
-        news_briefs = build_news_briefs(day_posts, relevant_posts, max_general=30)
+        news_briefs = build_news_briefs(day_posts, relevant_posts, max_general=60)
         news_brief_counts = {
             "total_news_briefs": len(news_briefs),
             "incident_related_leads": sum(1 for x in news_briefs if x["brief_type"] == "incident_related_lead"),
