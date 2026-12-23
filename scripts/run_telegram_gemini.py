@@ -13,6 +13,7 @@ from zoneinfo import ZoneInfo
 from google import genai
 from app.database import initialize, insert_post, search_posts
 from scripts.collect_public_rss import collect_source
+from app.news_digest import compact_coverage, render_news_digest, select_news_items
 
 TZ = ZoneInfo("Asia/Dhaka")
 MAX_PAGES = 30
@@ -154,7 +155,7 @@ def main():
     allowed_types={"public_telegram_preview","public_rss_article"}
     rows=[r for r in search_posts(limit=10000) if r.get("source_type") in allowed_types
       and r.get("published_at") and datetime.fromisoformat(r["published_at"]).astimezone(TZ).date().isoformat()==day]
-    rows.sort(key=lambda r:(0 if r.get("priority_region")=="bangladesh" else 1,r.get("published_at") or ""))
+    rows.sort(key=lambda r:(r.get("published_at") or ""), reverse=True)
     telegram_rows=[r for r in rows if r.get("source_type")=="public_telegram_preview"]
     rss_rows=[r for r in rows if r.get("source_type")=="public_rss_article"]
     out=Path("output")/day; out.mkdir(parents=True,exist_ok=True)
@@ -174,17 +175,9 @@ def main():
     posts_by_channel={}
     for row in rows:
         posts_by_channel[row.get("channel_username","unknown")]=posts_by_channel.get(row.get("channel_username","unknown"),0)+1
-    coverage=json.dumps({
-        "report_date":day,"timezone":"Asia/Dhaka","configured_channels":[c["username"] for c in channels],
-        "channel_registry":[{"username":c["username"],"region":c.get("priority","global"),"language":c.get("language","unknown"),"source_class":c.get("source_class","unknown"),"source_affiliation":c.get("source_affiliation","unassessed"),"notes":c.get("notes","")} for c in channels],
-        "rss_source_registry":[{"source_id":s["source_id"],"publisher_name":s["publisher_name"],"region":s.get("priority_region","global"),"language":s.get("language","unknown"),"source_class":s.get("source_class","unknown")} for s in rss_sources],
-        "pages_fetched_per_channel":page_counts,"channel_diagnostics":channel_diagnostics,"posts_by_channel":posts_by_channel,
-        "configured_rss_sources":[s["source_id"] for s in rss_sources],"rss_source_diagnostics":rss_diagnostics,"rss_source_errors":rss_errors,
-        "telegram_posts_for_date":len(telegram_rows),"rss_articles_for_date":len(rss_rows),"total_posts_for_date":len(rows),"collection_errors":errors,
-        "collection_methods":["unauthenticated public Telegram preview pages","configured public RSS/Atom headlines and excerpts"],
-        "limitations":["No Telegram global search","No authenticated/private channel access","No X, Facebook or YouTube collection","RSS feeds are a finite configured list; full article bodies are not scraped"]
-    },ensure_ascii=False,indent=2)
-    analysis=rows[:300]; notes=[]; client=None; model=os.getenv("GEMINI_MODEL","gemini-3.8-flash")
+    coverage=json.dumps(compact_coverage(rows, channels, rss_sources, rss_diagnostics), ensure_ascii=False, indent=2)
+    digest=render_news_digest(rows, limit=50)
+    analysis=select_news_items(rows, limit=300); notes=[]; client=None; model=os.getenv("GEMINI_MODEL","gemini-3.8-flash")
     gemini_error=None; gemini_batches_succeeded=0; gemini_posts_successfully_analysed=0; gemini_synthesis_succeeded=False
     if analysis:
         try:
@@ -198,11 +191,12 @@ def main():
                 notes.append(gemini_text(client,model,prompt))
                 gemini_batches_succeeded += 1
                 gemini_posts_successfully_analysed += len(batch)
-            prompt=("Write the full 10-section Legion-OSINT report for "+day+" Asia/Dhaka: 1 Executive Summary; 2 Bangladesh; "
+            prompt=("Write a concise, evidence-led 10-section Legion-OSINT analytical assessment for "+day+" Asia/Dhaka: 1 Executive Summary; 2 Bangladesh; "
               "3 International Conflict and Security by region where evidence exists; 4 Communal and Social Violence; 5 Political Developments; "
               "6 Misinformation and Information Operations; 7 Incident Register with date/country/location/category/incident/verification/confidence/links; "
               "8 Early Warning; 9 Source and Coverage; 10 Overall Judgment. Do not pad to 50 briefs. Mark claims unverified unless independent corroboration is explicit. "
-              "State exact Telegram-channel and RSS-publisher scope, access errors and that Telegram global search, private groups, X, Facebook and YouTube were not searched. Rhetoric alone is not imminent violence. "
+              "Do not repeat the source-post digest that will appear before your analysis. Keep operational metrics out of the narrative; use the compact coverage metadata only in section 9. Focus on what happened, where, when (if established), who reported it, what is corroborated, and what remains unknown. "
+              "State that Telegram global search, private groups, X, Facebook and YouTube were not searched. Rhetoric alone is not imminent violence. "
               "Do not identify private individuals or include tactical details.\n\nCoverage metadata:\n"+coverage+"\n\n"+"\n\n".join(notes))
             report=gemini_text(client,model,prompt)
             gemini_synthesis_succeeded=True
@@ -234,9 +228,12 @@ def main():
         report+="\n\n### Collected source leads (unverified)\n"
         for r in rows:
             report+=f"- {r.get('published_at')} | {r.get('publisher_name') or r.get('channel_username')} ({r.get('platform') or 'Telegram'}) | {r.get('text','')} | {r.get('source_url')}\n"
-    header=(f"# Legion-OSINT Daily Intelligence Report — {day}\n\n**Method:** configured public Telegram preview pages and RSS/Atom feeds + "+("Gemini synthesis." if not gemini_error else "evidence-preservation fallback; Gemini unavailable.")+" "
-      f"**Timezone:** Asia/Dhaka. **All claims require independent verification.**\n**Source items:** {len(rows)} (Telegram {len(telegram_rows)}; RSS/Atom {len(rss_rows)}); **Gemini successfully analysed:** {gemini_posts_successfully_analysed} of {len(analysis)} submitted (max 300); **Telegram channels:** {len(channels)}; **RSS publishers:** {len(rss_sources)}.\n\n")
-    (out/"daily_intelligence_report.md").write_text(header+report,encoding="utf-8")
+    header=(f"# Legion-OSINT Daily Intelligence Report — {day}\n\n**Timezone:** Asia/Dhaka. **All source claims are unverified until independently checked.**\n\n")
+    footer=(f"\n\n---\n## Collection note\nSource posts collected: {len(rows)} (Telegram {len(telegram_rows)}; RSS/Atom {len(rss_rows)}). "
+      f"Configured channels: {len(channels)}; RSS publishers: {len(rss_sources)}. "
+      f"Gemini analysis coverage: {gemini_posts_successfully_analysed}/{len(analysis)} submitted. "
+      f"RSS source errors: {len(rss_errors)}; Telegram collection errors: {len(errors)}.\n")
+    (out/"daily_intelligence_report.md").write_text(header+digest+"\n\n"+report+footer,encoding="utf-8")
     summary={"report_date":day,"timezone":"Asia/Dhaka","configured_channels":[c["username"] for c in channels],
       "configured_rss_sources":[s["source_id"] for s in rss_sources],"rss_source_diagnostics":rss_diagnostics,"rss_source_errors":rss_errors,
       "telegram_posts_for_date":len(telegram_rows),"rss_articles_for_date":len(rss_rows),
