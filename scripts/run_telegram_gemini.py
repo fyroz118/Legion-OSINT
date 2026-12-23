@@ -227,10 +227,8 @@ def main():
         report="\n\n".join(f"## {i+1}. {names[i]}\n{sections[i]}" for i in range(10))
         report+="\n\nThe selected source-post digest appears at the beginning of this report. No separate raw-post dump is repeated here.\n"
     header=(f"# Legion-OSINT Daily Intelligence Report — {day}\n\n**Timezone:** Asia/Dhaka. **All source claims are unverified until independently checked.**\n\n")
-    footer=(f"\n\n---\n## Collection note\nSource posts collected: {len(rows)} (Telegram {len(telegram_rows)}; RSS/Atom {len(rss_rows)}). "
-      f"Configured channels: {len(channels)}; RSS publishers: {len(rss_sources)}. "
-      f"Gemini analysis coverage: {gemini_posts_successfully_analysed}/{len(analysis)} submitted. "
-      f"RSS source errors: {len(rss_errors)}; Telegram collection errors: {len(errors)}.\n")
+    footer=("\n\n---\n## Collection note\nCollection diagnostics and source-level errors are provided separately in collection_summary.json. "
+      "This report prioritises news leads; all claims remain unverified until independently checked.\n")
     (out/"daily_intelligence_report.md").write_text(header+digest+"\n\n"+report+footer,encoding="utf-8")
     summary={"report_date":day,"timezone":"Asia/Dhaka","configured_channels":[c["username"] for c in channels],
       "configured_rss_sources":[s["source_id"] for s in rss_sources],"rss_source_diagnostics":rss_diagnostics,"rss_source_errors":rss_errors,
