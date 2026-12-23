@@ -65,8 +65,10 @@ def _score(row):
 
 def select_news_items(rows, limit=50):
     """Return a relevance-ranked, region/source-diverse digest."""
+    # Keep low-signal chatter in raw evidence, not the reader-facing news digest.
+    eligible = [row for row in rows if _score(row) >= 2]
     ranked = sorted(
-        rows,
+        eligible,
         key=lambda row: (_score(row), _timestamp(row)),
         reverse=True,
     )
@@ -94,23 +96,6 @@ def select_news_items(rows, limit=50):
         if len(selected) >= limit:
             break
 
-    # If regional quotas leave space, fill from remaining distinct recent posts.
-    if len(selected) < limit:
-        selected_ids = {id(row) for row in selected}
-        for row in sorted(rows, key=_timestamp, reverse=True):
-            if id(row) in selected_ids:
-                continue
-            url = (row.get("source_url") or "").strip().lower()
-            text_key = _normalise(row.get("text"))[:180]
-            if (url and url in seen_urls) or (text_key and text_key in seen_texts):
-                continue
-            selected.append(row)
-            if url:
-                seen_urls.add(url)
-            if text_key:
-                seen_texts.add(text_key)
-            if len(selected) >= limit:
-                break
     return selected
 
 
