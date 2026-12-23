@@ -40,11 +40,9 @@ if str(u) in [str(x) for x in OWNER_IDS] and message.chat.type == "private":
                             "Classification: UNVERIFIED PUBLIC-SOURCE LEADS — not a verified incident assessment",
                             "",
                             "SECTION 1 — EXECUTIVE SUMMARY",
-                            "News briefs: " + str(counts.get("total_news_briefs", len(briefs))) +
-                            " | Incident-related leads: " + str(counts.get("incident_related_leads", 0)) +
-                            " | General direct-newsroom headlines: " + str(counts.get("general_newsroom_headlines", 0)),
-                            "The figures above count source posts/headlines, not unique incidents. General headlines are not incident claims.",
-                            "All substantive items and source links are listed once in Sections 2–3. Operational diagnostics are deliberately kept out of the main briefing.",
+                            "Key developments are presented below, with Bangladesh first and regional/international coverage afterward.",
+                            "Items are attributed source reports, not verified incidents. Headline wording may omit context; open the original source before drawing conclusions.",
+                            "The briefing prioritises reported events and developments rather than collection-volume statistics.",
                             "",
                             "SECTION 2 — BANGLADESH NEWS AND INCIDENT LEADS",
                             "Region is the configured monitoring region, not independently established event location."
@@ -86,8 +84,8 @@ if str(u) in [str(x) for x in OWNER_IDS] and message.chat.type == "private":
                             "Communal or hate-crime classification requires evidence of targeting and motive; identity words or political rhetoric alone are insufficient."
                         ])
                         hatewatch = report.get("hatewatch", {})
-                        lines.append("Hatewatch flagged source posts: " + str(hatewatch.get("unique_flagged_source_posts", 0)) + ". These are phrase-triggered review leads, not verified hate incidents.")
                         lines.append(str(hatewatch.get("notice", "No separate hatewatch assessment is available.")))
+                        lines.append("Any flagged material is a review lead only; communal targeting and motive require contextual evidence.")
 
                         lines.extend([
                             "",
@@ -101,15 +99,15 @@ if str(u) in [str(x) for x in OWNER_IDS] and message.chat.type == "private":
                         ])
                         clusters = report.get("duplicate_text_clusters", [])
                         cross_source = [x for x in clusters if int(x.get("distinct_source_count", 0)) > 1]
-                        lines.append("Exact repeated-text clusters: " + str(len(clusters)) + "; cross-source text repetitions: " + str(len(cross_source)) + ". Repetition does not establish truth, coordination or independent corroboration.")
-                        for index, cluster in enumerate(cross_source[:5]):
+                        lines.append("Repeated wording can indicate reposting; it does not establish truth, coordination or independent corroboration.")
+                        for index, cluster in enumerate(cross_source[:3]):
                             lines.append("- " + str(cluster.get("repost_count", 0)) + " repeated posts across " + str(cluster.get("distinct_source_count", 0)) + " source identities: " + str(cluster.get("text_excerpt", ""))[:180])
                             lines.append("  Sources: " + ", ".join(cluster.get("source_names", [])[:6]))
 
                         lines.extend([
                             "",
                             "SECTION 7 — INCIDENT REGISTER",
-                            "Incident-candidate source posts: " + str(executive.get("incident_candidate_source_posts", 0)) + ". These are not unique or verified incidents. Each candidate needs event-date, location, source-identity and independent-corroboration review. Read the incident-related items in Sections 2–3; they are not repeated here."
+                            "Incident-related leads are identified within Sections 2–3. They are source reports, not unique or verified incidents; event date, location, source identity and independent corroboration remain to be checked."
                         ])
 
                         lines.extend([
@@ -130,7 +128,7 @@ if str(u) in [str(x) for x in OWNER_IDS] and message.chat.type == "private":
                         lines.extend([
                             "",
                             "SECTION 9 — SOURCES AND COVERAGE LIMITATIONS",
-                            "Collection included " + str(executive.get("telegram_posts", 0)) + " Telegram posts and " + str(executive.get("rss_articles", 0)) + " RSS/Atom articles in the daily archive. These are collection counts, not news or incident counts.",
+                            "Sources include configured public Telegram previews and RSS/Atom news feeds. Collection coverage is finite; absence from this report does not establish that an event did not occur.",
                             "Coverage is limited to configured public Telegram previews and RSS/Atom feeds. No private groups are accessed. X, Facebook and YouTube are not directly searched unless a configured public feed represents them.",
                             "Unknown or unofficial source identity does not establish independence or reliability. Publication time is not incident time; source monitoring region is not event geolocation. Every claim remains UNVERIFIED."
                         ])
