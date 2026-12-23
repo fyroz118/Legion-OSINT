@@ -1,7 +1,7 @@
 # Legion-OSINT channel discovery quality report
 
-Generated UTC: 2026-12-23T17:27:05.726652+00:00
-Discovery snapshot UTC: 2026-12-23T17:27:05.575967+00:00
+Generated UTC: 2026-12-23T22:01:36.960028+00:00
+Discovery snapshot UTC: 2026-12-23T22:01:36.851344+00:00
 
 ## Yield and review queue
 - candidate_records: 342
@@ -16,12 +16,12 @@ Discovery snapshot UTC: 2026-12-23T17:27:05.575967+00:00
 - unreviewed_not_enabled: 190
 
 ## Preview coverage
-- preview_checks_this_run: 300
+- preview_checks_this_run: 40
 - preview_checked_total: 342
 - preview_accessible_historical: 342
 - preview_inaccessible_historical: 0
 - preview_never_checked: 0
-- preview_stale_over_7_days: 40
+- preview_stale_over_7_days: 0
 
 ## Registry integrity
 - Duplicate username records: 0
@@ -142,17 +142,28 @@ Discovery snapshot UTC: 2026-12-23T17:27:05.575967+00:00
     "empty_query_count": 116
   },
   "google": {
-    "queries_attempted": 116,
+    "queries_attempted": 114,
     "queries_with_links": 0,
     "links_found": 0,
     "errors": [
       {
-        "query": "site:t.me election observer civic integrity political violence monitoring",
+        "query": "site:t.me جنوبی ایشیا جنگی صورتحال دفاع جیوپولیٹکس خبر",
+        "error": "HTTPError",
+        "detail": "HTTP Error 429: Too Many Requests"
+      },
+      {
+        "query": "site:t.me আন্তর্জাতিক সংঘাত ভূরাজনীতি সামরিক বিশ্লেষণ স্বাধীন সংবাদ",
+        "error": "HTTPError",
+        "detail": "HTTP Error 429: Too Many Requests"
+      },
+      {
+        "query": "site:t.me গুজব অপতথ্য ফ্যাক্টচেক যাচাই সংবাদ",
         "error": "HTTPError",
         "detail": "HTTP Error 429: Too Many Requests"
       }
     ],
-    "empty_query_count": 115
+    "empty_query_count": 111,
+    "skipped_after_circuit_breaker": 2
   }
 }
 ~~~
