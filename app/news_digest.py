@@ -124,7 +124,7 @@ def render_news_digest(rows, limit=50):
         "",
     ]
     if not items:
-        lines.append("No source items were collected for this reporting date. This is a collection gap, not evidence that no events occurred.")
+        lines.append("No news-relevant items passed the digest filter. Raw collected posts remain available in the evidence files; this is not evidence that no events occurred.")
         return "\n".join(lines)
     for index, row in enumerate(items, 1):
         source = row.get("publisher_name") or row.get("channel_username") or "Unknown source"
