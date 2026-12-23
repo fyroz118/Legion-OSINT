@@ -22,8 +22,8 @@ def item(index, region="bangladesh", source="daily_star", text="Police arrested 
 
 class NewsDigestTests(unittest.TestCase):
     def test_selects_relevant_news_and_caps_single_source(self):
-        rows = [item(i, source="same_source") for i in range(10)]
-        rows += [item(20 + i, region="india", source=f"india_{i}") for i in range(5)]
+        rows = [item(i, source="same_source", text=f"Police arrested {i + 1} people after protest number {i}.") for i in range(10)]
+        rows += [item(20 + i, region="india", source=f"india_{i}", text=f"Police arrested {i + 1} people after an India protest number {i}.") for i in range(5)]
         selected = select_news_items(rows, limit=50)
         counts = {}
         for row in selected:
