@@ -38,6 +38,14 @@ class NewsDigestTests(unittest.TestCase):
         ]
         self.assertEqual(len(select_news_items(rows)), 1)
 
+    def test_excludes_low_signal_chatter_instead_of_filling_digest(self):
+        rows = [
+            item(1, text="Good morning everyone, have a nice day."),
+            item(2, text="Government announces new public health policy after dengue outbreak."),
+        ]
+        selected = select_news_items(rows, limit=50)
+        self.assertEqual([row["id"] for row in selected], ["2"])
+
     def test_digest_contains_source_links_and_unverified_label(self):
         rendered = render_news_digest([item(1)])
         self.assertIn("UNVERIFIED", rendered)
