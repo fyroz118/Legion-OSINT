@@ -219,15 +219,13 @@ def main():
           "No coordinated information operation or rumour is declared from keyword matching alone.",
           "The entries below are source leads, not confirmed incidents. Publication time is not incident time.",
           "Risk is NOT ASSESSED. A headline-only source sample cannot support a reliable escalation forecast.",
-          "Collection method: configured public Telegram previews plus configured RSS/Atom headlines/excerpts. No Telegram global search, private groups, X, Facebook or YouTube. "
-          "Per-channel pages and counts: "+json.dumps(page_counts,ensure_ascii=False)+". Telegram errors: "+json.dumps(errors,ensure_ascii=False)+". RSS diagnostics: "+json.dumps(rss_diagnostics,ensure_ascii=False)+". RSS errors: "+json.dumps(rss_errors,ensure_ascii=False)+". "
+          "Collection method: configured public Telegram previews plus configured public RSS/Atom headlines and excerpts. No Telegram global search, private groups, X, Facebook or YouTube. "
+          "Compact coverage summary: "+coverage+". "
           "Gemini synthesis error: "+str(gemini_error or "not attempted")+".",
           "Overall judgment: insufficient evidence and source diversity for a global intelligence judgment. Do not interpret absence of collected posts as absence of incidents."
         ]
         report="\n\n".join(f"## {i+1}. {names[i]}\n{sections[i]}" for i in range(10))
-        report+="\n\n### Collected source leads (unverified)\n"
-        for r in rows:
-            report+=f"- {r.get('published_at')} | {r.get('publisher_name') or r.get('channel_username')} ({r.get('platform') or 'Telegram'}) | {r.get('text','')} | {r.get('source_url')}\n"
+        report+="\n\nThe selected source-post digest appears at the beginning of this report. No separate raw-post dump is repeated here.\n"
     header=(f"# Legion-OSINT Daily Intelligence Report — {day}\n\n**Timezone:** Asia/Dhaka. **All source claims are unverified until independently checked.**\n\n")
     footer=(f"\n\n---\n## Collection note\nSource posts collected: {len(rows)} (Telegram {len(telegram_rows)}; RSS/Atom {len(rss_rows)}). "
       f"Configured channels: {len(channels)}; RSS publishers: {len(rss_sources)}. "
