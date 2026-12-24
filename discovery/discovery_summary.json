@@ -1,11 +1,11 @@
 {
-  "generated_at_utc": "2026-12-24T02:41:39.564570+00:00",
+  "generated_at_utc": "2026-12-24T10:23:58.657538+00:00",
   "discovery_method": "Public web-index search plus public Telegram directory pages (TG Market, TGScope, Telemetrio) and unreviewed seed leads",
   "queries_attempted_per_provider": 116,
   "directory_diagnostics": {
     "pages_attempted": 43,
-    "pages_with_candidates": 2,
-    "candidate_links_found": 206,
+    "pages_with_candidates": 0,
+    "candidate_links_found": 0,
     "errors": [
       {
         "url": "https://tgscope.io/telegram-channels-by-country/bangladesh",
@@ -29,6 +29,16 @@
       },
       {
         "url": "https://tgscope.io/telegram-channels-by-country/palestine",
+        "error": "HTTPError",
+        "detail": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://telemetr.io/en/catalog/india/politics",
+        "error": "HTTPError",
+        "detail": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://telemetr.io/en/catalog/bangladesh/politics",
         "error": "HTTPError",
         "detail": "HTTP Error 403: Forbidden"
       }
@@ -67,44 +77,44 @@
       "empty_query_count": 116
     },
     "google": {
-      "queries_attempted": 114,
+      "queries_attempted": 112,
       "queries_with_links": 0,
       "links_found": 0,
       "errors": [
         {
+          "query": "site:t.me anti Muslim hate crime discrimination community monitoring",
+          "error": "HTTPError",
+          "detail": "HTTP Error 429: Too Many Requests"
+        },
+        {
+          "query": "site:t.me مكافحة التضليل تحقق الأخبار حقوق الإنسان رصد النزاعات",
+          "error": "HTTPError",
+          "detail": "HTTP Error 429: Too Many Requests"
+        },
+        {
           "query": "site:t.me جنوبی ایشیا جنگی صورتحال دفاع جیوپولیٹکس خبر",
-          "error": "HTTPError",
-          "detail": "HTTP Error 429: Too Many Requests"
-        },
-        {
-          "query": "site:t.me আন্তর্জাতিক সংঘাত ভূরাজনীতি সামরিক বিশ্লেষণ স্বাধীন সংবাদ",
-          "error": "HTTPError",
-          "detail": "HTTP Error 429: Too Many Requests"
-        },
-        {
-          "query": "site:t.me গুজব অপতথ্য ফ্যাক্টচেক যাচাই সংবাদ",
           "error": "HTTPError",
           "detail": "HTTP Error 429: Too Many Requests"
         }
       ],
-      "empty_query_count": 111,
-      "skipped_after_circuit_breaker": 2
+      "empty_query_count": 109,
+      "skipped_after_circuit_breaker": 4
     }
   },
   "providers_returning_telegram_links": 0,
   "total_query_errors": 6,
-  "new_candidates_this_run": 3,
-  "new_registry_records_this_run": 3,
+  "new_candidates_this_run": 0,
+  "new_registry_records_this_run": 0,
   "search_candidates_found_this_run": 0,
   "new_search_candidates_this_run": 0,
-  "directory_candidates_found_this_run": 202,
-  "new_directory_candidates_this_run": 3,
+  "directory_candidates_found_this_run": 0,
+  "new_directory_candidates_this_run": 0,
   "directory_seed_candidates_loaded": 146,
-  "candidate_leads_loaded_this_run": 327,
+  "candidate_leads_loaded_this_run": 146,
   "unique_candidates": 345,
   "already_configured_channels": 152,
   "unreviewed_not_enabled_candidates": 193,
-  "previews_checked_this_run": 3,
+  "previews_checked_this_run": 0,
   "limitations": [
     "Public search-engine indexes are incomplete, ranking-biased and may block automated requests.",
     "This does not access Telegram global search or private channels.",
