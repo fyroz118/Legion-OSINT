@@ -1,24 +1,24 @@
 # Legion-OSINT channel discovery quality report
 
-Generated UTC: 2026-12-23T22:01:36.960028+00:00
-Discovery snapshot UTC: 2026-12-23T22:01:36.851344+00:00
+Generated UTC: 2026-12-24T02:41:39.774500+00:00
+Discovery snapshot UTC: 2026-12-24T02:41:39.564570+00:00
 
 ## Yield and review queue
-- candidate_records: 342
-- new_registry_records_this_run: 0
+- candidate_records: 345
+- new_registry_records_this_run: 3
 - search_candidates_found_this_run: 0
-- directory_candidates_found_this_run: 0
-- first_seen_within_24h: 0
+- directory_candidates_found_this_run: 202
+- first_seen_within_24h: 3
 - active_allowlist_enabled: 239
 - candidate_matches_active_allowlist: 152
 - active_allowlist_missing_from_registry: 87
-- registry_candidates_not_in_active_allowlist: 190
-- unreviewed_not_enabled: 190
+- registry_candidates_not_in_active_allowlist: 193
+- unreviewed_not_enabled: 193
 
 ## Preview coverage
-- preview_checks_this_run: 40
-- preview_checked_total: 342
-- preview_accessible_historical: 342
+- preview_checks_this_run: 3
+- preview_checked_total: 345
+- preview_accessible_historical: 345
 - preview_inaccessible_historical: 0
 - preview_never_checked: 0
 - preview_stale_over_7_days: 0
@@ -28,7 +28,7 @@ Discovery snapshot UTC: 2026-12-23T22:01:36.851344+00:00
 - Duplicate usernames: None
 
 ## Regions
-- Bangladesh: 137
+- Bangladesh: 140
 - India: 118
 - Myanmar: 31
 - Global: 16
@@ -45,7 +45,7 @@ Discovery snapshot UTC: 2026-12-23T22:01:36.851344+00:00
 - Global/MENA: 1
 
 ## Languages
-- bn: 141
+- bn: 144
 - hi: 108
 - en: 47
 - my: 32
@@ -62,12 +62,12 @@ Discovery snapshot UTC: 2026-12-23T22:01:36.851344+00:00
 - ru: 1
 
 ## Providers
-- telemetrio_public_directory: 215
+- telemetrio_public_directory: 218
 - tgmarket_public_directory: 146
 - bing: 2
 
 ## Candidate Categories
-- unknown: 196
+- unknown: 199
 - media_candidate: 28
 - political_actor_candidate: 15
 - local_news_candidate: 12
@@ -84,7 +84,7 @@ Discovery snapshot UTC: 2026-12-23T22:01:36.851344+00:00
 - regional_defence_osint_candidate: 2
 
 ## Source Classes
-- unknown: 206
+- unknown: 209
 - media_candidate: 27
 - political_actor_candidate: 13
 - local_news_candidate: 12
@@ -101,7 +101,7 @@ Discovery snapshot UTC: 2026-12-23T22:01:36.851344+00:00
 - news_commentary_candidate: 2
 
 ## Review Statuses
-- UNREVIEWED_CANDIDATE: 190
+- UNREVIEWED_CANDIDATE: 193
 - ALREADY_CONFIGURED: 152
 
 ## Allowlist reconciliation
@@ -172,8 +172,8 @@ Discovery snapshot UTC: 2026-12-23T22:01:36.851344+00:00
 ~~~json
 {
   "pages_attempted": 43,
-  "pages_with_candidates": 0,
-  "candidate_links_found": 0,
+  "pages_with_candidates": 2,
+  "candidate_links_found": 206,
   "errors": [
     {
       "url": "https://tgscope.io/telegram-channels-by-country/bangladesh",
@@ -197,16 +197,6 @@ Discovery snapshot UTC: 2026-12-23T22:01:36.851344+00:00
     },
     {
       "url": "https://tgscope.io/telegram-channels-by-country/palestine",
-      "error": "HTTPError",
-      "detail": "HTTP Error 403: Forbidden"
-    },
-    {
-      "url": "https://telemetr.io/en/catalog/india/politics",
-      "error": "HTTPError",
-      "detail": "HTTP Error 403: Forbidden"
-    },
-    {
-      "url": "https://telemetr.io/en/catalog/bangladesh/politics",
       "error": "HTTPError",
       "detail": "HTTP Error 403: Forbidden"
     }
