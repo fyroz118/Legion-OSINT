@@ -1,7 +1,7 @@
 # Legion-OSINT channel discovery quality report
 
-Generated UTC: 2026-12-25T17:47:48.239928+00:00
-Discovery snapshot UTC: 2026-12-25T17:47:48.121278+00:00
+Generated UTC: 2026-12-25T22:57:28.085451+00:00
+Discovery snapshot UTC: 2026-12-25T22:57:27.909163+00:00
 
 ## Yield and review queue
 - candidate_records: 345
@@ -138,14 +138,8 @@ Discovery snapshot UTC: 2026-12-25T17:47:48.121278+00:00
     "queries_attempted": 116,
     "queries_with_links": 0,
     "links_found": 0,
-    "errors": [
-      {
-        "query": "site:t.me ကချင် ရှမ်း ကရင် ဒေသခံ သတင်း",
-        "error": "RuntimeError",
-        "detail": "bing_blocked_or_challenged"
-      }
-    ],
-    "empty_query_count": 115
+    "errors": [],
+    "empty_query_count": 116
   },
   "google": {
     "queries_attempted": 110,
