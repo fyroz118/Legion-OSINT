@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-25T10:33:07.307008+00:00",
+  "generated_at_utc": "2026-12-25T17:47:48.121278+00:00",
   "discovery_method": "Public web-index search plus public Telegram directory pages (TG Market, TGScope, Telemetrio) and unreviewed seed leads",
   "queries_attempted_per_provider": 116,
   "directory_diagnostics": {
@@ -73,36 +73,42 @@
       "queries_attempted": 116,
       "queries_with_links": 0,
       "links_found": 0,
-      "errors": [],
-      "empty_query_count": 116
+      "errors": [
+        {
+          "query": "site:t.me ကချင် ရှမ်း ကရင် ဒေသခံ သတင်း",
+          "error": "RuntimeError",
+          "detail": "bing_blocked_or_challenged"
+        }
+      ],
+      "empty_query_count": 115
     },
     "google": {
-      "queries_attempted": 113,
+      "queries_attempted": 110,
       "queries_with_links": 0,
       "links_found": 0,
       "errors": [
         {
-          "query": "site:t.me مكافحة التضليل تحقق الأخبار حقوق الإنسان رصد النزاعات",
+          "query": "site:t.me conflict data incident monitoring humanitarian situation reports",
           "error": "HTTPError",
           "detail": "HTTP Error 429: Too Many Requests"
         },
         {
-          "query": "site:t.me جنوبی ایشیا جنگی صورتحال دفاع جیوپولیٹکس خبر",
+          "query": "site:t.me disinformation influence operations propaganda fact checking",
           "error": "HTTPError",
           "detail": "HTTP Error 429: Too Many Requests"
         },
         {
-          "query": "site:t.me আন্তর্জাতিক সংঘাত ভূরাজনীতি সামরিক বিশ্লেষণ স্বাধীন সংবাদ",
+          "query": "site:t.me anti Muslim hate crime discrimination community monitoring",
           "error": "HTTPError",
           "detail": "HTTP Error 429: Too Many Requests"
         }
       ],
-      "empty_query_count": 110,
-      "skipped_after_circuit_breaker": 3
+      "empty_query_count": 107,
+      "skipped_after_circuit_breaker": 6
     }
   },
   "providers_returning_telegram_links": 0,
-  "total_query_errors": 6,
+  "total_query_errors": 7,
   "new_candidates_this_run": 0,
   "new_registry_records_this_run": 0,
   "search_candidates_found_this_run": 0,
