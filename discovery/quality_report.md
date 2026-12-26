@@ -1,7 +1,7 @@
 # Legion-OSINT channel discovery quality report
 
-Generated UTC: 2026-12-25T22:57:28.085451+00:00
-Discovery snapshot UTC: 2026-12-25T22:57:27.909163+00:00
+Generated UTC: 2026-12-26T03:02:36.748092+00:00
+Discovery snapshot UTC: 2026-12-26T03:02:36.564381+00:00
 
 ## Yield and review queue
 - candidate_records: 345
@@ -142,28 +142,28 @@ Discovery snapshot UTC: 2026-12-25T22:57:27.909163+00:00
     "empty_query_count": 116
   },
   "google": {
-    "queries_attempted": 110,
+    "queries_attempted": 114,
     "queries_with_links": 0,
     "links_found": 0,
     "errors": [
       {
-        "query": "site:t.me conflict data incident monitoring humanitarian situation reports",
+        "query": "site:t.me جنوبی ایشیا جنگی صورتحال دفاع جیوپولیٹکس خبر",
         "error": "HTTPError",
         "detail": "HTTP Error 429: Too Many Requests"
       },
       {
-        "query": "site:t.me disinformation influence operations propaganda fact checking",
+        "query": "site:t.me আন্তর্জাতিক সংঘাত ভূরাজনীতি সামরিক বিশ্লেষণ স্বাধীন সংবাদ",
         "error": "HTTPError",
         "detail": "HTTP Error 429: Too Many Requests"
       },
       {
-        "query": "site:t.me anti Muslim hate crime discrimination community monitoring",
+        "query": "site:t.me গুজব অপতথ্য ফ্যাক্টচেক যাচাই সংবাদ",
         "error": "HTTPError",
         "detail": "HTTP Error 429: Too Many Requests"
       }
     ],
-    "empty_query_count": 107,
-    "skipped_after_circuit_breaker": 6
+    "empty_query_count": 111,
+    "skipped_after_circuit_breaker": 2
   }
 }
 ~~~
