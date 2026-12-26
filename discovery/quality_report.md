@@ -1,7 +1,7 @@
 # Legion-OSINT channel discovery quality report
 
-Generated UTC: 2026-12-26T16:27:09.149438+00:00
-Discovery snapshot UTC: 2026-12-26T16:27:08.981478+00:00
+Generated UTC: 2026-12-26T20:56:21.402865+00:00
+Discovery snapshot UTC: 2026-12-26T20:56:21.272621+00:00
 
 ## Yield and review queue
 - candidate_records: 345
@@ -142,28 +142,28 @@ Discovery snapshot UTC: 2026-12-26T16:27:08.981478+00:00
     "empty_query_count": 116
   },
   "google": {
-    "queries_attempted": 110,
+    "queries_attempted": 107,
     "queries_with_links": 0,
     "links_found": 0,
     "errors": [
       {
-        "query": "site:t.me conflict data incident monitoring humanitarian situation reports",
+        "query": "site:t.me Middle East communal violence minority rights human rights monitor",
         "error": "HTTPError",
         "detail": "HTTP Error 429: Too Many Requests"
       },
       {
-        "query": "site:t.me disinformation influence operations propaganda fact checking",
+        "query": "site:t.me open source intelligence geospatial satellite imagery conflict mapping",
         "error": "HTTPError",
         "detail": "HTTP Error 429: Too Many Requests"
       },
       {
-        "query": "site:t.me anti Muslim hate crime discrimination community monitoring",
+        "query": "site:t.me military analysis defence policy strategic studies geopolitics",
         "error": "HTTPError",
         "detail": "HTTP Error 429: Too Many Requests"
       }
     ],
-    "empty_query_count": 107,
-    "skipped_after_circuit_breaker": 6
+    "empty_query_count": 104,
+    "skipped_after_circuit_breaker": 9
   }
 }
 ~~~
