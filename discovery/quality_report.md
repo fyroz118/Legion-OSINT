@@ -1,7 +1,7 @@
 # Legion-OSINT channel discovery quality report
 
-Generated UTC: 2026-12-28T06:32:24.492891+00:00
-Discovery snapshot UTC: 2026-12-28T06:32:24.340396+00:00
+Generated UTC: 2026-12-28T17:51:08.581910+00:00
+Discovery snapshot UTC: 2026-12-28T17:51:08.442772+00:00
 
 ## Yield and review queue
 - candidate_records: 345
@@ -16,7 +16,7 @@ Discovery snapshot UTC: 2026-12-28T06:32:24.340396+00:00
 - unreviewed_not_enabled: 193
 
 ## Preview coverage
-- preview_checks_this_run: 2
+- preview_checks_this_run: 0
 - preview_checked_total: 345
 - preview_accessible_historical: 345
 - preview_inaccessible_historical: 0
@@ -138,8 +138,14 @@ Discovery snapshot UTC: 2026-12-28T06:32:24.340396+00:00
     "queries_attempted": 116,
     "queries_with_links": 0,
     "links_found": 0,
-    "errors": [],
-    "empty_query_count": 116
+    "errors": [
+      {
+        "query": "site:t.me বাংলাদেশ সাম্প্রদায়িক সহিংসতা সংখ্যালঘু অধিকার মানবাধিকার",
+        "error": "RuntimeError",
+        "detail": "bing_blocked_or_challenged"
+      }
+    ],
+    "empty_query_count": 115
   },
   "google": {
     "queries_attempted": 116,
@@ -147,12 +153,22 @@ Discovery snapshot UTC: 2026-12-28T06:32:24.340396+00:00
     "links_found": 0,
     "errors": [
       {
+        "query": "site:t.me গুজব অপতথ্য ফ্যাক্টচেক যাচাই সংবাদ",
+        "error": "HTTPError",
+        "detail": "HTTP Error 429: Too Many Requests"
+      },
+      {
+        "query": "site:t.me diaspora community news South Asian communities abroad",
+        "error": "HTTPError",
+        "detail": "HTTP Error 429: Too Many Requests"
+      },
+      {
         "query": "site:t.me election observer civic integrity political violence monitoring",
         "error": "HTTPError",
         "detail": "HTTP Error 429: Too Many Requests"
       }
     ],
-    "empty_query_count": 115
+    "empty_query_count": 113
   }
 }
 ~~~
