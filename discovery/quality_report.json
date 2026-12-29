@@ -1,12 +1,12 @@
 {
-  "generated_at_utc": "2026-12-29T01:57:07.948356+00:00",
+  "generated_at_utc": "2026-12-29T09:37:08.440787+00:00",
   "scope": "Diagnostics only. Does not verify, enable, disable or modify channels.",
   "pipeline": {
-    "discovery_snapshot_utc": "2026-12-29T01:57:07.775429+00:00",
+    "discovery_snapshot_utc": "2026-12-29T09:37:08.298040+00:00",
     "candidate_records": 345,
     "new_registry_records_this_run": 0,
     "search_candidates_found_this_run": 0,
-    "directory_candidates_found_this_run": 202,
+    "directory_candidates_found_this_run": 0,
     "first_seen_within_24h": 0,
     "active_allowlist_enabled": 239,
     "candidate_matches_active_allowlist": 152,
@@ -222,34 +222,34 @@
       "empty_query_count": 116
     },
     "google": {
-      "queries_attempted": 112,
+      "queries_attempted": 109,
       "queries_with_links": 0,
       "links_found": 0,
       "errors": [
         {
-          "query": "site:t.me anti Muslim hate crime discrimination community monitoring",
+          "query": "site:t.me military analysis defence policy strategic studies geopolitics",
           "error": "HTTPError",
           "detail": "HTTP Error 429: Too Many Requests"
         },
         {
-          "query": "site:t.me مكافحة التضليل تحقق الأخبار حقوق الإنسان رصد النزاعات",
+          "query": "site:t.me conflict data incident monitoring humanitarian situation reports",
           "error": "HTTPError",
           "detail": "HTTP Error 429: Too Many Requests"
         },
         {
-          "query": "site:t.me جنوبی ایشیا جنگی صورتحال دفاع جیوپولیٹکس خبر",
+          "query": "site:t.me disinformation influence operations propaganda fact checking",
           "error": "HTTPError",
           "detail": "HTTP Error 429: Too Many Requests"
         }
       ],
-      "empty_query_count": 109,
-      "skipped_after_circuit_breaker": 4
+      "empty_query_count": 106,
+      "skipped_after_circuit_breaker": 7
     }
   },
   "directory_diagnostics": {
     "pages_attempted": 43,
-    "pages_with_candidates": 2,
-    "candidate_links_found": 206,
+    "pages_with_candidates": 0,
+    "candidate_links_found": 0,
     "errors": [
       {
         "url": "https://tgscope.io/telegram-channels-by-country/bangladesh",
@@ -273,6 +273,16 @@
       },
       {
         "url": "https://tgscope.io/telegram-channels-by-country/palestine",
+        "error": "HTTPError",
+        "detail": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://telemetr.io/en/catalog/india/politics",
+        "error": "HTTPError",
+        "detail": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://telemetr.io/en/catalog/bangladesh/politics",
         "error": "HTTPError",
         "detail": "HTTP Error 403: Forbidden"
       }
