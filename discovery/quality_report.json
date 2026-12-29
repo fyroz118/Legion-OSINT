@@ -1,12 +1,12 @@
 {
-  "generated_at_utc": "2026-12-28T17:51:08.581910+00:00",
+  "generated_at_utc": "2026-12-29T01:57:07.948356+00:00",
   "scope": "Diagnostics only. Does not verify, enable, disable or modify channels.",
   "pipeline": {
-    "discovery_snapshot_utc": "2026-12-28T17:51:08.442772+00:00",
+    "discovery_snapshot_utc": "2026-12-29T01:57:07.775429+00:00",
     "candidate_records": 345,
     "new_registry_records_this_run": 0,
     "search_candidates_found_this_run": 0,
-    "directory_candidates_found_this_run": 0,
+    "directory_candidates_found_this_run": 202,
     "first_seen_within_24h": 0,
     "active_allowlist_enabled": 239,
     "candidate_matches_active_allowlist": 152,
@@ -218,43 +218,38 @@
       "queries_attempted": 116,
       "queries_with_links": 0,
       "links_found": 0,
-      "errors": [
-        {
-          "query": "site:t.me বাংলাদেশ সাম্প্রদায়িক সহিংসতা সংখ্যালঘু অধিকার মানবাধিকার",
-          "error": "RuntimeError",
-          "detail": "bing_blocked_or_challenged"
-        }
-      ],
-      "empty_query_count": 115
+      "errors": [],
+      "empty_query_count": 116
     },
     "google": {
-      "queries_attempted": 116,
+      "queries_attempted": 112,
       "queries_with_links": 0,
       "links_found": 0,
       "errors": [
         {
-          "query": "site:t.me গুজব অপতথ্য ফ্যাক্টচেক যাচাই সংবাদ",
+          "query": "site:t.me anti Muslim hate crime discrimination community monitoring",
           "error": "HTTPError",
           "detail": "HTTP Error 429: Too Many Requests"
         },
         {
-          "query": "site:t.me diaspora community news South Asian communities abroad",
+          "query": "site:t.me مكافحة التضليل تحقق الأخبار حقوق الإنسان رصد النزاعات",
           "error": "HTTPError",
           "detail": "HTTP Error 429: Too Many Requests"
         },
         {
-          "query": "site:t.me election observer civic integrity political violence monitoring",
+          "query": "site:t.me جنوبی ایشیا جنگی صورتحال دفاع جیوپولیٹکس خبر",
           "error": "HTTPError",
           "detail": "HTTP Error 429: Too Many Requests"
         }
       ],
-      "empty_query_count": 113
+      "empty_query_count": 109,
+      "skipped_after_circuit_breaker": 4
     }
   },
   "directory_diagnostics": {
     "pages_attempted": 43,
-    "pages_with_candidates": 0,
-    "candidate_links_found": 0,
+    "pages_with_candidates": 2,
+    "candidate_links_found": 206,
     "errors": [
       {
         "url": "https://tgscope.io/telegram-channels-by-country/bangladesh",
@@ -278,16 +273,6 @@
       },
       {
         "url": "https://tgscope.io/telegram-channels-by-country/palestine",
-        "error": "HTTPError",
-        "detail": "HTTP Error 403: Forbidden"
-      },
-      {
-        "url": "https://telemetr.io/en/catalog/india/politics",
-        "error": "HTTPError",
-        "detail": "HTTP Error 403: Forbidden"
-      },
-      {
-        "url": "https://telemetr.io/en/catalog/bangladesh/politics",
         "error": "HTTPError",
         "detail": "HTTP Error 403: Forbidden"
       }
