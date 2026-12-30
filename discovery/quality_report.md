@@ -1,13 +1,13 @@
 # Legion-OSINT channel discovery quality report
 
-Generated UTC: 2026-12-30T06:27:04.246894+00:00
-Discovery snapshot UTC: 2026-12-30T06:27:04.113043+00:00
+Generated UTC: 2026-12-30T15:11:27.154891+00:00
+Discovery snapshot UTC: 2026-12-30T15:11:27.008405+00:00
 
 ## Yield and review queue
 - candidate_records: 345
 - new_registry_records_this_run: 0
 - search_candidates_found_this_run: 0
-- directory_candidates_found_this_run: 197
+- directory_candidates_found_this_run: 0
 - first_seen_within_24h: 0
 - active_allowlist_enabled: 239
 - candidate_matches_active_allowlist: 152
@@ -147,6 +147,11 @@ Discovery snapshot UTC: 2026-12-30T06:27:04.113043+00:00
     "links_found": 0,
     "errors": [
       {
+        "query": "site:t.me গুজব অপতথ্য ফ্যাক্টচেক যাচাই সংবাদ",
+        "error": "HTTPError",
+        "detail": "HTTP Error 429: Too Many Requests"
+      },
+      {
         "query": "site:t.me diaspora community news South Asian communities abroad",
         "error": "HTTPError",
         "detail": "HTTP Error 429: Too Many Requests"
@@ -157,7 +162,7 @@ Discovery snapshot UTC: 2026-12-30T06:27:04.113043+00:00
         "detail": "HTTP Error 429: Too Many Requests"
       }
     ],
-    "empty_query_count": 114
+    "empty_query_count": 113
   }
 }
 ~~~
@@ -166,8 +171,8 @@ Discovery snapshot UTC: 2026-12-30T06:27:04.113043+00:00
 ~~~json
 {
   "pages_attempted": 43,
-  "pages_with_candidates": 2,
-  "candidate_links_found": 201,
+  "pages_with_candidates": 0,
+  "candidate_links_found": 0,
   "errors": [
     {
       "url": "https://tgscope.io/telegram-channels-by-country/bangladesh",
@@ -191,6 +196,16 @@ Discovery snapshot UTC: 2026-12-30T06:27:04.113043+00:00
     },
     {
       "url": "https://tgscope.io/telegram-channels-by-country/palestine",
+      "error": "HTTPError",
+      "detail": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://telemetr.io/en/catalog/india/politics",
+      "error": "HTTPError",
+      "detail": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://telemetr.io/en/catalog/bangladesh/politics",
       "error": "HTTPError",
       "detail": "HTTP Error 403: Forbidden"
     }

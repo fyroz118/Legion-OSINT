@@ -1,11 +1,11 @@
 {
-  "generated_at_utc": "2026-12-30T06:27:04.113043+00:00",
+  "generated_at_utc": "2026-12-30T15:11:27.008405+00:00",
   "discovery_method": "Public web-index search plus public Telegram directory pages (TG Market, TGScope, Telemetrio) and unreviewed seed leads",
   "queries_attempted_per_provider": 116,
   "directory_diagnostics": {
     "pages_attempted": 43,
-    "pages_with_candidates": 2,
-    "candidate_links_found": 201,
+    "pages_with_candidates": 0,
+    "candidate_links_found": 0,
     "errors": [
       {
         "url": "https://tgscope.io/telegram-channels-by-country/bangladesh",
@@ -29,6 +29,16 @@
       },
       {
         "url": "https://tgscope.io/telegram-channels-by-country/palestine",
+        "error": "HTTPError",
+        "detail": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://telemetr.io/en/catalog/india/politics",
+        "error": "HTTPError",
+        "detail": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://telemetr.io/en/catalog/bangladesh/politics",
         "error": "HTTPError",
         "detail": "HTTP Error 403: Forbidden"
       }
@@ -72,6 +82,11 @@
       "links_found": 0,
       "errors": [
         {
+          "query": "site:t.me গুজব অপতথ্য ফ্যাক্টচেক যাচাই সংবাদ",
+          "error": "HTTPError",
+          "detail": "HTTP Error 429: Too Many Requests"
+        },
+        {
           "query": "site:t.me diaspora community news South Asian communities abroad",
           "error": "HTTPError",
           "detail": "HTTP Error 429: Too Many Requests"
@@ -82,19 +97,19 @@
           "detail": "HTTP Error 429: Too Many Requests"
         }
       ],
-      "empty_query_count": 114
+      "empty_query_count": 113
     }
   },
   "providers_returning_telegram_links": 0,
-  "total_query_errors": 5,
+  "total_query_errors": 6,
   "new_candidates_this_run": 0,
   "new_registry_records_this_run": 0,
   "search_candidates_found_this_run": 0,
   "new_search_candidates_this_run": 0,
-  "directory_candidates_found_this_run": 197,
+  "directory_candidates_found_this_run": 0,
   "new_directory_candidates_this_run": 0,
   "directory_seed_candidates_loaded": 146,
-  "candidate_leads_loaded_this_run": 322,
+  "candidate_leads_loaded_this_run": 146,
   "unique_candidates": 345,
   "already_configured_channels": 152,
   "unreviewed_not_enabled_candidates": 193,
