@@ -1,7 +1,7 @@
 # Legion-OSINT channel discovery quality report
 
-Generated UTC: 2027-01-01T08:21:09.717408+00:00
-Discovery snapshot UTC: 2027-01-01T08:21:09.548689+00:00
+Generated UTC: 2027-01-01T17:27:05.169494+00:00
+Discovery snapshot UTC: 2027-01-01T17:27:05.068069+00:00
 
 ## Yield and review queue
 - candidate_records: 345
@@ -138,25 +138,14 @@ Discovery snapshot UTC: 2027-01-01T08:21:09.548689+00:00
     "queries_attempted": 116,
     "queries_with_links": 0,
     "links_found": 0,
-    "errors": [
-      {
-        "query": "site:t.me независимый местный корреспондент Украина Россия",
-        "error": "RuntimeError",
-        "detail": "bing_blocked_or_challenged"
-      }
-    ],
-    "empty_query_count": 115
+    "errors": [],
+    "empty_query_count": 116
   },
   "google": {
     "queries_attempted": 116,
     "queries_with_links": 0,
     "links_found": 0,
     "errors": [
-      {
-        "query": "site:t.me مكافحة التضليل تحقق الأخبار حقوق الإنسان رصد النزاعات",
-        "error": "HTTPError",
-        "detail": "HTTP Error 429: Too Many Requests"
-      },
       {
         "query": "site:t.me diaspora community news South Asian communities abroad",
         "error": "HTTPError",
@@ -168,7 +157,7 @@ Discovery snapshot UTC: 2027-01-01T08:21:09.548689+00:00
         "detail": "HTTP Error 429: Too Many Requests"
       }
     ],
-    "empty_query_count": 113
+    "empty_query_count": 114
   }
 }
 ~~~
