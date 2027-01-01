@@ -1,7 +1,7 @@
 # Legion-OSINT channel discovery quality report
 
-Generated UTC: 2027-01-01T00:37:04.429476+00:00
-Discovery snapshot UTC: 2027-01-01T00:37:04.251246+00:00
+Generated UTC: 2027-01-01T08:21:09.717408+00:00
+Discovery snapshot UTC: 2027-01-01T08:21:09.548689+00:00
 
 ## Yield and review queue
 - candidate_records: 345
@@ -138,8 +138,14 @@ Discovery snapshot UTC: 2027-01-01T00:37:04.251246+00:00
     "queries_attempted": 116,
     "queries_with_links": 0,
     "links_found": 0,
-    "errors": [],
-    "empty_query_count": 116
+    "errors": [
+      {
+        "query": "site:t.me независимый местный корреспондент Украина Россия",
+        "error": "RuntimeError",
+        "detail": "bing_blocked_or_challenged"
+      }
+    ],
+    "empty_query_count": 115
   },
   "google": {
     "queries_attempted": 116,
@@ -147,12 +153,22 @@ Discovery snapshot UTC: 2027-01-01T00:37:04.251246+00:00
     "links_found": 0,
     "errors": [
       {
-        "query": "site:t.me গুজব অপতথ্য ফ্যাক্টচেক যাচাই সংবাদ",
+        "query": "site:t.me مكافحة التضليل تحقق الأخبار حقوق الإنسان رصد النزاعات",
+        "error": "HTTPError",
+        "detail": "HTTP Error 429: Too Many Requests"
+      },
+      {
+        "query": "site:t.me diaspora community news South Asian communities abroad",
+        "error": "HTTPError",
+        "detail": "HTTP Error 429: Too Many Requests"
+      },
+      {
+        "query": "site:t.me election observer civic integrity political violence monitoring",
         "error": "HTTPError",
         "detail": "HTTP Error 429: Too Many Requests"
       }
     ],
-    "empty_query_count": 115
+    "empty_query_count": 113
   }
 }
 ~~~
