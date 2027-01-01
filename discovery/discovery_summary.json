@@ -1,11 +1,11 @@
 {
-  "generated_at_utc": "2027-01-01T17:27:05.068069+00:00",
+  "generated_at_utc": "2027-01-01T23:39:45.197862+00:00",
   "discovery_method": "Public web-index search plus public Telegram directory pages (TG Market, TGScope, Telemetrio) and unreviewed seed leads",
   "queries_attempted_per_provider": 116,
   "directory_diagnostics": {
     "pages_attempted": 43,
-    "pages_with_candidates": 0,
-    "candidate_links_found": 0,
+    "pages_with_candidates": 2,
+    "candidate_links_found": 202,
     "errors": [
       {
         "url": "https://tgscope.io/telegram-channels-by-country/bangladesh",
@@ -29,16 +29,6 @@
       },
       {
         "url": "https://tgscope.io/telegram-channels-by-country/palestine",
-        "error": "HTTPError",
-        "detail": "HTTP Error 403: Forbidden"
-      },
-      {
-        "url": "https://telemetr.io/en/catalog/india/politics",
-        "error": "HTTPError",
-        "detail": "HTTP Error 403: Forbidden"
-      },
-      {
-        "url": "https://telemetr.io/en/catalog/bangladesh/politics",
         "error": "HTTPError",
         "detail": "HTTP Error 403: Forbidden"
       }
@@ -82,12 +72,12 @@
       "links_found": 0,
       "errors": [
         {
-          "query": "site:t.me diaspora community news South Asian communities abroad",
+          "query": "site:t.me আন্তর্জাতিক সংঘাত ভূরাজনীতি সামরিক বিশ্লেষণ স্বাধীন সংবাদ",
           "error": "HTTPError",
           "detail": "HTTP Error 429: Too Many Requests"
         },
         {
-          "query": "site:t.me election observer civic integrity political violence monitoring",
+          "query": "site:t.me diaspora community news South Asian communities abroad",
           "error": "HTTPError",
           "detail": "HTTP Error 429: Too Many Requests"
         }
@@ -97,18 +87,18 @@
   },
   "providers_returning_telegram_links": 0,
   "total_query_errors": 5,
-  "new_candidates_this_run": 0,
-  "new_registry_records_this_run": 0,
+  "new_candidates_this_run": 2,
+  "new_registry_records_this_run": 2,
   "search_candidates_found_this_run": 0,
   "new_search_candidates_this_run": 0,
-  "directory_candidates_found_this_run": 0,
-  "new_directory_candidates_this_run": 0,
+  "directory_candidates_found_this_run": 198,
+  "new_directory_candidates_this_run": 2,
   "directory_seed_candidates_loaded": 146,
-  "candidate_leads_loaded_this_run": 146,
-  "unique_candidates": 345,
+  "candidate_leads_loaded_this_run": 323,
+  "unique_candidates": 347,
   "already_configured_channels": 152,
-  "unreviewed_not_enabled_candidates": 193,
-  "previews_checked_this_run": 0,
+  "unreviewed_not_enabled_candidates": 195,
+  "previews_checked_this_run": 2,
   "limitations": [
     "Public search-engine indexes are incomplete, ranking-biased and may block automated requests.",
     "This does not access Telegram global search or private channels.",
